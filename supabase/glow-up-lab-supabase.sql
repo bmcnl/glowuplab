@@ -179,3 +179,11 @@ end $$;
 -- Mise à jour (si le script a déjà été exécuté avant l'ajout des invitations) :
 alter table public.social drop constraint if exists social_kind_check;
 alter table public.social add constraint social_kind_check check (kind in ('feed', 'reacts', 'wizz', 'invites'));
+
+-- Droits d'exécution : fonctions réservées aux personnes connectées ; le déclencheur d'inscription n'est jamais appelable directement.
+revoke execute on function public.are_friends(uuid, uuid) from public, anon;
+grant execute on function public.are_friends(uuid, uuid) to authenticated;
+revoke execute on function public.find_by_code(text) from public, anon;
+grant execute on function public.find_by_code(text) to authenticated;
+revoke execute on function public.handle_new_user() from public, anon, authenticated;
+revoke execute on function public.generate_glow_code() from public, anon, authenticated;
