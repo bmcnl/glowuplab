@@ -2,7 +2,7 @@ import { EXERCISES, HARDER } from '../../data/exercises'
 import { PROGRAMS } from '../../data/programs'
 import { getState, patchState } from '../../lib/cloud'
 import { localISO } from '../../lib/utils'
-import type { ActiveProgram, Exercise, Program, Workout, WorkoutExercise } from '../../types'
+import type { ActiveProgram, Exercise, Program, Workout, WorkoutExercise, WorkoutSet } from '../../types'
 
 /**
  * Règles de progression des programmes — reprises à l'identique de l'app d'origine
@@ -62,6 +62,29 @@ export function lastSets(exerciseId: string, workouts: Workout[]) {
     .find((x) => x.exercises.some((e) => e.exerciseId === exerciseId && e.sets.some((s) => s.completed && (s.actualWeight ?? 0) > 0)))
   const ex = w?.exercises.find((e) => e.exerciseId === exerciseId)
   return ex ? ex.sets.filter((s) => s.completed) : null
+}
+
+/** Dernière séance où l'exercice a été fait (date + séries), y compris au poids du corps. */
+export function lastTime(exerciseId: string, workouts: Workout[]) {
+  const w = [...workouts].filter((x) => x.status === 'completed').sort((a, b) => b.date.localeCompare(a.date))
+    .find((x) => x.exercises.some((e) => e.exerciseId === exerciseId && e.sets.some((s) => s.completed)))
+  const ex = w?.exercises.find((e) => e.exerciseId === exerciseId)
+  return w && ex ? { date: w.date, sets: ex.sets.filter((s) => s.completed) } : null
+}
+
+/**
+ * Charge suggérée de l'app d'origine : « Facile » à la dernière série → + un palier (2,5 kg en polyarticulaire, 1 kg sinon) ;
+ * « Dur » → rien ; sinon, si toutes les séries ont atteint 12 reps → +2 kg (bas du corps) ou +1 kg.
+ */
+export function suggestLoad(ex: Exercise | undefined, sets: WorkoutSet[]) {
+  if (!ex || !sets.length) return 0
+  const w = (s: WorkoutSet) => Number(s.actualWeight ?? s.targetWeight ?? 0) || 0
+  const r = (s: WorkoutSet) => Number(s.actualReps ?? s.targetReps ?? 0) || 0
+  const m = Math.max(...sets.map(w))
+  const lr = [...sets].reverse().find((s) => s.rpe)?.rpe
+  if (lr === 1) return m > 0 ? m + (POLY.has(String(ex.pattern)) ? 2.5 : 1) : 0
+  if (lr === 3 || sets.length < 2 || m <= 0 || Math.min(...sets.map(r)) < 12) return 0
+  return m + (ex.category === 'lower-body' ? 2 : 1)
 }
 
 /** Charge et répétitions proposées pour un exercice selon la règle de la semaine (pas de surcharge si la dernière série était « Dur »). */

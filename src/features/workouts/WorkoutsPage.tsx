@@ -521,7 +521,7 @@ export const WorkoutsPage = ({ onStartActiveMode }) => {
               )
             })}
           </div>
-          {(b === `all` || b === `abs`) && (
+          {b === `abs` && (
             <section className="space-y-2.5 pt-2">
               <div className="flex items-center justify-between px-1">
                 <h2 className="text-base font-display font-bold text-[#1F0C17]">Circuits Abdos & Gainage ({ABS_CIRCUITS.length})</h2>
@@ -564,7 +564,7 @@ export const WorkoutsPage = ({ onStartActiveMode }) => {
               </div>
             </section>
           )}
-          {(b === `all` || b === `cardio`) && (
+          {b === `cardio` && (
             <section className="space-y-2.5 pt-2">
               <div className="flex items-center justify-between px-1">
                 <h2 className="text-base font-display font-bold text-[#1F0C17]">Circuits Cardio Guidés ({CARDIO_SESSIONS.length})</h2>

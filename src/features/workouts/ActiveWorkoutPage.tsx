@@ -10,6 +10,8 @@ import { GearList } from '../exercises/GearList'
 import { Icon } from '../../components/Icon'
 import { Sheet } from '../../components/Sheet'
 import { WarmupCooldownCard } from './WarmupCooldownCard'
+import { LastTimeRow } from './LastTimeRow'
+import { POLY } from '../programs/programEngine'
 import { equipmentMeta } from '../exercises/meta'
 import { playRestDoneSound } from './helpers'
 import { useAuth } from '../auth/AuthProvider'
@@ -303,10 +305,23 @@ export const ActiveWorkoutPage = ({ onFinishWorkout, onExit }) => {
       }),
         b(null))
     },
+    // Ressenti (app d'origine) : « Facile » ajoute un palier aux séries suivantes non validées, « Dur » garde la charge.
     setRpe = (e, t, v) => {
       let i = [...activeWorkout.exercises]
-      i[e] = { ...i[e], sets: i[e].sets.map((x, j) => (j === t ? { ...x, rpe: x.rpe === v ? undefined : v } : x)) }
+      const on = i[e].sets[t]?.rpe !== v
+      const ex = allExercises.find((x) => x.id === i[e].exerciseId)
+      const step = ex && POLY.has(String(ex.pattern)) ? 2.5 : 1
+      const bump = on && v === 1 && i[e].sets.some((x, j) => j > t && !x.completed)
+      i[e] = { ...i[e], sets: i[e].sets.map((x, j) => {
+        if (j === t) return { ...x, rpe: on ? v : undefined }
+        if (bump && j > t && !x.completed) { const w = Number(x.actualWeight ?? x.targetWeight ?? 0) + step; return { ...x, targetWeight: w, actualWeight: w } }
+        return x
+      }) }
       updateActiveWorkout({ ...activeWorkout, exercises: i })
+      if (on && (v === 1 || v === 3)) {
+        setPrToast(v === 1 ? (bump ? `Série facile : +${String(step).replace('.', ',')} kg sur la suite 💪` : 'Série facile : la prochaine séance partira plus lourd 💪') : 'Série dure : garde cette charge, c’est parfait')
+        setTimeout(() => setPrToast(null), 3000)
+      }
     },
     // « Tout valider » : coche toutes les séries d'un exercice avec les charges affichées.
     checkAll = (e) => {
@@ -791,6 +806,7 @@ export const ActiveWorkoutPage = ({ onFinishWorkout, onExit }) => {
                   )}
                 </div>
               )}
+              <LastTimeRow index={t} />
               {(() => {
                 let n = getProgramOverloadSuggestion(e.exerciseId)
                 return !r && !n ? null : (

@@ -5,14 +5,13 @@ import { Icon } from '../../components/Icon'
 import { getState, patchState } from '../../lib/cloud'
 import { localISO } from '../../lib/utils'
 import { useWorkout } from '../../store/WorkoutStore'
-import { CARDIO_WORKOUTS, HYBRID_SESSIONS, RUN30_WEEKS, RUN_ADVANCED, toStep, totalMinutes, type TimedSession } from './cardioSessions'
+import { CARDIO_WORKOUTS, HYBRID_SESSIONS, RUN_ADVANCED, toStep, totalMinutes, type TimedSession } from './cardioSessions'
 import { GuidedTimer } from './GuidedTimer'
 import { MyCircuits } from './MyCircuits'
 
-type Family = 'cardio' | 'run30' | 'run' | 'hybrid'
+type Family = 'cardio' | 'run' | 'hybrid'
 const FAMILIES: { id: Family; label: string; hint: string }[] = [
   { id: 'cardio', label: 'Cardio', hint: '30 à 45 min, avec minuteur guidé' },
-  { id: 'run30', label: 'Objectif 30 min', hint: '8 semaines pour courir 30 min sans t’arrêter' },
   { id: 'run', label: 'Run avancé', hint: 'Intervalles, pente, montée graduelle' },
   { id: 'hybrid', label: 'Hybrid', hint: 'Course + renfo aux haltères' },
 ]
@@ -24,12 +23,12 @@ export function CardioPage() {
   const [intense, setIntense] = useState<boolean>(() => Boolean(getState().cardioUp))
   const [running, setRunning] = useState<{ s: TimedSession; up: boolean } | null>(null)
   const [saved, setSaved] = useState<string | null>(null)
-  const list = family === 'cardio' ? CARDIO_WORKOUTS : family === 'run30' ? RUN30_WEEKS : family === 'run' ? RUN_ADVANCED : HYBRID_SESSIONS
+  const list = family === 'cardio' ? CARDIO_WORKOUTS : family === 'run' ? RUN_ADVANCED : HYBRID_SESSIONS
   const [params, setParams] = useSearchParams()
   // Lancement direct depuis l'accueil ou le planning (jour de programme Run / Hybrid).
   useEffect(() => {
     const id = params.get('seance')
-    const s = id && [...CARDIO_WORKOUTS, ...RUN30_WEEKS, ...RUN_ADVANCED, ...HYBRID_SESSIONS].find((x) => x.id === id)
+    const s = id && [...CARDIO_WORKOUTS, ...RUN_ADVANCED, ...HYBRID_SESSIONS].find((x) => x.id === id)
     if (s) { setRunning({ s, up: false }); setParams({}, { replace: true }) }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])

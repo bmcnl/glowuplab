@@ -390,11 +390,15 @@ export const ProgramsPage = ({ onStartWorkoutSession, onNavigateToPlanning }) =>
               className={`rounded-[30px] bg-white border transition-all overflow-hidden shadow-sm hover:shadow-md flex flex-col ${n ? `border-2 border-[#EA3E8E]` : `border-[#FBCFE8]`}`}
             >
               <div className="relative h-48 w-full overflow-hidden bg-[#1F0C17]">
-                <img
-                  src={e.coverImage}
-                  alt={e.title}
-                  className="w-full h-full object-cover opacity-85 hover:scale-105 transition-transform duration-500"
-                />
+                {e.coverImage ? (
+                  <img
+                    src={e.coverImage}
+                    alt={e.title}
+                    className="w-full h-full object-cover opacity-85 hover:scale-105 transition-transform duration-500"
+                  />
+                ) : (
+                  <div className="w-full h-full" style={programCover(e)} aria-hidden="true" />
+                )}
                 <div className="absolute inset-0 bg-gradient-to-t from-[#1E0513] via-[#1E0513]/40 to-transparent" />
                 <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
                   <span className="px-3 py-1 rounded-full bg-white/95 backdrop-blur-md text-[#781539] text-[10px] font-extrabold uppercase tracking-wider shadow-sm">
@@ -528,7 +532,7 @@ export const ProgramsPage = ({ onStartWorkoutSession, onNavigateToPlanning }) =>
         <div className="fixed inset-0 z-[70] flex items-center justify-center bg-[#1F0C17]/70 backdrop-blur-xs p-4 overflow-y-auto">
           <div className="w-full max-w-2xl bg-white rounded-[32px] border border-[#FBCFE8] shadow-2xl overflow-hidden max-h-[90vh] flex flex-col animate-in zoom-in-95 duration-150">
             <div className="relative h-44 bg-[#1F0C17] shrink-0">
-              <img src={y.coverImage} alt={y.title} className="w-full h-full object-cover opacity-80" />
+              {y.coverImage ? <img src={y.coverImage} alt={y.title} className="w-full h-full object-cover opacity-80" /> : <div className="w-full h-full" style={programCover(y)} aria-hidden="true" />}
               <div className="absolute inset-0 bg-gradient-to-t from-[#1E0513] via-[#1E0513]/40 to-transparent" />
               <button
                 type="button"
@@ -1137,4 +1141,10 @@ export const ProgramsPage = ({ onStartWorkoutSession, onNavigateToPlanning }) =>
       )}
     </div>
   )
+}
+
+/** Couverture sans photo : dégradé radial dans la teinte du programme (comme l'app d'origine). */
+function programCover(p) {
+  const h = Number(p?.hue ?? 330)
+  return { background: `radial-gradient(120% 120% at 85% 15%, hsl(${h} 62% 52%) 0%, hsl(${h} 70% 32%) 48%, hsl(${h} 75% 14%) 100%)` }
 }

@@ -9,6 +9,7 @@ import { useCycle } from '../features/cycle/useCycle'
 import { monthReport, showMonthReportOnHome } from '../lib/monthReport'
 import { DAY_NAMES, localISO, WEEK_ORDER } from '../lib/utils'
 import { dailyAffirmation, formatClock, freshExercises, routineForActivity, shortActivity } from '../lib/workout'
+import { WeekGoalCard } from '../features/progress/Insights'
 import { useWorkout } from '../store/WorkoutStore'
 import type { Routine, WeeklyPlanDay } from '../types'
 
@@ -121,6 +122,7 @@ export function HomePage() {
         </div>
 
         <div className="min-w-0 space-y-4">
+          <WeekGoalCard />
           {report && <MonthReportCard report={report} />}
           <CycleCard cycle={cycle} />
           <QuickTimer />

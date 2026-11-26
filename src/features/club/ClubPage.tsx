@@ -401,6 +401,7 @@ function FriendsTab() {
                     <p className="flex items-center gap-1.5 font-semibold">{club.nameOf(f)}{club.nameOf(f) !== f.pseudo && <span className="text-xs font-normal text-muted">({f.pseudo})</span>}
                       <button onClick={() => { setRenaming(f); setNick(club.nameOf(f)) }} className="text-xs font-normal text-plum underline-offset-2 hover:underline">Renommer</button></p>
                     <p className="truncate text-sm text-muted">{f.bio || `Aujourd’hui : ${today}`}</p>
+                    {f.publicData.favEx && <p className="truncate text-xs text-plum">❤️ {f.publicData.favEx}</p>}
                   </div>
                   <span className="text-right"><span className="block font-mono text-lg font-bold">{thisWeek}</span><span className="text-xs text-muted">cette sem.</span></span>
                 </div>
@@ -585,6 +586,8 @@ function ProfileTab() {
   const [pseudo, setPseudo] = useState(me?.pseudo ?? '')
   const [bio, setBio] = useState(me?.bio ?? '')
   const [saved, setSaved] = useState(false)
+  const { allExercises } = useWorkout()
+  const [favEx, setFavEx] = useState(() => (getState().favEx as string) ?? '')
   if (!me) return null
   return (
     <form className="max-w-xl space-y-4 rounded-3xl border border-line bg-surface p-5" onSubmit={async (e) => {
@@ -593,6 +596,12 @@ function ProfileTab() {
       <div className="flex items-center gap-4"><Avatar m={{ pseudo, avatarColor: me.avatarColor }} size={56} /><div><p className="font-semibold">{pseudo || 'Mon pseudo'}</p><p className="font-mono text-sm text-plum">{me.code}</p></div></div>
       <label className="block text-sm font-semibold">Pseudo<input value={pseudo} onChange={(e) => setPseudo(e.target.value)} maxLength={30} required className="mt-1 w-full rounded-2xl border border-blush-line bg-surface px-3 py-2.5" /></label>
       <label className="block text-sm font-semibold">Ma phrase<input value={bio} onChange={(e) => setBio(e.target.value)} maxLength={80} placeholder="En plein glow up 🌸" className="mt-1 w-full rounded-2xl border border-blush-line bg-surface px-3 py-2.5" /></label>
+      <label className="block text-sm font-semibold">Exercice favori
+        <select value={favEx} onChange={(e) => { setFavEx(e.target.value); patchState({ favEx: e.target.value }) }} className="mt-1 w-full rounded-2xl border border-blush-line bg-surface px-3 py-2.5 text-sm font-normal">
+          <option value="">Aucun</option>
+          {[...allExercises].sort((a, b) => a.name.localeCompare(b.name, 'fr')).map((e) => <option key={e.id} value={e.name}>{e.name}</option>)}
+        </select>
+      </label>
       <fieldset>
         <legend className="mb-1.5 text-sm font-semibold">Couleur</legend>
         <div className="flex gap-2">{COLORS.map((c) => <button type="button" key={c} onClick={() => club.updateMe({ avatarColor: c })} aria-label={`Couleur ${c}`} aria-pressed={me.avatarColor === c} className={`size-9 rounded-full ${me.avatarColor === c ? 'ring-2 ring-offset-2 ring-ink' : ''}`} style={{ background: c }} />)}</div>

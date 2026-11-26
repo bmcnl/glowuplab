@@ -284,10 +284,7 @@ export function Insights() {
     <div className="mb-5 space-y-5">
       <YearCard />
       <StagnationCard />
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-        <WeekGoalCard />
-        <BalanceCard />
-      </div>
+      <BalanceCard />
     </div>
   )
 }

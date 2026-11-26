@@ -1,7 +1,7 @@
 import type { RealtimeChannel } from '@supabase/supabase-js'
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useAuth } from '../features/auth/AuthProvider'
-import { getState, patchState } from '../lib/cloud'
+import { getState, patchState, watchState } from '../lib/cloud'
 import { demoMode, supabase } from '../lib/supabase'
 import { localISO } from '../lib/utils'
 import type { Workout } from '../types'
@@ -75,6 +75,8 @@ export interface PublicData {
   sessionDates?: string[]
   /** Activité prévue chaque jour de la semaine (0 = dimanche). */
   week?: Record<number, string>
+  /** Exercice favori affiché sur la fiche (profil personnalisé). */
+  favEx?: string
 }
 
 export interface Member {
@@ -150,6 +152,8 @@ export function ClubProvider({ children }: { children: ReactNode }) {
   const [rows, setRows] = useState<Record<string, Rows>>({})
   const [groupTarget, setTarget] = useState<number>(() => Number(getState().clubGroupTarget) || 12)
   const channel = useRef<RealtimeChannel | null>(null)
+  const [favTick, setFavTick] = useState(0)
+  useEffect(() => watchState(() => setFavTick((n) => n + 1)), [])
 
   const load = useCallback(async () => {
     if (!uid) { setLoading(false); return }
@@ -203,11 +207,12 @@ export function ClubProvider({ children }: { children: ReactNode }) {
       live: aw && share ? { name: aw.name, pct: all ? Math.round((done / all) * 100) : 0, current: aw.exercises.find((e) => e.sets.some((x) => !x.completed))?.exerciseName, at: new Date().toISOString().slice(0, 16) } : null,
       sessionDates: workouts.filter((w) => w.status === 'completed' && w.date >= since).map((w) => w.date).sort(),
       week: Object.fromEntries(weeklyPlans.map((d) => [d.dayOfWeek, d.activities?.[0] || d.activity || 'Repos'])),
+      favEx: (getState().favEx as string | undefined) || undefined,
     }
     if (JSON.stringify(publicData) === JSON.stringify(members[uid]?.publicData)) return
     const t = setTimeout(() => { void supabase.from('profiles').update({ public_data: publicData }).eq('id', uid) }, aw ? 5000 : 1500)
     return () => clearTimeout(t)
-  }, [uid, loading, workouts, weeklyPlans, members, activeWorkout])
+  }, [uid, loading, workouts, weeklyPlans, members, activeWorkout, favTick])
 
   const writeRow = useCallback(async (kind: keyof Rows, data: unknown[]) => {
     if (!uid) return
