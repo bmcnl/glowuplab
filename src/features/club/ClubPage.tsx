@@ -586,12 +586,17 @@ function ProfileTab() {
   const [pseudo, setPseudo] = useState(me?.pseudo ?? '')
   const [bio, setBio] = useState(me?.bio ?? '')
   const [saved, setSaved] = useState(false)
+  const [err, setErr] = useState('')
+  const save = async (patch: Parameters<typeof club.updateMe>[0]) => {
+    setErr('')
+    try { await club.updateMe(patch); return true } catch { setErr('Enregistrement impossible pour le moment. Vérifie ta connexion et réessaie.'); return false }
+  }
   const { allExercises } = useWorkout()
   const [favEx, setFavEx] = useState(() => (getState().favEx as string) ?? '')
   if (!me) return null
   return (
     <form className="max-w-xl space-y-4 rounded-3xl border border-line bg-surface p-5" onSubmit={async (e) => {
-      e.preventDefault(); await club.updateMe({ pseudo, bio }); setSaved(true); setTimeout(() => setSaved(false), 2000)
+      e.preventDefault(); if (await save({ pseudo, bio })) { setSaved(true); setTimeout(() => setSaved(false), 2000) }
     }}>
       <div className="flex items-center gap-4"><Avatar m={{ pseudo, avatarColor: me.avatarColor }} size={56} /><div><p className="font-semibold">{pseudo || 'Mon pseudo'}</p><p className="font-mono text-sm text-plum">{me.code}</p></div></div>
       <label className="block text-sm font-semibold">Pseudo<input value={pseudo} onChange={(e) => setPseudo(e.target.value)} maxLength={30} required className="mt-1 w-full rounded-2xl border border-blush-line bg-surface px-3 py-2.5" /></label>
@@ -604,14 +609,15 @@ function ProfileTab() {
       </label>
       <fieldset>
         <legend className="mb-1.5 text-sm font-semibold">Couleur</legend>
-        <div className="flex gap-2">{COLORS.map((c) => <button type="button" key={c} onClick={() => club.updateMe({ avatarColor: c })} aria-label={`Couleur ${c}`} aria-pressed={me.avatarColor === c} className={`size-9 rounded-full ${me.avatarColor === c ? 'ring-2 ring-offset-2 ring-ink' : ''}`} style={{ background: c }} />)}</div>
+        <div className="flex gap-2">{COLORS.map((c) => <button type="button" key={c} onClick={() => void save({ avatarColor: c })} aria-label={`Couleur ${c}`} aria-pressed={me.avatarColor === c} className={`size-9 rounded-full ${me.avatarColor === c ? 'ring-2 ring-offset-2 ring-ink' : ''}`} style={{ background: c }} />)}</div>
       </fieldset>
       <label className="flex items-center justify-between gap-3 rounded-2xl bg-soft px-4 py-3">
         <span><span className="block text-sm font-semibold">Masquer mes charges</span><span className="block text-xs text-muted">Tes séances et records sont partagés sans les kilos.</span></span>
-        <input type="checkbox" checked={me.hideLoads} onChange={(e) => club.updateMe({ hideLoads: e.target.checked })} className="size-5 accent-[#781539]" />
+        <input type="checkbox" checked={me.hideLoads} onChange={(e) => void save({ hideLoads: e.target.checked })} className="size-5 accent-[#781539]" />
       </label>
       <LiveShareToggle />
       <p className="flex items-start gap-1.5 text-xs text-muted"><Lock size={13} className="mt-0.5 shrink-0" /> Tes mensurations, ton cycle, ton check-in et tes notes restent privés : ils ne sont jamais publiés au Club.</p>
+      {err && <p role="alert" className="rounded-2xl bg-rose-50 px-4 py-2.5 text-sm text-rose-700">{err}</p>}
       <button className="w-full rounded-full bg-[#781539] py-3 text-sm font-semibold text-white">{saved ? 'Enregistré ✓' : 'Enregistrer'}</button>
     </form>
   )

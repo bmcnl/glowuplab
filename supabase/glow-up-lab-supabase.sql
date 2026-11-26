@@ -187,3 +187,12 @@ revoke execute on function public.find_by_code(text) from public, anon;
 grant execute on function public.find_by_code(text) to authenticated;
 revoke execute on function public.handle_new_user() from public, anon, authenticated;
 revoke execute on function public.generate_glow_code() from public, anon, authenticated;
+
+-- Droits sur les tables (les projets Supabase récents n'en donnent plus par défaut).
+-- La sécurité ligne par ligne (RLS) ci-dessus limite ensuite chacune à ses propres données et à celles de ses amies.
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on public.user_data to authenticated;
+grant select, update on public.profiles to authenticated;
+grant select, insert, delete on public.friends to authenticated;
+grant select, insert, update, delete on public.social to authenticated;
+revoke all on public.user_data, public.profiles, public.friends, public.social from anon;

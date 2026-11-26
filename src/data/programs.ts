@@ -10,7 +10,7 @@ export const PROGRAMS: Program[] = [
     durationWeeks: 8,
     sessionsPerWeek: 4,
     level: 'Intermédiaire',
-    coverImage: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=900&q=80',
+    coverImage: '',
     equipment: ['Barre & Poids', 'Haltères', 'Machines', 'Sangle chevillère', 'Bandes de résistance'],
     description:
       'Le programme signature GlowUpLab en 8 semaines pour construire un galbe fessier rebondi sous tous les angles (grand, moyen et petit fessier) tout en dessinant un dos en V qui affine visuellement la taille.',
@@ -605,7 +605,7 @@ export const PROGRAMS: Program[] = [
     durationWeeks: 6,
     sessionsPerWeek: 3,
     level: 'Débutante',
-    coverImage: 'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=900&q=80',
+    coverImage: '',
     equipment: ['Haltères', 'Machines', 'Poulie'],
     description:
       'Trois séances par semaine pour apprendre les bases de l’effet sablier : haut du dos dessiné, épaules arrondies et fessiers galbés. Une fois terminé, enchaîne avec Sablier Sculpt 10 Semaines.',
@@ -1026,7 +1026,7 @@ export const PROGRAMS: Program[] = [
     durationWeeks: 10,
     sessionsPerWeek: 4,
     level: 'Intermédiaire',
-    coverImage: 'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=900&q=80',
+    coverImage: '',
     equipment: ['Barre & Poids', 'Haltères', 'Machines', 'Poulie'],
     description:
       'La suite de Sablier Débutante : dix semaines plus intenses, avec des séances spécialisées (fessiers, quadriceps, épaules, dos), pour accentuer le ratio taille/hanches.',
@@ -1745,7 +1745,7 @@ export const PROGRAMS: Program[] = [
     durationWeeks: 4,
     sessionsPerWeek: 3,
     level: 'Débutante',
-    coverImage: 'https://images.unsplash.com/photo-1518310383802-640c2de311b2?auto=format&fit=crop&w=900&q=80',
+    coverImage: '',
     equipment: ['Machines'],
     description: 'Tout guidé, tout expliqué : trois séances sur machines pour prendre ses repères à la salle.',
     coachTips: [],
@@ -2031,7 +2031,7 @@ export const PROGRAMS: Program[] = [
     durationWeeks: 6,
     sessionsPerWeek: 4,
     level: 'Intermédiaire',
-    coverImage: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=900&q=80',
+    coverImage: '',
     equipment: ['Machines', 'Haltères', 'Machine cardio'],
     description:
       'Quatre séances de musculation suivies d’un finisher cardio, pour te sentir tonique, gagner en endurance et garder tes muscles.',
@@ -2482,7 +2482,7 @@ export const PROGRAMS: Program[] = [
     durationWeeks: 8,
     sessionsPerWeek: 3,
     level: 'Intermédiaire',
-    coverImage: 'https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?auto=format&fit=crop&w=900&q=80',
+    coverImage: '',
     equipment: ['Barre & Poids', 'Poulie', 'Machines'],
     description: 'Pour celles qui passent leurs journées assises : renforcement du haut du dos, des lombaires et des fessiers.',
     coachTips: [],
@@ -3036,7 +3036,7 @@ export const PROGRAMS: Program[] = [
     durationWeeks: 6,
     sessionsPerWeek: 3,
     level: 'Débutante',
-    coverImage: 'https://images.unsplash.com/photo-1518310383802-640c2de311b2?auto=format&fit=crop&w=900&q=80',
+    coverImage: '',
     equipment: ['Haltères', 'Poids du corps'],
     description:
       'Trois séances à faire chez toi ou en voyage avec une paire d’haltères. Quand les haltères deviennent trop légers, on progresse avec le tempo et les répétitions.',
@@ -3469,7 +3469,7 @@ export const PROGRAMS: Program[] = [
     durationWeeks: 3,
     sessionsPerWeek: 3,
     level: 'Pour toutes',
-    coverImage: 'https://images.unsplash.com/photo-1518310383802-640c2de311b2?auto=format&fit=crop&w=900&q=80',
+    coverImage: '',
     equipment: ['Machines', 'Haltères'],
     description:
       'Pour reprendre après des vacances, une période chargée ou une pause : les charges proposées repartent à 70 % puis remontent semaine après semaine, pour retrouver ton niveau sans courbatures extrêmes ni blessure.',
@@ -3689,7 +3689,7 @@ export const PROGRAMS: Program[] = [
     durationWeeks: 8,
     sessionsPerWeek: 3,
     level: 'Avancée',
-    coverImage: 'https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?auto=format&fit=crop&w=900&q=80',
+    coverImage: '',
     equipment: ['Barre & Poids', 'Machines', 'Haltères'],
     description:
       'Trois séances par semaine construites autour des grands mouvements (squat, hip thrust, soulevé de terre, rowing, développés) en 5×5. Repos longs de 2 à 3 minutes et tests de records en semaine 8.',
@@ -4244,7 +4244,7 @@ export const PROGRAMS: Program[] = [
     durationWeeks: 6,
     sessionsPerWeek: 2,
     level: 'Pour toutes',
-    coverImage: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=900&q=80',
+    coverImage: '',
     equipment: ['Machines', 'Haltères', 'Barre & Poids'],
     description:
       'Pour les semaines chargées : deux séances complètes de 45 minutes suffisent pour garder ta force, et même progresser. Une semaine plus calme ? Ajoute une séance bonus de 25 minutes.',
@@ -4668,7 +4668,7 @@ export const PROGRAMS: Program[] = [
     durationWeeks: 8,
     sessionsPerWeek: 4,
     level: 'Intermédiaire',
-    coverImage: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=900&q=80',
+    coverImage: '',
     equipment: ['Machines', 'Haltères', 'Barre & Poids', 'Bandes de résistance'],
     description:
       'Quatre séances centrées sur les fessiers (étirement, contraction, unilatéral, isolation), avec du gainage profond à chaque séance pour une sangle abdominale tonique.',
@@ -5252,7 +5252,7 @@ export const PROGRAMS: Program[] = [
     durationWeeks: 2,
     sessionsPerWeek: 3,
     level: 'Avancée',
-    coverImage: 'https://images.unsplash.com/photo-1538805060514-97d9cc17730c?auto=format&fit=crop&w=900&q=80',
+    coverImage: '',
     equipment: ['Machine cardio'],
     description:
       'Pour celles qui courent déjà régulièrement : intervalles courts, travail en pente, montée graduelle et compte à rebours en côte. Six séances de 30 min, toutes différentes, avec minuteur guidé. Quand c’est fini, relance un cycle en accélérant un peu.',
@@ -5416,7 +5416,7 @@ export const PROGRAMS: Program[] = [
     durationWeeks: 2,
     sessionsPerWeek: 3,
     level: 'Avancée',
-    coverImage: 'https://images.unsplash.com/photo-1538805060514-97d9cc17730c?auto=format&fit=crop&w=900&q=80',
+    coverImage: '',
     equipment: ['Machine cardio', 'Haltères'],
     description:
       'Chaque séance alterne 2 blocs de course sur tapis et 2 circuits full body aux haltères (40 sec d’effort, puis 50 sec). Six séances différentes : intervalles courts et longs, progressif, fartlek, côtes courtes et longues.',
@@ -5575,7 +5575,7 @@ export const PROGRAMS: Program[] = [
     durationWeeks: 4,
     sessionsPerWeek: 4,
     level: 'Avancée',
-    coverImage: 'https://images.unsplash.com/photo-1538805060514-97d9cc17730c?auto=format&fit=crop&w=900&q=80',
+    coverImage: '',
     equipment: ['Machine cardio', 'Haltères', 'Machines'],
     description:
       'Chaque semaine : trois séances hybrides qui associent un groupe musculaire et un type de course (fractionné court ou long, côtes, 30/30), plus une séance de renfo seul. Le contenu change chaque semaine.',

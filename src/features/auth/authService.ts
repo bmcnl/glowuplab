@@ -40,7 +40,8 @@ export async function setNewPassword(password: string) {
 export async function signOut() {
   await flush()
   closeCloud()
-  await supabase.auth.signOut()
+  // Déconnexion de cet appareil seulement : les autres (téléphone, ordinateur) restent connectés.
+  await supabase.auth.signOut({ scope: 'local' })
 }
 
 /** Vérifie le mot de passe actuel (avant une opération sensible). */

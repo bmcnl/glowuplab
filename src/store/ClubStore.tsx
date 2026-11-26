@@ -276,9 +276,14 @@ export function ClubProvider({ children }: { children: ReactNode }) {
     if (patch.avatarColor !== undefined) row.avatar_color = patch.avatarColor
     if (patch.bio !== undefined) row.bio = patch.bio
     if (patch.hideLoads !== undefined) row.hide_loads = patch.hideLoads
-    setMembers((m) => (m[uid] ? { ...m, [uid]: { ...m[uid], ...patch } } : m))
-    if (!demoMode) { const { error } = await supabase.from('profiles').update(row).eq('id', uid); if (error) throw error }
-  }, [uid])
+    const before = members[uid]
+    // Mise à jour immédiate à l'écran, même si le profil n'était pas encore chargé.
+    setMembers((m) => ({ ...m, [uid]: { ...(m[uid] ?? { id: uid, pseudo: profile?.displayName || 'Moi', code: profile?.friendCode ?? '', avatarColor: '#781539', bio: '', hideLoads: false, publicData: {} }), ...patch } }))
+    if (!demoMode) {
+      const { error } = await supabase.from('profiles').update(row).eq('id', uid)
+      if (error) { setMembers((m) => (before ? { ...m, [uid]: before } : m)); throw error }
+    }
+  }, [uid, members, profile?.displayName, profile?.friendCode])
 
   const addFriendByCode = useCallback(async (code: string) => {
     const c = code.trim().toUpperCase()

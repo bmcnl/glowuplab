@@ -252,14 +252,6 @@ export const ProgramsPage = ({ onStartWorkoutSession, onNavigateToPlanning }) =>
               <Plus className="w-4 h-4 stroke-[2.5]" />
               <span>Créer mon programme</span>
             </button>
-            <button
-              type="button"
-              onClick={() => Se(true)}
-              className="px-4 py-3 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-xs flex items-center gap-2 transition-all cursor-pointer"
-            >
-              <Upload className="w-4 h-4" />
-              <span>Importer</span>
-            </button>
           </div>
         </div>
       </div>
@@ -390,15 +382,7 @@ export const ProgramsPage = ({ onStartWorkoutSession, onNavigateToPlanning }) =>
               className={`rounded-[30px] bg-white border transition-all overflow-hidden shadow-sm hover:shadow-md flex flex-col ${n ? `border-2 border-[#EA3E8E]` : `border-[#FBCFE8]`}`}
             >
               <div className="relative h-48 w-full overflow-hidden bg-[#1F0C17]">
-                {e.coverImage ? (
-                  <img
-                    src={e.coverImage}
-                    alt={e.title}
-                    className="w-full h-full object-cover opacity-85 hover:scale-105 transition-transform duration-500"
-                  />
-                ) : (
-                  <div className="w-full h-full" style={programCover(e)} aria-hidden="true" />
-                )}
+                <div className="w-full h-full" style={programCover(e)} aria-hidden="true" />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#1E0513] via-[#1E0513]/40 to-transparent" />
                 <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
                   <span className="px-3 py-1 rounded-full bg-white/95 backdrop-blur-md text-[#781539] text-[10px] font-extrabold uppercase tracking-wider shadow-sm">
@@ -532,7 +516,7 @@ export const ProgramsPage = ({ onStartWorkoutSession, onNavigateToPlanning }) =>
         <div className="fixed inset-0 z-[70] flex items-center justify-center bg-[#1F0C17]/70 backdrop-blur-xs p-4 overflow-y-auto">
           <div className="w-full max-w-2xl bg-white rounded-[32px] border border-[#FBCFE8] shadow-2xl overflow-hidden max-h-[90vh] flex flex-col animate-in zoom-in-95 duration-150">
             <div className="relative h-44 bg-[#1F0C17] shrink-0">
-              {y.coverImage ? <img src={y.coverImage} alt={y.title} className="w-full h-full object-cover opacity-80" /> : <div className="w-full h-full" style={programCover(y)} aria-hidden="true" />}
+              <div className="w-full h-full" style={programCover(y)} aria-hidden="true" />
               <div className="absolute inset-0 bg-gradient-to-t from-[#1E0513] via-[#1E0513]/40 to-transparent" />
               <button
                 type="button"
@@ -1143,8 +1127,32 @@ export const ProgramsPage = ({ onStartWorkoutSession, onNavigateToPlanning }) =>
   )
 }
 
-/** Couverture sans photo : dégradé radial dans la teinte du programme (comme l'app d'origine). */
+/**
+ * Couverture de programme : un dégradé propre à chaque programme, dans les tons de l'appli
+ * (prune, rose, rose poudré, pêche, lilas, nuit), avec un halo lumineux pour donner du relief.
+ */
+const COVER_GRADIENTS = {
+  booty8: ['#F25C9E', '#B0215F', '#4A0A24'],
+  fessabdos8: ['#FFB3D1', '#EA3E8E', '#781539'],
+  vshape6: ['#E7C6F5', '#B07BD9', '#5B2A7E'],
+  sablier10: ['#C2367A', '#781539', '#1F0C17'],
+  debut4: ['#FDE3EF', '#F6A1CE', '#D4417F'],
+  seche6: ['#FFD2B8', '#F4729F', '#B0215F'],
+  posture8: ['#D9C2F2', '#9B5FC4', '#3E1A5C'],
+  maison6: ['#FFE0CC', '#F59AC6', '#C2367A'],
+  reprise3: ['#FCEFF7', '#F9C6DB', '#C9A7F0'],
+  force8: ['#8E2150', '#3C1628', '#12030D'],
+  express2: ['#FF8FBF', '#EA3E8E', '#5B1240'],
+  run2adv: ['#FFB199', '#EA3E8E', '#781539'],
+  hyb2: ['#FFC9A8', '#E65A8C', '#5B1240'],
+  hyb4: ['#C9A7F0', '#A12A5E', '#2C0F1D'],
+}
+const FALLBACK_GRADIENTS = Object.values(COVER_GRADIENTS)
 function programCover(p) {
-  const h = Number(p?.hue ?? 330)
-  return { background: `radial-gradient(120% 120% at 85% 15%, hsl(${h} 62% 52%) 0%, hsl(${h} 70% 32%) 48%, hsl(${h} 75% 14%) 100%)` }
+  let c = COVER_GRADIENTS[p?.id]
+  if (!c) { const k = String(p?.id ?? p?.title ?? '').split('').reduce((a, ch) => a + ch.charCodeAt(0), 0); c = FALLBACK_GRADIENTS[k % FALLBACK_GRADIENTS.length] }
+  const [a, b, d] = c
+  return {
+    background: `radial-gradient(60% 70% at 82% 18%, rgba(255,255,255,0.35) 0%, rgba(255,255,255,0) 60%), radial-gradient(120% 120% at 85% 10%, ${a} 0%, ${b} 50%, ${d} 100%)`,
+  }
 }
