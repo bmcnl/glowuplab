@@ -1,4 +1,4 @@
-import { ChevronDown, Download, LogOut, Music2, Plus, Share, Sparkles, WifiOff, X } from 'lucide-react'
+import { ChevronDown, Download, LogOut, Music2, Play, Plus, Share, Sparkles, WifiOff, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../features/auth/AuthProvider'
@@ -111,7 +111,7 @@ export function AppShell() {
                 <button onClick={() => navigate('/seance')} className="flex min-w-0 items-center gap-3 text-left">
                   <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-white/15"><Icon name="weightlifter" className="size-5" /></span>
                   <span className="min-w-0">
-                    <span className="block text-[11px] font-bold uppercase tracking-wider text-blush-line">Séance en cours</span>
+                    <span className="block text-[11px] font-bold uppercase tracking-wider text-white/75">Séance en cours</span>
                     <span className="block truncate text-sm font-semibold">{activeWorkout.name}</span>
                   </span>
                 </button>
@@ -130,11 +130,19 @@ export function AppShell() {
 
       {/* Navigation basse (mobile) */}
       {!inSession && (
-        <nav aria-label="Navigation principale" className="pb-safe fixed inset-x-0 bottom-0 z-40 md:hidden">
-          <div className="flex items-stretch border-t border-white/10 bg-[#3b0726] px-1">
-            {NAV.filter((n) => n.mobile).map((n) => <BottomItem key={n.to} {...n} />)}
+        <div className="tabbar-edge pointer-events-none fixed inset-x-0 bottom-0 z-40 md:hidden">
+          {/* Liquid Glass : une pilule d'onglets et, à côté, le bouton d'action, comme sur iOS 26. */}
+          <div className="pb-safe pointer-events-auto mx-3 mb-2 flex items-end gap-2">
+            <nav aria-label="Navigation principale" className="glass flex min-w-0 flex-1 items-stretch rounded-full p-1">
+              {NAV.filter((n) => n.mobile).map((n) => <BottomItem key={n.to} {...n} />)}
+            </nav>
+            <button onClick={() => navigate(activeWorkout ? '/seance' : '/seances?nouvelle=1')}
+              aria-label={activeWorkout ? 'Reprendre la séance en cours' : 'Lancer une séance'}
+              className="glass-action grid size-[60px] shrink-0 place-items-center rounded-full text-white active:scale-95">
+              {activeWorkout ? <Play size={22} className="fill-white" /> : <Plus size={26} strokeWidth={2.5} />}
+            </button>
           </div>
-        </nav>
+        </div>
       )}
 
       <ProfileModal open={profileOpen} onClose={() => setProfileOpen(false)} />
@@ -145,12 +153,9 @@ export function AppShell() {
 
 function BottomItem({ to, label, short, icon }: { to: string; label: string; short?: string; icon: IconName }) {
   return (
-    <NavLink to={to} end={to === '/'} className={({ isActive }) => `flex min-h-[52px] min-w-0 flex-1 flex-col items-center justify-center gap-1 pt-2 pb-1.5 text-[11px] font-semibold ${isActive ? 'text-white' : 'text-[#c193ae]'}`}>
-      {({ isActive }) => (<>
-        <span className={`h-0.5 w-6 rounded-full ${isActive ? 'bg-[#f59ac6]' : 'bg-transparent'}`} aria-hidden="true" />
-        <Icon name={icon} className="size-[22px]" />
-        <span>{short ?? label}</span>
-      </>)}
+    <NavLink to={to} end={to === '/'} className={({ isActive }) => `flex min-h-[52px] min-w-0 flex-auto flex-col items-center justify-center gap-0.5 rounded-full px-1.5 text-[11px] font-semibold tracking-tight transition-colors ${isActive ? 'glass-lens text-plum' : 'text-ink/75'}`}>
+      <Icon name={icon} className="size-[22px]" />
+      <span className="max-w-full truncate">{short ?? label}</span>
     </NavLink>
   )
 }

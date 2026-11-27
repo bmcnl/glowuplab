@@ -9,7 +9,7 @@ import { WorkoutBuilderSheet } from './WorkoutBuilderSheet'
 import { WorkoutGeneratorSheet } from './WorkoutGeneratorSheet'
 import { useWorkout } from '../../store/WorkoutStore'
 import { Check, ChevronRight, Copy, FileText, Link, Pen, Play, Plus, RotateCcw, Share2, Sparkles, Trash2, X } from 'lucide-react'
-export const WorkoutsPage = ({ onStartActiveMode, shortcuts = null as import('react').ReactNode }) => {
+export const WorkoutsPage = ({ onStartActiveMode, shortcuts = null as import('react').ReactNode, openBuilder = false }) => {
   let {
       routines,
       workouts,
@@ -25,7 +25,7 @@ export const WorkoutsPage = ({ onStartActiveMode, shortcuts = null as import('re
       createShareCode,
     } = useWorkout(),
     [p, m] = useState(false),
-    [h, g] = useState(false),
+    [h, g] = useState(openBuilder),
     [v, y] = useState(`routines`),
     [b, x] = useState(`all`),
     [S, C] = useState(null),

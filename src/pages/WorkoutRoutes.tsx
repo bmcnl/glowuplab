@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { Icon, type IconName } from '../components/Icon'
 import { ActiveWorkoutPage } from '../features/workouts/ActiveWorkoutPage'
@@ -17,9 +17,17 @@ export function WorkoutsRoute() {
   const [params, setParams] = useSearchParams()
   const [quick, setQuick] = useState(params.get('rapide') === '1')
   const close = () => { setQuick(false); if (params.has('rapide')) setParams({}, { replace: true }) }
+  // Bouton « + » de la barre : ouvre directement « Saisir ma séance ».
+  const wantsBuilder = params.get('nouvelle') === '1'
+  const [builderKey, setBuilderKey] = useState(0)
+  useEffect(() => {
+    if (!wantsBuilder) return
+    setBuilderKey((k) => k + 1)
+    setParams({}, { replace: true })
+  }, [wantsBuilder, setParams])
   return (
     <>
-      <WorkoutsPage onStartActiveMode={() => navigate('/seance')} shortcuts={
+      <WorkoutsPage key={builderKey} openBuilder={builderKey > 0} onStartActiveMode={() => navigate('/seance')} shortcuts={
         <nav aria-label="Raccourcis" className="grid grid-cols-2 gap-2 sm:grid-cols-4">
           {SHORTCUTS.map((s) => {
             const body = (<>
