@@ -457,7 +457,7 @@ export const ProgramsPage = ({ onStartWorkoutSession, onNavigateToPlanning, extr
                     >
                       <span className="flex items-center gap-1.5">
                         <Layers className="w-3.5 h-3.5 text-[#C2266F]" />
-                        <span>Aperçu semaine par semaine ({e.weeks.length} semaines)</span>
+                        <span>Voir les {e.weeks.length} semaines</span>
                       </span>
                       {i === 1 ? <ChevronUp className="w-4 h-4 text-[#781539]" /> : <ChevronDown className="w-4 h-4 text-[#781539]" />}
                     </button>
@@ -475,7 +475,7 @@ export const ProgramsPage = ({ onStartWorkoutSession, onNavigateToPlanning, extr
                                 <button
                                   type="button"
                                   onClick={() => Pe(e, t, 1)}
-                                  className="px-2 py-0.5 rounded-lg bg-[#781539] text-white text-[11px] font-bold shrink-0 hover:bg-[#C2266F]"
+                                  className="min-h-8 px-3 rounded-full bg-[#781539] text-white text-xs font-semibold shrink-0 hover:bg-[#3B0726]"
                                 >
                                   Lancer
                                 </button>
@@ -487,21 +487,21 @@ export const ProgramsPage = ({ onStartWorkoutSession, onNavigateToPlanning, extr
                     )}
                   </div>
                 </div>
-                <div className="pt-2 flex items-center gap-2">
+                <div className="pt-2 grid grid-cols-2 gap-2">
                   <button
                     type="button"
                     onClick={() => b(e)}
-                    className="py-3 px-4 rounded-2xl bg-[#FCE7F3] hover:bg-pink-200 text-[#781539] font-extrabold text-xs transition-colors"
+                    className="min-h-12 px-4 rounded-full bg-[#FCE7F3] hover:bg-[#FBCFE8] text-[#781539] font-semibold text-sm whitespace-nowrap transition-colors"
                   >
-                    Détails & Semaines
+                    Détails
                   </button>
                   <button
                     type="button"
                     onClick={() => Me(e)}
-                    className="flex-1 py-3 px-4 rounded-2xl bg-gradient-to-r from-[#781539] to-[#C2266F] hover:opacity-95 text-white font-extrabold text-xs flex items-center justify-center gap-1.5 shadow-sm transition-all cursor-pointer"
+                    className="min-h-12 px-4 rounded-full bg-[#781539] hover:bg-[#3B0726] text-white font-semibold text-sm whitespace-nowrap flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                   >
                     <Play className="w-3.5 h-3.5 fill-white" />
-                    <span>{n ? `Reconfigurer les jours` : `Démarrer ce programme`}</span>
+                    <span>{n ? `Modifier les jours` : `Démarrer`}</span>
                   </button>
                 </div>
               </div>
