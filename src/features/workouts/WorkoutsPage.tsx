@@ -9,7 +9,7 @@ import { WorkoutBuilderSheet } from './WorkoutBuilderSheet'
 import { WorkoutGeneratorSheet } from './WorkoutGeneratorSheet'
 import { useWorkout } from '../../store/WorkoutStore'
 import { Check, ChevronRight, Copy, FileText, Link, Pen, Play, Plus, RotateCcw, Share2, Sparkles, Trash2, X } from 'lucide-react'
-export const WorkoutsPage = ({ onStartActiveMode }) => {
+export const WorkoutsPage = ({ onStartActiveMode, shortcuts = null as import('react').ReactNode }) => {
   let {
       routines,
       workouts,
@@ -300,18 +300,21 @@ export const WorkoutsPage = ({ onStartActiveMode }) => {
             onClick={() => D(true)}
             className="w-10 h-10 rounded-full bg-[#F4E9F0] hover:bg-[#FCE7F3] text-[#781539] flex items-center justify-center transition-colors"
             title="Importer une séance partagée"
+            aria-label="Importer une séance partagée"
           >
             <Icon name="share" className="w-4 h-4" />
           </button>
           <button
             onClick={() => xe(true)}
             className="w-10 h-10 rounded-full bg-[#F4E9F0] hover:bg-[#FCE7F3] text-[#781539] flex items-center justify-center transition-colors"
-            title="Échauffement & Étirements"
+            title="Échauffement et étirements"
+            aria-label="Échauffement et étirements"
           >
             <Icon name="stretch" className="w-4 h-4" />
           </button>
         </div>
       </div>
+      {shortcuts}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
         <button
           onClick={() => g(true)}
@@ -335,7 +338,7 @@ export const WorkoutsPage = ({ onStartActiveMode }) => {
           className="p-4 rounded-[26px] bg-white border border-[#F3E5ED] hover:border-[#FBCFE8] hover:bg-[#FFF7FA] hover:shadow-sm hover:shadow-[#781539]/5 text-[#1F0C17] text-left flex items-center justify-between gap-3.5 transition-all active:scale-99"
         >
           <div className="flex items-center gap-3.5 min-w-0">
-            <span className="w-12 h-12 rounded-2xl bg-white shadow-2xs flex items-center justify-center text-[#EA3E8E] shrink-0">
+            <span className="w-12 h-12 rounded-2xl bg-white shadow-2xs flex items-center justify-center text-[#C2266F] shrink-0">
               <Sparkles className="w-5 h-5" />
             </span>
             <div className="min-w-0">
@@ -358,7 +361,7 @@ export const WorkoutsPage = ({ onStartActiveMode }) => {
         <div className="p-4 rounded-[26px] bg-[#FCE7F3] space-y-3">
           <div className="flex items-start justify-between">
             <div>
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[#781539]">Séance partagée reçue</span>
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#781539]">Séance partagée reçue</span>
               <h3 className="font-display font-bold text-base text-[#1F0C17]">{sharedTemplateWorkout.name}</h3>
             </div>
             <button onClick={() => setSharedTemplateWorkout(null)} className="p-1 text-[#7A616F] hover:text-[#1F0C17] rounded-full">
@@ -477,13 +480,13 @@ export const WorkoutsPage = ({ onStartActiveMode }) => {
                       <Icon name={r} className="w-6 h-6" />
                     </div>
                     <div className="min-w-0 flex-1 space-y-1">
-                      <span className="font-compact text-[10px] font-bold uppercase tracking-wider text-[#781539] block leading-none">
+                      <span className="font-compact text-[11px] font-bold uppercase tracking-wider text-[#781539] block leading-none">
                         {n}
                       </span>
                       <h3 className="font-display font-semibold text-[15px] text-[#1F0C17] leading-snug line-clamp-2">{e.name}</h3>
                       <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[#7A616F]">
                         <span className="inline-flex items-center gap-1.5 font-medium text-[#781539]">
-                          <span className="w-2 h-2 rounded-full bg-[#EA3E8E]" />
+                          <span className="w-2 h-2 rounded-full bg-[#C2266F]" />
                           <span>{e.exercises.length} exercices</span>
                         </span>
                         <span>·</span>
@@ -538,7 +541,7 @@ export const WorkoutsPage = ({ onStartActiveMode }) => {
                         <Icon name="stretch" className="w-6 h-6" />
                       </div>
                       <div className="min-w-0 flex-1 space-y-1">
-                        <span className="font-compact text-[10px] font-bold uppercase tracking-wider text-[#EA3E8E] block leading-none">
+                        <span className="font-compact text-[11px] font-bold uppercase tracking-wider text-[#C2266F] block leading-none">
                           Circuit Abdos · {e.durationMinutes} min
                         </span>
                         <h3 className="font-display font-semibold text-[15px] text-[#1F0C17] leading-snug line-clamp-2">
@@ -581,7 +584,7 @@ export const WorkoutsPage = ({ onStartActiveMode }) => {
                         <Icon name="runner" className="w-6 h-6" />
                       </div>
                       <div className="min-w-0 flex-1 space-y-1">
-                        <span className="font-compact text-[10px] font-bold uppercase tracking-wider text-[#781539] block leading-none">
+                        <span className="font-compact text-[11px] font-bold uppercase tracking-wider text-[#781539] block leading-none">
                           {e.machine} · {e.durationMinutes} min · {e.intensity}
                         </span>
                         <h3 className="font-display font-semibold text-[15px] text-[#1F0C17] leading-snug line-clamp-2">
@@ -644,7 +647,7 @@ export const WorkoutsPage = ({ onStartActiveMode }) => {
                           .map((e) => (
                             <span
                               key={e.id}
-                              className="inline-block px-2 py-0.5 rounded-full bg-white text-[#781539] text-[10px] font-semibold"
+                              className="inline-block px-2 py-0.5 rounded-full bg-white text-[#781539] text-[11px] font-semibold"
                             >
                               {e.replacedFrom} remplacé par {e.exerciseName}
                             </span>
@@ -763,7 +766,7 @@ export const WorkoutsPage = ({ onStartActiveMode }) => {
                 type="text"
                 readOnly
                 value={ne.shareUrl}
-                className="w-full px-3 py-2 rounded-xl bg-white font-mono text-[10px] text-[#1F0C17]"
+                className="w-full px-3 py-2 rounded-xl bg-white font-mono text-[11px] text-[#1F0C17]"
               />
             </div>
             <div className="p-3.5 rounded-2xl bg-[#F4E9F0] space-y-2">
@@ -774,7 +777,7 @@ export const WorkoutsPage = ({ onStartActiveMode }) => {
                 </span>
                 <button
                   onClick={() => je(`text`, ne.formattedText)}
-                  className="px-3 py-1.5 rounded-full bg-[#EA3E8E] text-white font-bold text-[11px] flex items-center gap-1"
+                  className="px-3 py-1.5 rounded-full bg-[#C2266F] text-white font-bold text-[11px] flex items-center gap-1"
                 >
                   {ie === `text` ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
                   <span>{ie === `text` ? `Copié !` : `Copier`}</span>
@@ -838,7 +841,7 @@ export const WorkoutsPage = ({ onStartActiveMode }) => {
                     key={e}
                     type="button"
                     onClick={() => ge(e)}
-                    className={`w-10 h-10 rounded-full flex items-center justify-center transition-all ${he >= e ? `bg-[#EA3E8E] text-white` : `bg-[#F4E9F0] text-[#8C6D7E]`}`}
+                    className={`w-10 h-10 rounded-full flex items-center justify-center transition-all ${he >= e ? `bg-[#C2266F] text-white` : `bg-[#F4E9F0] text-[#8C6D7E]`}`}
                   >
                     <Icon name="heart-pulse" className="w-4 h-4" />
                   </button>
@@ -870,7 +873,7 @@ export const WorkoutsPage = ({ onStartActiveMode }) => {
           </div>
         )}
       </Sheet>
-      <Sheet isOpen={be} onClose={() => xe(false)} title="Échauffement & Étirements">
+      <Sheet isOpen={be} onClose={() => xe(false)} title="Échauffement et étirements">
         <WarmupCooldownCard category="lower-body" />
       </Sheet>
       <WorkoutBuilderSheet

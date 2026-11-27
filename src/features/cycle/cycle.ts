@@ -45,7 +45,7 @@ export const MAX_REDUCTION = -20
 
 export const PHASES: Record<Phase, { label: string; short: string; color: string; advice: string; session: string; tweak: string }> = {
   menstrual: { label: 'Phase menstruelle', short: 'Menstruelle', color: '#781539', advice: 'Technique, mobilité et gainage doux. Écoute ton corps.', session: 'Mobilité & gainage doux', tweak: '1 série de moins par exercice' },
-  follicular: { label: 'Phase folliculaire', short: 'Folliculaire', color: '#EA3E8E', advice: 'Énergie en hausse : c’est le bon moment pour ta séance lourde et tes records.', session: 'Séance lourde · records', tweak: '' },
+  follicular: { label: 'Phase folliculaire', short: 'Folliculaire', color: '#C2266F', advice: 'Énergie en hausse : c’est le bon moment pour ta séance lourde et tes records.', session: 'Séance lourde · records', tweak: '' },
   ovulatory: { label: 'Phase ovulatoire', short: 'Ovulatoire', color: '#C2185B', advice: 'Force au top : échauffe bien genoux et hanches avant de charger.', session: 'Séance lourde + échauffement guidé', tweak: '' },
   luteal: { label: 'Phase lutéale', short: 'Lutéale', color: '#9D4E7A', advice: 'Charges modérées, un peu plus de répétitions et des repos plus longs.', session: 'Volume modéré · repos +15 s', tweak: '+2 répétitions et +15 s de repos' },
 }

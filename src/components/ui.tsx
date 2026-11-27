@@ -14,7 +14,7 @@ export function Field({ icon, className = '', ...props }: InputHTMLAttributes<HT
 export function PrimaryButton({ children, className = '', ...props }: ButtonHTMLAttributes<HTMLButtonElement>) {
   return (
     <button {...props}
-      className={`flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-pink to-[#781539] px-5 py-3.5 text-sm font-semibold text-white shadow-lg shadow-pink/25 transition hover:brightness-110 active:scale-[.98] disabled:opacity-60 ${className}`}>
+      className={`flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-pink to-[#781539] px-5 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:brightness-110 active:scale-[.98] disabled:opacity-60 ${className}`}>
       {children}
     </button>
   )

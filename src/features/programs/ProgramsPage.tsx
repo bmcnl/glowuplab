@@ -29,7 +29,7 @@ import {
   Upload,
   X,
 } from 'lucide-react'
-export const ProgramsPage = ({ onStartWorkoutSession, onNavigateToPlanning }) => {
+export const ProgramsPage = ({ onStartWorkoutSession, onNavigateToPlanning, extras = null as import('react').ReactNode }) => {
   let {
       programs,
       activeProgram,
@@ -127,7 +127,7 @@ export const ProgramsPage = ({ onStartWorkoutSession, onNavigateToPlanning }) =>
               origin: {
                 y: 0.6,
               },
-              colors: [`#EA3E8E`, `#781539`, `#FBCFE8`],
+              colors: [`#C2266F`, `#781539`, `#FBCFE8`],
             }),
             Ae(`Programme "${C.title}" activé ! Vos séances ont été planifiées dans le Calendrier.`)))
     },
@@ -231,23 +231,19 @@ export const ProgramsPage = ({ onStartWorkoutSession, onNavigateToPlanning }) =>
           <span>{Te}</span>
         </div>
       )}
-      <div className="rounded-[32px] bg-gradient-to-br from-[#3B0726] via-[#590D3B] to-[#781539] p-6 sm:p-7 text-white shadow-xl relative overflow-hidden">
-        <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="space-y-1.5 max-w-xl">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-pink-200 text-[11px] font-extrabold uppercase tracking-wider">
-              <Sparkles className="w-3.5 h-3.5 text-pink-300" /> Architecture & Surcharge Progressive
-            </span>
-            <h1 className="text-2xl sm:text-3xl font-extrabold font-display tracking-tight">Programmes d’Entraînement</h1>
-            <p className="text-xs sm:text-sm text-pink-100/85 leading-relaxed">
-              Choisissez un programme clé en main par objectif ou créez votre propre cycle sur-mesure avec planification automatique dans
-              votre calendrier.
+      <div>
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pt-1">
+          <div className="space-y-1 max-w-xl">
+            <h1 className="text-3xl sm:text-4xl font-display font-bold tracking-tight text-[#1F0C17]">Programmes</h1>
+            <p className="text-sm text-[#7A616F] leading-relaxed">
+              Un plan sur plusieurs semaines, qui augmente les charges pour toi et se range dans ton planning.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2.5 shrink-0">
             <button
               type="button"
               onClick={() => te(true)}
-              className="px-4 py-3 rounded-2xl bg-[#EA3E8E] hover:bg-pink-500 text-white font-extrabold text-xs flex items-center gap-2 shadow-lg shadow-pink-600/30 transition-all cursor-pointer"
+              className="px-4 py-2.5 rounded-full bg-[#781539] hover:bg-[#3B0726] text-white font-semibold text-sm flex items-center gap-2 transition-colors cursor-pointer"
             >
               <Plus className="w-4 h-4 stroke-[2.5]" />
               <span>Créer mon programme</span>
@@ -255,13 +251,14 @@ export const ProgramsPage = ({ onStartWorkoutSession, onNavigateToPlanning }) =>
           </div>
         </div>
       </div>
+      {extras}
       {activeProgram && (
-        <div className="rounded-[28px] bg-white border-2 border-[#EA3E8E]/40 p-5 shadow-md space-y-4">
+        <div className="rounded-[28px] bg-white border-2 border-[#C2266F]/40 p-5 shadow-md space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="space-y-1">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="px-2.5 py-0.5 rounded-full bg-[#FCE7F3] text-[#781539] text-[10px] font-extrabold uppercase tracking-wider">
-                  Programme Actif
+                <span className="px-2.5 py-0.5 rounded-full bg-[#FCE7F3] text-[#781539] text-[11px] font-extrabold uppercase tracking-wider">
+                  Programme actif
                 </span>
                 <span className="text-xs font-bold text-[#7A616F]">{activeProgram.objectiveLabel}</span>
               </div>
@@ -283,7 +280,7 @@ export const ProgramsPage = ({ onStartWorkoutSession, onNavigateToPlanning }) =>
                   className="px-3.5 py-2 rounded-xl bg-[#1F0C17] text-white text-xs font-bold flex items-center gap-1.5"
                 >
                   <Calendar className="w-3.5 h-3.5 text-pink-400" />
-                  <span>Voir Planning</span>
+                  <span>Voir le planning</span>
                 </button>
               )}
               <button
@@ -307,7 +304,7 @@ export const ProgramsPage = ({ onStartWorkoutSession, onNavigateToPlanning }) =>
             </div>
             <div className="w-full h-3 bg-[#F4E9F0] rounded-full overflow-hidden border border-[#FBCFE8]">
               <div
-                className="h-full bg-gradient-to-r from-[#781539] to-[#EA3E8E] transition-all duration-500"
+                className="h-full bg-gradient-to-r from-[#781539] to-[#C2266F] transition-all duration-500"
                 style={{
                   width: `${Math.max(4, activeProgram.progressPercent)}%`,
                 }}
@@ -355,7 +352,7 @@ export const ProgramsPage = ({ onStartWorkoutSession, onNavigateToPlanning }) =>
           <button
             type="button"
             onClick={() => v(`all`)}
-            className={`px-3 py-1 rounded-xl text-[11px] font-bold whitespace-nowrap border transition-all ${g === `all` ? `bg-[#FCE7F3] text-[#781539] border-[#EA3E8E]` : `bg-white text-[#7A616F] border-[#E6D5DF]`}`}
+            className={`px-3 py-1 rounded-xl text-[11px] font-bold whitespace-nowrap border transition-all ${g === `all` ? `bg-[#FCE7F3] text-[#781539] border-[#C2266F]` : `bg-white text-[#7A616F] border-[#E6D5DF]`}`}
           >
             Tout voir
           </button>
@@ -364,7 +361,7 @@ export const ProgramsPage = ({ onStartWorkoutSession, onNavigateToPlanning }) =>
               key={e}
               type="button"
               onClick={() => v(g === e ? `all` : e)}
-              className={`px-3 py-1 rounded-xl text-[11px] font-bold whitespace-nowrap border transition-all ${g === e ? `bg-[#FCE7F3] text-[#781539] border-[#EA3E8E]` : `bg-white text-[#7A616F] border-[#E6D5DF] hover:border-[#EA3E8E]/50`}`}
+              className={`px-3 py-1 rounded-xl text-[11px] font-bold whitespace-nowrap border transition-all ${g === e ? `bg-[#FCE7F3] text-[#781539] border-[#C2266F]` : `bg-white text-[#7A616F] border-[#E6D5DF] hover:border-[#C2266F]/50`}`}
             >
               {e}
             </button>
@@ -379,17 +376,17 @@ export const ProgramsPage = ({ onStartWorkoutSession, onNavigateToPlanning }) =>
           return (
             <div
               key={e.id}
-              className={`rounded-[30px] bg-white border transition-all overflow-hidden shadow-sm hover:shadow-md flex flex-col ${n ? `border-2 border-[#EA3E8E]` : `border-[#FBCFE8]`}`}
+              className={`rounded-[30px] bg-white border transition-all overflow-hidden shadow-sm hover:shadow-md flex flex-col ${n ? `border-2 border-[#C2266F]` : `border-[#FBCFE8]`}`}
             >
               <div className="relative h-48 w-full overflow-hidden bg-[#1F0C17]">
                 <div className="w-full h-full" style={programCover(e)} aria-hidden="true" />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#1E0513] via-[#1E0513]/40 to-transparent" />
                 <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
-                  <span className="px-3 py-1 rounded-full bg-white/95 backdrop-blur-md text-[#781539] text-[10px] font-extrabold uppercase tracking-wider shadow-sm">
+                  <span className="px-3 py-1 rounded-full bg-white/95 backdrop-blur-md text-[#781539] text-[11px] font-extrabold uppercase tracking-wider shadow-sm">
                     {t.label}
                   </span>
                   <div className="flex items-center gap-1.5">
-                    {n && <span className="px-2.5 py-1 rounded-full bg-[#EA3E8E] text-white text-[10px] font-extrabold">EN COURS</span>}
+                    {n && <span className="px-2.5 py-1 rounded-full bg-[#C2266F] text-white text-[11px] font-extrabold">EN COURS</span>}
                     <button
                       type="button"
                       onClick={() => be(e)}
@@ -419,28 +416,28 @@ export const ProgramsPage = ({ onStartWorkoutSession, onNavigateToPlanning }) =>
                 <div className="space-y-3.5">
                   <div className="grid grid-cols-3 gap-2 text-center">
                     <div className="p-2.5 rounded-2xl bg-[#FDF2F8] border border-[#FBCFE8]">
-                      <span className="text-[10px] font-bold text-[#7A616F] uppercase block">Durée</span>
+                      <span className="text-[11px] font-bold text-[#7A616F] uppercase block">Durée</span>
                       <span className="text-xs font-extrabold text-[#781539]">{e.durationWeeks} semaines</span>
                     </div>
                     <div className="p-2.5 rounded-2xl bg-[#FDF2F8] border border-[#FBCFE8]">
-                      <span className="text-[10px] font-bold text-[#7A616F] uppercase block">Fréquence</span>
+                      <span className="text-[11px] font-bold text-[#7A616F] uppercase block">Fréquence</span>
                       <span className="text-xs font-extrabold text-[#781539]">{e.sessionsPerWeek} séances/sem</span>
                     </div>
                     <div className="p-2.5 rounded-2xl bg-[#FDF2F8] border border-[#FBCFE8]">
-                      <span className="text-[10px] font-bold text-[#7A616F] uppercase block">Niveau</span>
+                      <span className="text-[11px] font-bold text-[#7A616F] uppercase block">Niveau</span>
                       <span className="text-xs font-extrabold text-[#781539]">{levelLabel(e.level)}</span>
                     </div>
                   </div>
                   <p className="text-xs text-[#593E4C] leading-relaxed">{e.description}</p>
                   <div className="space-y-1.5">
-                    <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#7A616F] block">Matériel requis :</span>
+                    <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#7A616F] block">Matériel requis :</span>
                     <div className="flex flex-wrap gap-1.5">
                       {e.equipment.map((e) => (
                         <button
                           key={e}
                           type="button"
                           onClick={() => v(g === e ? `all` : e)}
-                          className={`px-2.5 py-1 rounded-xl text-[10px] font-bold border transition-all ${g === e ? `bg-[#781539] text-white border-[#781539]` : `bg-[#F4E9F0] text-[#781539] border-[#FBCFE8] hover:bg-[#FCE7F3]`}`}
+                          className={`px-2.5 py-1 rounded-xl text-[11px] font-bold border transition-all ${g === e ? `bg-[#781539] text-white border-[#781539]` : `bg-[#F4E9F0] text-[#781539] border-[#FBCFE8] hover:bg-[#FCE7F3]`}`}
                         >
                           {e}
                         </button>
@@ -459,7 +456,7 @@ export const ProgramsPage = ({ onStartWorkoutSession, onNavigateToPlanning }) =>
                       className="w-full px-3.5 py-2.5 flex items-center justify-between text-xs font-extrabold text-[#3B0726] hover:bg-[#FCE7F3]/40 transition-colors"
                     >
                       <span className="flex items-center gap-1.5">
-                        <Layers className="w-3.5 h-3.5 text-[#EA3E8E]" />
+                        <Layers className="w-3.5 h-3.5 text-[#C2266F]" />
                         <span>Aperçu semaine par semaine ({e.weeks.length} semaines)</span>
                       </span>
                       {i === 1 ? <ChevronUp className="w-4 h-4 text-[#781539]" /> : <ChevronDown className="w-4 h-4 text-[#781539]" />}
@@ -478,7 +475,7 @@ export const ProgramsPage = ({ onStartWorkoutSession, onNavigateToPlanning }) =>
                                 <button
                                   type="button"
                                   onClick={() => Pe(e, t, 1)}
-                                  className="px-2 py-0.5 rounded-lg bg-[#781539] text-white text-[10px] font-bold shrink-0 hover:bg-[#EA3E8E]"
+                                  className="px-2 py-0.5 rounded-lg bg-[#781539] text-white text-[11px] font-bold shrink-0 hover:bg-[#C2266F]"
                                 >
                                   Lancer
                                 </button>
@@ -501,7 +498,7 @@ export const ProgramsPage = ({ onStartWorkoutSession, onNavigateToPlanning }) =>
                   <button
                     type="button"
                     onClick={() => Me(e)}
-                    className="flex-1 py-3 px-4 rounded-2xl bg-gradient-to-r from-[#781539] to-[#EA3E8E] hover:opacity-95 text-white font-extrabold text-xs flex items-center justify-center gap-1.5 shadow-md shadow-pink-500/20 transition-all cursor-pointer"
+                    className="flex-1 py-3 px-4 rounded-2xl bg-gradient-to-r from-[#781539] to-[#C2266F] hover:opacity-95 text-white font-extrabold text-xs flex items-center justify-center gap-1.5 shadow-sm transition-all cursor-pointer"
                   >
                     <Play className="w-3.5 h-3.5 fill-white" />
                     <span>{n ? `Reconfigurer les jours` : `Démarrer ce programme`}</span>
@@ -526,7 +523,7 @@ export const ProgramsPage = ({ onStartWorkoutSession, onNavigateToPlanning }) =>
                 <X className="w-5 h-5" />
               </button>
               <div className="absolute bottom-4 left-6 right-6 text-white">
-                <span className="px-2.5 py-0.5 rounded-full bg-[#EA3E8E] text-[10px] font-extrabold uppercase">{y.objectiveLabel}</span>
+                <span className="px-2.5 py-0.5 rounded-full bg-[#C2266F] text-[11px] font-extrabold uppercase">{y.objectiveLabel}</span>
                 <h2 className="text-xl sm:text-2xl font-extrabold font-display mt-1">{y.title}</h2>
                 <p className="text-xs text-pink-100">{y.subtitle}</p>
               </div>
@@ -535,7 +532,7 @@ export const ProgramsPage = ({ onStartWorkoutSession, onNavigateToPlanning }) =>
               {y.coachTips && y.coachTips.length > 0 && (
                 <div className="p-4 rounded-2xl bg-[#FDF2F8] border border-[#FBCFE8] space-y-1.5">
                   <span className="text-xs font-extrabold text-[#781539] flex items-center gap-1.5">
-                    <Sparkles className="w-4 h-4 text-[#EA3E8E]" /> Conseils Coach & Surcharge Progressive
+                    <Sparkles className="w-4 h-4 text-[#C2266F]" /> Conseils de la coach
                   </span>
                   {y.coachTips.map((e, t) => (
                     <p key={t} className="text-xs text-[#593E4C]">
@@ -592,7 +589,7 @@ export const ProgramsPage = ({ onStartWorkoutSession, onNavigateToPlanning }) =>
                                     onClick={() => {
                                       ;(b(null), Pe(y, t, e.weekNumber))
                                     }}
-                                    className="px-3 py-1.5 rounded-xl bg-[#781539] hover:bg-[#EA3E8E] text-white text-xs font-bold shrink-0 flex items-center gap-1"
+                                    className="px-3 py-1.5 rounded-xl bg-[#781539] hover:bg-[#C2266F] text-white text-xs font-bold shrink-0 flex items-center gap-1"
                                   >
                                     <Play className="w-3 h-3 fill-white" />
                                     <span>Démarrer</span>
@@ -622,10 +619,10 @@ export const ProgramsPage = ({ onStartWorkoutSession, onNavigateToPlanning }) =>
                   let e = y
                   ;(b(null), Me(e))
                 }}
-                className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#781539] to-[#EA3E8E] text-white text-xs font-extrabold flex items-center gap-1.5 shadow-md"
+                className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#781539] to-[#C2266F] text-white text-xs font-extrabold flex items-center gap-1.5 shadow-md"
               >
                 <Calendar className="w-4 h-4" />
-                <span>Planifier dans mon Calendrier</span>
+                <span>Planifier dans mon calendrier</span>
               </button>
             </div>
           </div>
@@ -636,7 +633,7 @@ export const ProgramsPage = ({ onStartWorkoutSession, onNavigateToPlanning }) =>
           <div className="w-full max-w-md bg-white rounded-[32px] border border-[#FBCFE8] p-6 shadow-2xl space-y-5 animate-in zoom-in-95 duration-150">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#EA3E8E] block">Planification Automatique</span>
+                <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#C2266F] block">Planification automatique</span>
                 <h3 className="text-lg font-extrabold text-[#1F0C17] font-display">Démarrer « {C.title} »</h3>
                 <p className="text-xs text-[#7A616F] mt-0.5">
                   Fréquence recommandée : <strong>{C.sessionsPerWeek} séances / semaine</strong> pendant {C.durationWeeks} semaines.
@@ -699,10 +696,10 @@ export const ProgramsPage = ({ onStartWorkoutSession, onNavigateToPlanning }) =>
               <button
                 type="button"
                 onClick={Ne}
-                className="flex-1 py-3 px-5 rounded-2xl bg-gradient-to-r from-[#781539] to-[#EA3E8E] text-white text-xs font-extrabold flex items-center justify-center gap-2 shadow-lg shadow-pink-500/25"
+                className="flex-1 py-3 px-5 rounded-2xl bg-gradient-to-r from-[#781539] to-[#C2266F] text-white text-xs font-extrabold flex items-center justify-center gap-2 shadow-sm"
               >
                 <Check className="w-4 h-4 stroke-[2.5]" />
-                <span>Activer & Planifier mes séances</span>
+                <span>Activer et planifier mes séances</span>
               </button>
             </div>
           </div>
@@ -713,8 +710,8 @@ export const ProgramsPage = ({ onStartWorkoutSession, onNavigateToPlanning }) =>
           <div className="w-full max-w-2xl bg-white rounded-[32px] border border-[#FBCFE8] p-6 shadow-2xl max-h-[92vh] flex flex-col animate-in zoom-in-95 duration-150">
             <div className="flex items-center justify-between pb-3 border-b border-[#FBCFE8]">
               <div>
-                <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#EA3E8E] block">Constructeur Sur-Mesure</span>
-                <h3 className="text-lg font-extrabold text-[#1F0C17] font-display">Créer mon Programme d’Entraînement</h3>
+                <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#C2266F] block">Programme sur mesure</span>
+                <h3 className="text-lg font-extrabold text-[#1F0C17] font-display">Créer mon programme</h3>
               </div>
               <button type="button" onClick={() => te(false)} className="p-2 rounded-full bg-[#FDF2F8] text-[#781539]">
                 <X className="w-4 h-4" />
@@ -852,7 +849,7 @@ export const ProgramsPage = ({ onStartWorkoutSession, onNavigateToPlanning }) =>
                                   label: e.isRest ? `Jour ${e.dayNumber} — Séance` : `Jour ${e.dayNumber} — Repos`,
                                 })
                               }
-                              className={`px-2 py-0.5 rounded-lg text-[10px] font-bold ${e.isRest ? `bg-neutral-200 text-neutral-700` : `bg-emerald-100 text-emerald-800`}`}
+                              className={`px-2 py-0.5 rounded-lg text-[11px] font-bold ${e.isRest ? `bg-neutral-200 text-neutral-700` : `bg-emerald-100 text-emerald-800`}`}
                             >
                               {e.isRest ? `Repos` : `Entraînement`}
                             </button>
@@ -893,7 +890,7 @@ export const ProgramsPage = ({ onStartWorkoutSession, onNavigateToPlanning }) =>
                                   }
                                   className="w-full px-2.5 py-1.5 rounded-lg border border-[#FBCFE8] bg-white text-[11px] font-semibold text-[#593E4C]"
                                 >
-                                  <option value="">Sans Finisher</option>
+                                  <option value="">Sans finisher</option>
                                   {FINISHERS.map((e) => (
                                     <option key={e.id} value={e.id}>
                                       🔥 {e.name}
@@ -921,7 +918,7 @@ export const ProgramsPage = ({ onStartWorkoutSession, onNavigateToPlanning }) =>
               <button
                 type="button"
                 onClick={Re}
-                className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#781539] to-[#EA3E8E] text-white text-xs font-extrabold flex items-center gap-1.5 shadow-md"
+                className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#781539] to-[#C2266F] text-white text-xs font-extrabold flex items-center gap-1.5 shadow-md"
               >
                 <FolderPlus className="w-4 h-4" />
                 <span>Enregistrer mon programme</span>
@@ -944,7 +941,7 @@ export const ProgramsPage = ({ onStartWorkoutSession, onNavigateToPlanning }) =>
               {j.durationWeeks} semaines.
             </p>
             <div className="p-3 rounded-2xl bg-[#FDF2F8] border border-[#FBCFE8]">
-              <p className="text-[10px] font-mono text-[#781539] break-all line-clamp-3">{exportProgramCode(j)}</p>
+              <p className="text-[11px] font-mono text-[#781539] break-all line-clamp-3">{exportProgramCode(j)}</p>
             </div>
             <div className="grid grid-cols-2 gap-2.5">
               <button
@@ -956,7 +953,7 @@ export const ProgramsPage = ({ onStartWorkoutSession, onNavigateToPlanning }) =>
                 className="py-3 px-3 rounded-2xl bg-[#781539] text-white text-xs font-extrabold flex items-center justify-center gap-1.5"
               >
                 <Copy className="w-3.5 h-3.5" />
-                <span>Copier le Code</span>
+                <span>Copier le code</span>
               </button>
               <button
                 type="button"
@@ -1018,7 +1015,7 @@ export const ProgramsPage = ({ onStartWorkoutSession, onNavigateToPlanning }) =>
                   <Trophy className="w-6 h-6" />
                 </div>
                 <div>
-                  <span className="text-[10px] font-extrabold uppercase tracking-widest text-pink-400 block">Bilan Officiel GlowUpLab</span>
+                  <span className="text-[11px] font-extrabold uppercase tracking-widest text-pink-400 block">Bilan Glow Up Lab</span>
                   <h3 className="text-xl font-extrabold font-display">{activeProgram.programTitle}</h3>
                 </div>
               </div>
@@ -1030,19 +1027,19 @@ export const ProgramsPage = ({ onStartWorkoutSession, onNavigateToPlanning }) =>
               <div className="p-3.5 rounded-2xl bg-white/5 border border-pink-500/25">
                 <Dumbbell className="w-4 h-4 text-pink-400 mx-auto mb-1" />
                 <span className="text-lg font-black block">{activeProgram.totalVolumeKg.toLocaleString(`fr-FR`)} kg</span>
-                <span className="text-[10px] text-pink-200/70 uppercase font-bold">Volume Total Soulevé</span>
+                <span className="text-[11px] text-pink-200/70 uppercase font-bold">Volume total soulevé</span>
               </div>
               <div className="p-3.5 rounded-2xl bg-white/5 border border-pink-500/25">
                 <CircleCheck className="w-4 h-4 text-emerald-400 mx-auto mb-1" />
                 <span className="text-lg font-black block">
                   {activeProgram.completedSessionCount} / {activeProgram.totalSessionsPlanned}
                 </span>
-                <span className="text-[10px] text-pink-200/70 uppercase font-bold">Séances Validées</span>
+                <span className="text-[11px] text-pink-200/70 uppercase font-bold">Séances validées</span>
               </div>
               <div className="p-3.5 rounded-2xl bg-white/5 border border-pink-500/25">
                 <Award className="w-4 h-4 text-amber-400 mx-auto mb-1" />
                 <span className="text-lg font-black block">{activeProgram.progressPercent}%</span>
-                <span className="text-[10px] text-pink-200/70 uppercase font-bold">Achèvement Global</span>
+                <span className="text-[11px] text-pink-200/70 uppercase font-bold">Progression globale</span>
               </div>
             </div>
             <div className="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-3">
@@ -1082,13 +1079,13 @@ export const ProgramsPage = ({ onStartWorkoutSession, onNavigateToPlanning }) =>
                     let t = e.start !== void 0 && e.end !== void 0 ? Number((e.end - e.start).toFixed(1)) : null
                     return (
                       <div key={e.label} className="p-2.5 rounded-xl bg-black/30 border border-white/10">
-                        <span className="text-[10px] text-pink-200/70 font-bold block">{e.label}</span>
+                        <span className="text-[11px] text-pink-200/70 font-bold block">{e.label}</span>
                         <span className="text-xs font-extrabold text-white block mt-0.5">
                           {e.end === void 0 ? `—` : `${e.end} ${e.unit}`}
                         </span>
                         {t !== null && (
                           <span
-                            className={`text-[10px] font-bold block ${t > 0 ? `text-emerald-400` : t < 0 ? `text-pink-400` : `text-white/50`}`}
+                            className={`text-[11px] font-bold block ${t > 0 ? `text-emerald-400` : t < 0 ? `text-pink-400` : `text-white/50`}`}
                           >
                             {t > 0 ? `+${t}` : t} {e.unit}
                           </span>
@@ -1116,7 +1113,7 @@ export const ProgramsPage = ({ onStartWorkoutSession, onNavigateToPlanning }) =>
             <button
               type="button"
               onClick={() => Oe(false)}
-              className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#EA3E8E] to-[#781539] text-white font-extrabold text-xs"
+              className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#C2266F] to-[#781539] text-white font-extrabold text-xs"
             >
               Continuer ma progression GlowUpLab
             </button>
@@ -1133,7 +1130,7 @@ export const ProgramsPage = ({ onStartWorkoutSession, onNavigateToPlanning }) =>
  */
 const COVER_GRADIENTS = {
   booty8: ['#F25C9E', '#B0215F', '#4A0A24'],
-  fessabdos8: ['#FFB3D1', '#EA3E8E', '#781539'],
+  fessabdos8: ['#FFB3D1', '#C2266F', '#781539'],
   vshape6: ['#E7C6F5', '#B07BD9', '#5B2A7E'],
   sablier10: ['#C2367A', '#781539', '#1F0C17'],
   debut4: ['#FDE3EF', '#F6A1CE', '#D4417F'],
@@ -1142,8 +1139,8 @@ const COVER_GRADIENTS = {
   maison6: ['#FFE0CC', '#F59AC6', '#C2367A'],
   reprise3: ['#FCEFF7', '#F9C6DB', '#C9A7F0'],
   force8: ['#8E2150', '#3C1628', '#12030D'],
-  express2: ['#FF8FBF', '#EA3E8E', '#5B1240'],
-  run2adv: ['#FFB199', '#EA3E8E', '#781539'],
+  express2: ['#FF8FBF', '#C2266F', '#5B1240'],
+  run2adv: ['#FFB199', '#C2266F', '#781539'],
   hyb2: ['#FFC9A8', '#E65A8C', '#5B1240'],
   hyb4: ['#C9A7F0', '#A12A5E', '#2C0F1D'],
 }

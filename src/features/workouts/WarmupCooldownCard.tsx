@@ -22,7 +22,7 @@ export const WarmupCooldownCard = ({ category = `lower-body` }) => {
     <div className="rounded-[28px] bg-white border border-[#E6E2D8] p-4 sm:p-5 shadow-xs space-y-3.5">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 border-b border-[#F5B8EE]">
         <div className="flex items-center gap-2">
-          <Icon name="stretch" className="w-5 h-5 text-[#EA3E8E] shrink-0" />
+          <Icon name="stretch" className="w-5 h-5 text-[#C2266F] shrink-0" />
           <div>
             <h3 className="font-display font-semibold text-sm text-[#141414]">Échauffement & Étirements Spécifiques</h3>
             <p className="text-[11px] text-[#6E6A63]">Protégez vos articulations et accélérez votre récupération</p>
@@ -86,7 +86,7 @@ export const WarmupCooldownCard = ({ category = `lower-body` }) => {
             onClick={() => i(e.id)}
             className={`px-3 py-1 rounded-full font-semibold whitespace-nowrap transition-all flex items-center gap-1.5 ${r === e.id ? `bg-[#F8A5F8] text-[#3B0726] border border-[#F8A5F8]` : `bg-[#F2EFE9] text-neutral-600 hover:bg-[#EAE6DE]`}`}
           >
-            <Icon name={e.icon} className="w-3.5 h-3.5 text-[#EA3E8E] shrink-0" />
+            <Icon name={e.icon} className="w-3.5 h-3.5 text-[#C2266F] shrink-0" />
             <span>{e.label}</span>
           </button>
         ))}
@@ -96,12 +96,12 @@ export const WarmupCooldownCard = ({ category = `lower-body` }) => {
           <div className="space-y-2.5">
             <div className="flex items-center justify-between text-xs font-semibold text-[#3B0726]">
               <span>Protocole d'activation dynamique avant la séance :</span>
-              <span className="text-[10px] text-neutral-500 font-normal">À faire avant les premières charges</span>
+              <span className="text-[11px] text-neutral-500 font-normal">À faire avant les premières charges</span>
             </div>
             <ol className="space-y-2">
               {a.warmup.map((e, t) => (
                 <li key={t} className="flex items-start gap-2.5 text-xs text-neutral-800">
-                  <span className="w-5 h-5 rounded-full bg-[#F3E3F5] text-[#3B0726] font-bold text-[10px] flex items-center justify-center shrink-0 mt-0.5">
+                  <span className="w-5 h-5 rounded-full bg-[#F3E3F5] text-[#3B0726] font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5">
                     {t + 1}
                   </span>
                   <span className="leading-relaxed">{e}</span>
@@ -115,12 +115,12 @@ export const WarmupCooldownCard = ({ category = `lower-body` }) => {
           <div className="space-y-2.5">
             <div className="flex items-center justify-between text-xs font-semibold text-[#3B0726]">
               <span>Retour au calme & Étirements passifs décompressants :</span>
-              <span className="text-[10px] text-neutral-500 font-normal">Tenir chaque étirement sans à-coups</span>
+              <span className="text-[11px] text-neutral-500 font-normal">Tenir chaque étirement sans à-coups</span>
             </div>
             <ol className="space-y-2">
               {a.cooldown.map((e, t) => (
                 <li key={t} className="flex items-start gap-2.5 text-xs text-neutral-800">
-                  <span className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[10px] flex items-center justify-center shrink-0 mt-0.5">
+                  <span className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5">
                     {t + 1}
                   </span>
                   <span className="leading-relaxed">{e}</span>

@@ -1,5 +1,5 @@
 // @ts-nocheck — composant porté automatiquement depuis l'app d'origine.
-export const MeasurementChart = ({ data = [38, 42, 36, 48, 44, 58, 64], badgeText, strokeColor = `#EA3E8E`, width = 200, height = 56 }) => {
+export const MeasurementChart = ({ data = [38, 42, 36, 48, 44, 58, 64], badgeText, strokeColor = `#C2266F`, width = 200, height = 56 }) => {
   let a = data.length >= 2 ? data : [35, 42, 38, 52, 48, 62],
     o = Math.min(...a),
     s = Math.max(...a) - o || 1,
@@ -27,7 +27,7 @@ export const MeasurementChart = ({ data = [38, 42, 36, 48, 44, 58, 64], badgeTex
   return (
     <div className="relative w-full select-none">
       {badgeText && (
-        <div className="absolute -top-1 right-2 px-2 py-0.5 rounded-full bg-[#FCFBF9] border border-[#E6E2D8] text-[10px] font-semibold text-[#141414] tabular-nums shadow-2xs">
+        <div className="absolute -top-1 right-2 px-2 py-0.5 rounded-full bg-[#FCFBF9] border border-[#E6E2D8] text-[11px] font-semibold text-[#141414] tabular-nums shadow-2xs">
           {badgeText}
         </div>
       )}

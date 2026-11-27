@@ -7,7 +7,7 @@ import { Sheet } from '../../components/Sheet'
 import { useWorkout } from '../../store/WorkoutStore'
 import { useClub } from '../../store/ClubStore'
 import { Check, ChevronDown, ChevronRight, Minus, PenLine, Plus, RotateCcw, Search, Target, Trash2 } from 'lucide-react'
-export const ProgressPage = () => {
+export const ProgressPage = ({ extras = null as import('react').ReactNode }) => {
   let {
       workouts,
       getPersonalRecords,
@@ -431,10 +431,7 @@ export const ProgressPage = () => {
     <div className="space-y-5 animate-in fade-in duration-150">
       <div className="flex items-end justify-between gap-3 pt-1">
         <div>
-          <span className="font-compact text-[11px] font-semibold uppercase tracking-wider text-[#781539] block">Analyses & Évolution</span>
-          <h1 className="text-2xl sm:text-4xl font-display font-bold tracking-tight text-[#1F0C17] mt-0.5">
-            Mon <span className="font-serif-ny italic font-normal text-[#781539]">suivi</span>
-          </h1>
+          <h1 className="text-3xl sm:text-4xl font-display font-bold tracking-tight text-[#1F0C17]">Suivi</h1>
         </div>
         <button
           onClick={Ue}
@@ -444,6 +441,7 @@ export const ProgressPage = () => {
           <span>Nouvelle mesure</span>
         </button>
       </div>
+      {extras}
       <div className="p-1 rounded-2xl bg-[#F4E9F0] grid grid-cols-4 gap-1">
         {[
           {
@@ -551,7 +549,7 @@ export const ProgressPage = () => {
           <div className="p-5 rounded-[28px] bg-[#F4E9F0] space-y-3.5">
             <div className="flex items-center justify-between">
               <div>
-                <span className="font-compact text-[10px] font-semibold uppercase tracking-wider text-[#781539] block">
+                <span className="font-compact text-[11px] font-semibold uppercase tracking-wider text-[#781539] block">
                   Assiduité sur 4 semaines
                 </span>
                 <h2 className="font-display font-bold text-base text-[#1F0C17]">Calendrier de régularité (28 jours)</h2>
@@ -575,7 +573,7 @@ export const ProgressPage = () => {
           </div>
           <div className="p-5 rounded-[28px] bg-[#F4E9F0] space-y-3.5">
             <div>
-              <span className="font-compact text-[10px] font-semibold uppercase tracking-wider text-[#781539] block">
+              <span className="font-compact text-[11px] font-semibold uppercase tracking-wider text-[#781539] block">
                 Équilibre d’entraînement
               </span>
               <h2 className="font-display font-bold text-base text-[#1F0C17]">Répartition par zone musculaire</h2>
@@ -596,7 +594,7 @@ export const ProgressPage = () => {
                   </div>
                   <div className="w-full h-2.5 rounded-full bg-white overflow-hidden">
                     <div
-                      className="h-full rounded-full bg-gradient-to-r from-[#781539] to-[#EA3E8E] transition-all duration-300"
+                      className="h-full rounded-full bg-gradient-to-r from-[#781539] to-[#C2266F] transition-all duration-300"
                       style={{
                         width: `${Math.max(e.pct, e.sets > 0 ? 6 : 0)}%`,
                       }}
@@ -610,10 +608,10 @@ export const ProgressPage = () => {
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-2.5 min-w-0">
                 <div className="w-9 h-9 rounded-2xl bg-white text-[#781539] flex items-center justify-center shrink-0 shadow-2xs">
-                  <Target className="w-4 h-4 text-[#EA3E8E]" />
+                  <Target className="w-4 h-4 text-[#C2266F]" />
                 </div>
                 <div className="min-w-0">
-                  <span className="font-compact text-[10px] font-semibold uppercase tracking-wider text-[#781539] block">
+                  <span className="font-compact text-[11px] font-semibold uppercase tracking-wider text-[#781539] block">
                     Focus personnel
                   </span>
                   <h2 className="font-display font-bold text-base text-[#1F0C17] truncate">Mes objectifs</h2>
@@ -691,7 +689,7 @@ export const ProgressPage = () => {
           <div className="p-5 rounded-[28px] bg-grainy-pink space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
               <div>
-                <span className="font-compact text-[10px] font-semibold uppercase tracking-wider text-[#781539] block">
+                <span className="font-compact text-[11px] font-semibold uppercase tracking-wider text-[#781539] block">
                   Courbe de surcharge progressive
                 </span>
                 <h2 className="font-display font-bold text-lg text-[#1F0C17]">Évolution par exercice</h2>
@@ -744,24 +742,24 @@ export const ProgressPage = () => {
                   <div className="space-y-3">
                     <div className="grid grid-cols-3 gap-2">
                       <div className="p-3 rounded-2xl bg-white/85">
-                        <span className="text-[10px] font-semibold text-[#7A616F] block">Dernière séance</span>
+                        <span className="text-[11px] font-semibold text-[#7A616F] block">Dernière séance</span>
                         <span className="font-mono text-lg font-bold text-[#1F0C17]">{n} kg</span>
                       </div>
                       <div className="p-3 rounded-2xl bg-white/85">
-                        <span className="text-[10px] font-semibold text-[#7A616F] block">Record absolu</span>
+                        <span className="text-[11px] font-semibold text-[#7A616F] block">Record absolu</span>
                         <span className="font-mono text-lg font-bold text-[#781539]">{r} kg</span>
                       </div>
                       <div className="p-3 rounded-2xl bg-white/85">
-                        <span className="text-[10px] font-semibold text-[#7A616F] block">Progression</span>
-                        <span className="font-mono text-lg font-bold text-[#EA3E8E]">{i >= 0 ? `+${i}` : i} kg</span>
+                        <span className="text-[11px] font-semibold text-[#7A616F] block">Progression</span>
+                        <span className="font-mono text-lg font-bold text-[#C2266F]">{i >= 0 ? `+${i}` : i} kg</span>
                       </div>
                     </div>
                     <div className="w-full overflow-hidden rounded-2xl bg-white/75 p-3">
                       <svg viewBox="0 0 360 130" className="w-full h-32 overflow-visible">
                         <defs>
                           <linearGradient id="loadFillGrad" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stopColor="#EA3E8E" stopOpacity="0.32" />
-                            <stop offset="100%" stopColor="#EA3E8E" stopOpacity="0.0" />
+                            <stop offset="0%" stopColor="#C2266F" stopOpacity="0.32" />
+                            <stop offset="100%" stopColor="#C2266F" stopOpacity="0.0" />
                           </linearGradient>
                         </defs>
                         <path d={areaPath} fill="url(#loadFillGrad)" />
@@ -769,13 +767,13 @@ export const ProgressPage = () => {
                         {coords.map((e, t) => (
                           <g key={t}>
                             <circle cx={e.x} cy={e.y} r="4.5" fill="#FFFFFF" stroke="#781539" strokeWidth="2.5" />
-                            <text x={e.x} y={e.y - 9} textAnchor="middle" className="text-[10px] font-mono font-bold fill-[#1F0C17]">
+                            <text x={e.x} y={e.y - 9} textAnchor="middle" className="text-[11px] font-mono font-bold fill-[#1F0C17]">
                               {e.val}
                             </text>
                           </g>
                         ))}
                       </svg>
-                      <div className="flex justify-between text-[10px] font-semibold text-[#7A616F] px-1 mt-1">
+                      <div className="flex justify-between text-[11px] font-semibold text-[#7A616F] px-1 mt-1">
                         <span>
                           {new Date(Ie[0].date).toLocaleDateString(`fr-FR`, {
                             day: `2-digit`,
@@ -876,14 +874,14 @@ export const ProgressPage = () => {
         <div className="space-y-5">
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
             <div className="p-4 rounded-[24px] bg-[#F4E9F0] space-y-1">
-              <span className="font-compact text-[10px] font-semibold uppercase tracking-wider text-[#781539] block">
+              <span className="font-compact text-[11px] font-semibold uppercase tracking-wider text-[#781539] block">
                 Indice Sablier (Taille/Hanches)
               </span>
               <p className="font-mono text-2xl font-bold text-[#1F0C17]">{Be || `—`}</p>
               <span className="text-[11px] text-[#7A616F] block">{Be ? `Harmonie taille / fessiers` : `Renseigne taille + hanches`}</span>
             </div>
             <div className="p-4 rounded-[24px] bg-[#F4E9F0] space-y-1">
-              <span className="font-compact text-[10px] font-semibold uppercase tracking-wider text-[#781539] block">
+              <span className="font-compact text-[11px] font-semibold uppercase tracking-wider text-[#781539] block">
                 Hanches / Fessiers
               </span>
               <p className="font-mono text-2xl font-bold text-[#781539]">{Re?.hips ? `${Re.hips} cm` : `—`}</p>
@@ -894,7 +892,7 @@ export const ProgressPage = () => {
               </span>
             </div>
             <div className="col-span-2 sm:col-span-1 p-4 rounded-[24px] bg-[#F4E9F0] space-y-1">
-              <span className="font-compact text-[10px] font-semibold uppercase tracking-wider text-[#781539] block">Tour de taille</span>
+              <span className="font-compact text-[11px] font-semibold uppercase tracking-wider text-[#781539] block">Tour de taille</span>
               <p className="font-mono text-2xl font-bold text-[#1F0C17]">{Re?.waist ? `${Re.waist} cm` : `—`}</p>
               <span className="text-[11px] text-[#7A616F] block">
                 {ze?.waist && Re?.waist
@@ -906,7 +904,7 @@ export const ProgressPage = () => {
           <div className="p-5 rounded-[28px] bg-grainy-pink space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
-                <span className="font-compact text-[10px] font-semibold uppercase tracking-wider text-[#781539] block">
+                <span className="font-compact text-[11px] font-semibold uppercase tracking-wider text-[#781539] block">
                   Suivi morphologique
                 </span>
                 <h2 className="font-display font-bold text-lg text-[#1F0C17]">Courbe de mes mensurations</h2>
@@ -948,8 +946,8 @@ export const ProgressPage = () => {
                       <path d={linePath} fill="none" stroke="#781539" strokeWidth="3" strokeLinecap="round" />
                       {coords.map((e, n) => (
                         <g key={n}>
-                          <circle cx={e.x} cy={e.y} r="4.5" fill="#FFFFFF" stroke="#EA3E8E" strokeWidth="2.5" />
-                          <text x={e.x} y={e.y - 9} textAnchor="middle" className="text-[10px] font-mono font-bold fill-[#1F0C17]">
+                          <circle cx={e.x} cy={e.y} r="4.5" fill="#FFFFFF" stroke="#C2266F" strokeWidth="2.5" />
+                          <text x={e.x} y={e.y - 9} textAnchor="middle" className="text-[11px] font-mono font-bold fill-[#1F0C17]">
                             {e.val}
                             {t}
                           </text>
@@ -968,12 +966,12 @@ export const ProgressPage = () => {
           {Le.length >= 2 && Ye && Xe && (
             <div className="p-5 rounded-[28px] bg-[#F4E9F0] space-y-3.5">
               <div>
-                <span className="font-compact text-[10px] font-semibold uppercase tracking-wider text-[#781539] block">Avant / Après</span>
+                <span className="font-compact text-[11px] font-semibold uppercase tracking-wider text-[#781539] block">Avant / Après</span>
                 <h3 className="font-display font-bold text-base text-[#1F0C17]">Comparateur entre deux dates</h3>
               </div>
               <div className="grid grid-cols-2 gap-2.5">
                 <div>
-                  <label className="text-[10px] font-semibold text-[#7A616F] uppercase block mb-1">Date de départ</label>
+                  <label className="text-[11px] font-semibold text-[#7A616F] uppercase block mb-1">Date de départ</label>
                   <select
                     value={Ye.id}
                     onChange={(e) => ie(e.target.value)}
@@ -987,7 +985,7 @@ export const ProgressPage = () => {
                   </select>
                 </div>
                 <div>
-                  <label className="text-[10px] font-semibold text-[#7A616F] uppercase block mb-1">Date comparée</label>
+                  <label className="text-[11px] font-semibold text-[#7A616F] uppercase block mb-1">Date comparée</label>
                   <select
                     value={Xe.id}
                     onChange={(e) => oe(e.target.value)}
@@ -1016,7 +1014,7 @@ export const ProgressPage = () => {
                         </span>
                         {r !== null && (
                           <span
-                            className={`font-mono text-xs font-bold ${r > 0 ? `text-[#781539]` : r < 0 ? `text-[#EA3E8E]` : `text-[#7A616F]`}`}
+                            className={`font-mono text-xs font-bold ${r > 0 ? `text-[#781539]` : r < 0 ? `text-[#C2266F]` : `text-[#7A616F]`}`}
                           >
                             {r > 0 ? `+${r}` : r} {e.unit}
                           </span>
@@ -1174,7 +1172,7 @@ export const ProgressPage = () => {
                                 <div className="flex flex-wrap items-center justify-between gap-2">
                                   <span className="font-display font-bold text-xs text-[#1F0C17] block">{e.exerciseName}</span>
                                   {e.replacedFrom && (
-                                    <span className="px-2 py-0.5 rounded-full bg-[#FCE7F3] text-[#781539] text-[10px] font-semibold">
+                                    <span className="px-2 py-0.5 rounded-full bg-[#FCE7F3] text-[#781539] text-[11px] font-semibold">
                                       {e.replacedFrom} remplacé par {e.exerciseName}
                                     </span>
                                   )}

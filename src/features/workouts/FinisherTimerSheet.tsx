@@ -189,7 +189,7 @@ export const FinisherTimerSheet = ({
               <Flame className="w-5 h-5" />
             </div>
             <div>
-              <span className="text-[10px] font-bold uppercase tracking-widest text-pink-400 block">
+              <span className="text-[11px] font-bold uppercase tracking-widest text-pink-400 block">
                 {isHotSuggestion && !l ? `Suggestion Dynamique à Chaud` : `Module Finisher Interactif`}
               </span>
               <h3 className="text-base font-extrabold text-white leading-tight">{l ? l.name : `Dernière ligne droite !`}</h3>
@@ -292,7 +292,7 @@ export const FinisherTimerSheet = ({
                   <button
                     type="button"
                     onClick={le}
-                    className={`px-6 py-3 rounded-2xl font-extrabold text-sm flex items-center gap-2 transition-all shadow-lg ${p ? `bg-amber-500 hover:bg-amber-600 text-slate-950` : `bg-pink-600 hover:bg-pink-500 text-white shadow-pink-600/30`}`}
+                    className={`px-6 py-3 rounded-2xl font-extrabold text-sm flex items-center gap-2 transition-all shadow-lg ${p ? `bg-amber-500 hover:bg-amber-600 text-slate-950` : `bg-pink-600 hover:bg-pink-500 text-white`}`}
                   >
                     {p ? (
                       <>
@@ -337,7 +337,7 @@ export const FinisherTimerSheet = ({
                   </select>
                   <div className="space-y-1.5 pt-1">
                     <div className="flex justify-between text-xs font-extrabold">
-                      <span className="text-pink-200">Progression du Challenge</span>
+                      <span className="text-pink-200">Progression du défi</span>
                       <span className="text-emerald-400">{w} / 100 reps</span>
                     </div>
                     <div className="w-full h-3 bg-black/40 rounded-full overflow-hidden border border-white/10">
@@ -455,7 +455,7 @@ export const FinisherTimerSheet = ({
                     key={e.id}
                     type="button"
                     onClick={() => c(e.id)}
-                    className={`py-2.5 px-2 rounded-xl text-xs font-extrabold border transition-all text-center ${s === e.id ? `bg-pink-600 border-pink-400 text-white shadow-lg shadow-pink-600/25` : `bg-white/5 border-white/10 text-pink-200/70 hover:bg-white/10`}`}
+                    className={`py-2.5 px-2 rounded-xl text-xs font-extrabold border transition-all text-center ${s === e.id ? `bg-pink-600 border-pink-400 text-white shadow-sm` : `bg-white/5 border-white/10 text-pink-200/70 hover:bg-white/10`}`}
                   >
                     {e.label}
                   </button>
@@ -475,10 +475,10 @@ export const FinisherTimerSheet = ({
                         <div className="space-y-1">
                           <div className="flex items-center gap-2 flex-wrap">
                             <span className="text-sm font-extrabold text-white group-hover:text-pink-300 transition-colors">{e.name}</span>
-                            <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-pink-500/20 text-pink-300 border border-pink-500/30">
+                            <span className="px-2 py-0.5 rounded-md text-[11px] font-bold bg-pink-500/20 text-pink-300 border border-pink-500/30">
                               {e.durationLabel}
                             </span>
-                            <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-white/10 text-pink-100/80">
+                            <span className="px-2 py-0.5 rounded-md text-[11px] font-bold bg-white/10 text-pink-100/80">
                               {e.executionMode === `interval`
                                 ? `Chrono Intervalle`
                                 : e.executionMode === `countdown`

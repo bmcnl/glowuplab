@@ -15,11 +15,11 @@ export function PlanningRoute() {
 
 export function ProgramsRoute() {
   const navigate = useNavigate()
-  return <><ProgramsExtras /><ProgramsPage onStartWorkoutSession={() => navigate('/seance')} onNavigateToPlanning={() => navigate('/planning')} /></>
+  return <ProgramsPage onStartWorkoutSession={() => navigate('/seance')} onNavigateToPlanning={() => navigate('/planning')} extras={<ProgramsExtras />} />
 }
 
 export function ProgressRoute() {
-  return <><Insights /><ProgressExtras /><ProgressPage /></>
+  return <ProgressPage extras={<><Insights /><ProgressExtras /></>} />
 }
 
 export function MeasurementsRoute() {

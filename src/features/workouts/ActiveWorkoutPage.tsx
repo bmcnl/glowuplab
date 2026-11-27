@@ -551,7 +551,7 @@ export const ActiveWorkoutPage = ({ onFinishWorkout, onExit }) => {
               <Icon name="stopwatch" className="w-4 h-4" />
             </span>
             <div>
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[#C29DB2] block">Récupération</span>
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#C29DB2] block">Récupération</span>
               <span className="font-mono font-extrabold text-xl sm:text-2xl tabular-nums text-white">
                 {Math.floor(m / 60)}:{String(m % 60).padStart(2, `0`)}
               </span>
@@ -633,13 +633,13 @@ export const ActiveWorkoutPage = ({ onFinishWorkout, onExit }) => {
               <div className="flex items-start justify-between gap-2.5 pb-2.5 border-b border-white/6">
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-[10px] font-extrabold text-[#EA3E8E] uppercase tracking-wider">Ex {t + 1}</span>
+                    <span className="text-[11px] font-extrabold text-[#EA3E8E] uppercase tracking-wider">Ex {t + 1}</span>
                     <span className="text-[11px] text-[#A88096] truncate">
                       · {equipmentMeta(e.equipment).label}
                       {e.restSeconds > 0 ? ` · ${e.restSeconds}s` : ``}
                     </span>
                     {c && (
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#EA3E8E] text-white text-[9px] font-extrabold">
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#EA3E8E] text-white text-[11px] font-extrabold">
                         <Icon name="sparkle" className="w-2.5 h-2.5 text-white" />
                         <span>Record</span>
                       </span>
@@ -655,7 +655,7 @@ export const ActiveWorkoutPage = ({ onFinishWorkout, onExit }) => {
                         <button
                           type="button"
                           onClick={() => Ke(t, e.id)}
-                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white text-[#781539] font-bold text-[10px] hover:bg-[#FCE7F3] transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white text-[#781539] font-bold text-[11px] hover:bg-[#FCE7F3] transition-colors cursor-pointer"
                         >
                           <RotateCcw className="w-2.5 h-2.5" />
                           <span>Annuler</span>
@@ -725,7 +725,7 @@ export const ActiveWorkoutPage = ({ onFinishWorkout, onExit }) => {
                 <div className="p-3.5 rounded-2xl bg-[#210519] border border-[#EA3E8E]/40 space-y-2.5 animate-in fade-in duration-150">
                   <div className="flex items-center justify-between gap-2">
                     <div>
-                      <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#EA3E8E] block">
+                      <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#EA3E8E] block">
                         Machine occupée ? · Même muscle ciblé
                       </span>
                       <p className="text-xs font-bold text-white">Choisis une alternative (conserve tes {e.sets.length} séries) :</p>
@@ -828,7 +828,7 @@ export const ActiveWorkoutPage = ({ onFinishWorkout, onExit }) => {
                         </span>
                       </div>
                       {activeProgram && (
-                        <span className="px-2 py-0.5 rounded-full bg-[#EA3E8E]/25 text-[#FBCFE8] text-[10px] font-extrabold">
+                        <span className="px-2 py-0.5 rounded-full bg-[#EA3E8E]/25 text-[#FBCFE8] text-[11px] font-extrabold">
                           Semaine {activeProgram.currentWeek}/{activeProgram.durationWeeks}
                         </span>
                       )}
@@ -841,7 +841,7 @@ export const ActiveWorkoutPage = ({ onFinishWorkout, onExit }) => {
                             <button
                               type="button"
                               onClick={() => et(t, r.weight, r.reps)}
-                              className="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white text-[10px] font-bold transition-colors"
+                              className="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white text-[11px] font-bold transition-colors"
                             >
                               Même charge ({r.weight} kg)
                             </button>
@@ -850,7 +850,7 @@ export const ActiveWorkoutPage = ({ onFinishWorkout, onExit }) => {
                             <button
                               type="button"
                               onClick={() => et(t, n.suggestedWeight)}
-                              className="px-2.5 py-1 rounded-lg bg-[#EA3E8E] hover:bg-pink-500 text-white text-[10px] font-extrabold transition-colors"
+                              className="px-2.5 py-1 rounded-lg bg-[#EA3E8E] hover:bg-pink-500 text-white text-[11px] font-extrabold transition-colors"
                             >
                               +2 kg ({n.suggestedWeight} kg)
                             </button>
@@ -858,7 +858,7 @@ export const ActiveWorkoutPage = ({ onFinishWorkout, onExit }) => {
                           <button
                             type="button"
                             onClick={() => et(t, r?.weight ?? e.sets[0]?.targetWeight ?? 0, n.suggestedReps)}
-                            className="px-2.5 py-1 rounded-lg bg-emerald-500/25 hover:bg-emerald-500/40 border border-emerald-400/40 text-emerald-200 text-[10px] font-extrabold transition-colors"
+                            className="px-2.5 py-1 rounded-lg bg-emerald-500/25 hover:bg-emerald-500/40 border border-emerald-400/40 text-emerald-200 text-[11px] font-extrabold transition-colors"
                           >
                             +2 reps ({n.suggestedReps} reps)
                           </button>
@@ -889,7 +889,7 @@ export const ActiveWorkoutPage = ({ onFinishWorkout, onExit }) => {
                         </span>
                         <div>
                           <span className="font-display font-bold text-xs text-white block leading-none">Série {r + 1}</span>
-                          <span className="text-[10px] text-[#A88096] block mt-0.5">{n.completed ? `Validée` : `En attente`}</span>
+                          <span className="text-[11px] text-[#A88096] block mt-0.5 whitespace-nowrap">{n.completed ? `Validée` : `À faire`}</span>
                         </div>
                       </button>
                       <div className="flex items-center gap-2">
@@ -969,7 +969,7 @@ export const ActiveWorkoutPage = ({ onFinishWorkout, onExit }) => {
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <Flame className="w-4 h-4 text-[#EA3E8E]" />
-              <span className="font-compact text-xs font-extrabold text-white uppercase tracking-wider">Module Finisher (3 à 8 min)</span>
+              <span className="font-compact text-xs font-extrabold text-white uppercase tracking-wider">Finisher (3 à 8 min)</span>
             </div>
             <button
               type="button"
@@ -979,7 +979,7 @@ export const ActiveWorkoutPage = ({ onFinishWorkout, onExit }) => {
               className="px-3 py-1.5 rounded-full bg-gradient-to-r from-[#EA3E8E] to-[#781539] text-white text-[11px] font-extrabold flex items-center gap-1.5 shadow-md shadow-pink-500/20 hover:opacity-95"
             >
               <Timer className="w-3.5 h-3.5" />
-              <span>Ouvrir Chrono Finisher</span>
+              <span>Ouvrir le chrono finisher</span>
             </button>
           </div>
           {ne && (
@@ -989,7 +989,7 @@ export const ActiveWorkoutPage = ({ onFinishWorkout, onExit }) => {
                 <span>Finisher validé : {ee}</span>
               </div>
               {ne.isNewRecord && (
-                <span className="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-black">NOUVEAU RECORD !</span>
+                <span className="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[11px] font-black">NOUVEAU RECORD !</span>
               )}
             </div>
           )}
@@ -1042,7 +1042,7 @@ export const ActiveWorkoutPage = ({ onFinishWorkout, onExit }) => {
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-2">
                           <span className="text-xs font-extrabold text-white">{e.name}</span>
-                          <span className="px-2 py-0.5 rounded-full bg-white/10 text-[10px] font-bold text-pink-200">
+                          <span className="px-2 py-0.5 rounded-full bg-white/10 text-[11px] font-bold text-pink-200">
                             {e.durationLabel}
                           </span>
                         </div>
@@ -1254,7 +1254,7 @@ export const ActiveWorkoutPage = ({ onFinishWorkout, onExit }) => {
                         {t && <Star className="w-3.5 h-3.5 fill-[#EA3E8E] text-[#EA3E8E] shrink-0" />}
                         <span className="font-display font-bold text-xs sm:text-sm text-[#1F0C17] truncate">{e.name}</span>
                         {r && (
-                          <span className="px-2 py-0.5 rounded-full bg-[#FCE7F3] text-[#781539] text-[9px] font-extrabold shrink-0">
+                          <span className="px-2 py-0.5 rounded-full bg-[#FCE7F3] text-[#781539] text-[11px] font-extrabold shrink-0">
                             Déjà dans la séance
                           </span>
                         )}

@@ -13,11 +13,12 @@ import { Modal } from './ui'
 export const DEFAULT_SPOTIFY = 'https://open.spotify.com/playlist/37i9dQZF1DXdLEN7aqioXM'
 
 const NAV: { to: string; label: string; short?: string; icon: IconName; mobile?: boolean }[] = [
+  // Mobile : 5 onglets au plus, en mots entiers. Exercices et Planning s'ouvrent depuis Séances et l'accueil.
   { to: '/', label: 'Accueil', icon: 'home', mobile: true },
-  { to: '/programmes', label: 'Programmes', short: 'Progr.', icon: 'sparkle', mobile: true },
-  { to: '/exercices', label: 'Exercices', short: 'Exos', icon: 'dumbbell', mobile: true },
-  { to: '/seances', label: 'Séances', icon: 'weightlifter' },
-  { to: '/planning', label: 'Planning', icon: 'calendar', mobile: true },
+  { to: '/seances', label: 'Séances', icon: 'weightlifter', mobile: true },
+  { to: '/programmes', label: 'Programmes', icon: 'sparkle', mobile: true },
+  { to: '/planning', label: 'Planning', icon: 'calendar' },
+  { to: '/exercices', label: 'Exercices', icon: 'dumbbell' },
   { to: '/suivi', label: 'Suivi', icon: 'heart-pulse', mobile: true },
   { to: '/social', label: 'Le Club', short: 'Club', icon: 'user', mobile: true },
 ]
@@ -58,7 +59,7 @@ export function AppShell() {
           </span>
           <Logo size={36} />
         </button>
-        <button onClick={() => navigate('/seances')} className="mb-6 flex items-center justify-center gap-2 rounded-full bg-[#781539] py-3 text-sm font-semibold text-white shadow-md shadow-[#781539]/25 transition hover:bg-[#6d1438]">
+        <button onClick={() => navigate('/seances')} className="mb-6 flex items-center justify-center gap-2 rounded-full bg-[#781539] py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#6d1438]">
           <Plus size={16} /> Nouvelle séance
         </button>
         <nav className="flex flex-1 flex-col gap-1" aria-label="Navigation principale">
@@ -106,11 +107,11 @@ export function AppShell() {
         <main className="pb-28 md:pb-10">
           {activeWorkout && !inSession && (
             <div className="sticky top-[57px] z-20 px-4 pt-3 md:top-0 md:px-8">
-              <div className="flex items-center justify-between gap-3 rounded-2xl bg-[#781539] px-3 py-2.5 text-white shadow-lg shadow-[#781539]/30">
+              <div className="flex items-center justify-between gap-3 rounded-2xl bg-[#781539] px-3 py-2.5 text-white shadow-sm">
                 <button onClick={() => navigate('/seance')} className="flex min-w-0 items-center gap-3 text-left">
                   <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-white/15"><Icon name="weightlifter" className="size-5" /></span>
                   <span className="min-w-0">
-                    <span className="block text-[10px] font-bold uppercase tracking-wider text-blush-line">Séance en cours</span>
+                    <span className="block text-[11px] font-bold uppercase tracking-wider text-blush-line">Séance en cours</span>
                     <span className="block truncate text-sm font-semibold">{activeWorkout.name}</span>
                   </span>
                 </button>
@@ -130,13 +131,8 @@ export function AppShell() {
       {/* Navigation basse (mobile) */}
       {!inSession && (
         <nav aria-label="Navigation principale" className="pb-safe fixed inset-x-0 bottom-0 z-40 md:hidden">
-          <div className="relative mx-3 mb-3 flex items-center rounded-[1.75rem] bg-[#3b0726]/95 px-1 py-1.5 shadow-xl backdrop-blur-md">
-            {NAV.filter((n) => n.mobile).slice(0, 3).map((n) => <BottomItem key={n.to} {...n} />)}
-            <button onClick={() => navigate(activeWorkout ? '/seance' : '/seances')} aria-label="Séance"
-              className="mx-1 -mt-7 flex size-14 shrink-0 flex-col items-center justify-center rounded-full bg-pink text-white shadow-lg shadow-pink/40 ring-4 ring-bg">
-              <Plus size={20} /><span className="text-[9px] font-bold">Séance</span>
-            </button>
-            {NAV.filter((n) => n.mobile).slice(3).map((n) => <BottomItem key={n.to} {...n} />)}
+          <div className="flex items-stretch border-t border-white/10 bg-[#3b0726] px-1">
+            {NAV.filter((n) => n.mobile).map((n) => <BottomItem key={n.to} {...n} />)}
           </div>
         </nav>
       )}
@@ -149,9 +145,10 @@ export function AppShell() {
 
 function BottomItem({ to, label, short, icon }: { to: string; label: string; short?: string; icon: IconName }) {
   return (
-    <NavLink to={to} end={to === '/'} className={({ isActive }) => `flex min-w-0 flex-1 flex-col items-center gap-0.5 py-1 text-[10px] font-semibold transition ${isActive ? 'text-white' : 'text-[#fbcfe8]/70'}`}>
+    <NavLink to={to} end={to === '/'} className={({ isActive }) => `flex min-h-[52px] min-w-0 flex-1 flex-col items-center justify-center gap-1 pt-2 pb-1.5 text-[11px] font-semibold ${isActive ? 'text-white' : 'text-[#c193ae]'}`}>
       {({ isActive }) => (<>
-        <Icon name={icon} className={`size-5 ${isActive ? 'scale-110' : ''} transition`} />
+        <span className={`h-0.5 w-6 rounded-full ${isActive ? 'bg-[#f59ac6]' : 'bg-transparent'}`} aria-hidden="true" />
+        <Icon name={icon} className="size-[22px]" />
         <span>{short ?? label}</span>
       </>)}
     </NavLink>

@@ -30,7 +30,7 @@ export const GearList = ({ exercise, exercises, variant = `card`, title, classNa
       <div className="min-w-0 flex-1 space-y-1.5">
         <div className="flex items-center justify-between gap-2">
           <h4 className="font-display font-bold text-xs text-[#1F0C17]">{title || `Pense à prendre ton matériel avant de démarrer !`}</h4>
-          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white text-[#781539] shrink-0">
+          <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white text-[#781539] shrink-0">
             {gear.length} {gear.length > 1 ? `équipements` : `équipement`}
           </span>
         </div>
@@ -65,7 +65,7 @@ export const GearList = ({ exercise, exercises, variant = `card`, title, classNa
             <div className="min-w-0 flex-1 space-y-0.5">
               <div className="flex items-center justify-between gap-2">
                 <span className="font-bold text-[#1F0C17]">{e.name}</span>
-                <span className="text-[10px] font-semibold text-[#781539] bg-[#FCE7F3] px-2 py-0.5 rounded-full shrink-0">{e.reason}</span>
+                <span className="text-[11px] font-semibold text-[#781539] bg-[#FCE7F3] px-2 py-0.5 rounded-full shrink-0">{e.reason}</span>
               </div>
               <p className="text-[#7A616F] text-[11px] leading-relaxed">{e.tip}</p>
             </div>
@@ -73,7 +73,7 @@ export const GearList = ({ exercise, exercises, variant = `card`, title, classNa
         ))}
       </div>
       <div className="pt-1 flex items-center gap-1.5 text-[11px] text-[#781539] font-medium bg-[#FFF5F8] p-2.5 rounded-xl">
-        <Sparkles className="w-3.5 h-3.5 text-[#EA3E8E] shrink-0" />
+        <Sparkles className="w-3.5 h-3.5 text-[#C2266F] shrink-0" />
         <span>Glisse ce matériel dans ton sac pour être 100% autonome et performante !</span>
       </div>
     </div>

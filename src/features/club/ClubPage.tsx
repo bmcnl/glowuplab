@@ -17,11 +17,11 @@ const TABS: { id: Tab; label: string }[] = [
   { id: 'challenges', label: 'Défis' },
   { id: 'profile', label: 'Mon profil' },
 ]
-const COLORS = ['#781539', '#EA3E8E', '#9D4E7A', '#C2185B', '#701A75', '#BE185D']
+const COLORS = ['#781539', '#C2266F', '#9D4E7A', '#C2185B', '#701A75', '#BE185D']
 const DAY = 86400000
 type StoryKind = 'session' | 'note' | 'rest' | 'pr' | 'motivation'
 const STKIND: Record<StoryKind, string> = { session: 'Séance du jour', pr: 'Nouveau record', motivation: 'Motivation', note: 'Petit mot', rest: 'Jour de repos' }
-const STBG: [string, string][] = [['var(--gradPlum)', '#fff'], ['var(--grad)', '#781539'], ['linear-gradient(160deg,#F9C6DB,#C9A7F0)', '#781539'], ['linear-gradient(160deg,#FFC9A8,#EA3E8E)', '#fff']]
+const STBG: [string, string][] = [['var(--gradPlum)', '#fff'], ['var(--grad)', '#781539'], ['linear-gradient(160deg,#F9C6DB,#C9A7F0)', '#781539'], ['linear-gradient(160deg,#FFC9A8,#C2266F)', '#fff']]
 
 const timeAgo = (iso: string) => {
   const min = Math.round((Date.now() - new Date(iso).getTime()) / 60000)
@@ -103,7 +103,7 @@ function FeedTab() {
         </button>
         {[...storyAuthors].sort((a, b) => Number(isSeen(a)) - Number(isSeen(b))).map((list) => (
           <button key={list[0].author.id} onClick={() => { setOpenStory(list); markSeen(list) }} className="flex w-16 shrink-0 flex-col items-center gap-1.5">
-            <span className="rounded-full p-0.5" style={{ background: isSeen(list) ? 'var(--card2)' : 'linear-gradient(135deg,#EA3E8E,#781539)' }}><span className="block rounded-full border-2 border-bg"><Avatar m={list[0].author} size={50} /></span></span>
+            <span className="rounded-full p-0.5" style={{ background: isSeen(list) ? 'var(--card2)' : 'linear-gradient(135deg,#C2266F,#781539)' }}><span className="block rounded-full border-2 border-bg"><Avatar m={list[0].author} size={50} /></span></span>
             <span className="w-full truncate text-center text-xs font-medium">{list[0].author.id === club.me?.id ? 'Moi' : list[0].author.pseudo}</span>
           </button>
         ))}

@@ -39,7 +39,7 @@ function LoadGoals() {
     const newly = goals.filter((g) => !g.reachedAt && (prs[g.exerciseId]?.maxWeight ?? 0) >= g.target)
     if (!newly.length || celebrated.current) return
     celebrated.current = true
-    try { confetti({ particleCount: 90, spread: 70, origin: { y: 0.4 }, colors: ['#781539', '#EA3E8E', '#FBCFE8', '#ffffff'] }) } catch { /* animation indisponible */ }
+    try { confetti({ particleCount: 90, spread: 70, origin: { y: 0.4 }, colors: ['#781539', '#C2266F', '#FBCFE8', '#ffffff'] }) } catch { /* animation indisponible */ }
     save(goals.map((g) => (newly.includes(g) ? { ...g, reachedAt: new Date().toISOString() } : g)))
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [goals, prs])

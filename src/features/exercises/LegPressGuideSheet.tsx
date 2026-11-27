@@ -12,8 +12,8 @@ export const LegPressGuideSheet = ({ isOpen, onClose }) => {
       onClose={onClose}
       title={
         <span className="flex items-center gap-2">
-          <Icon name="kettlebell" className="w-5 h-5 text-[#EA3E8E] shrink-0" />
-          <span>Guide Biomécanique Jambes</span>
+          <Icon name="kettlebell" className="w-5 h-5 text-[#C2266F] shrink-0" />
+          <span>Guide biomécanique des jambes</span>
         </span>
       }
       subtitle="Presse à cuisses 45° (7 positions)"

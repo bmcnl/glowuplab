@@ -172,14 +172,14 @@ export const ExercisesPage = ({ initialCategory = `lower-body`, onAddToActiveWor
             <button
               type="button"
               onClick={() => setOpenGuide((e) => (e === `legday` ? null : `legday`))}
-              className={`rounded-[26px] border p-3 sm:p-4 flex items-center justify-between gap-2 sm:gap-3 text-left transition-all cursor-pointer ${openGuide === `legday` ? `bg-[#F1E2EA] border-[#EA3E8E]/50 shadow-2xs` : `bg-[#F4E9F0] border-[#FBCFE8] hover:bg-[#F1E2EA]`}`}
+              className={`rounded-[26px] border p-3 sm:p-4 flex items-center justify-between gap-2 sm:gap-3 text-left transition-all cursor-pointer ${openGuide === `legday` ? `bg-[#F1E2EA] border-[#C2266F]/50 shadow-2xs` : `bg-[#F4E9F0] border-[#FBCFE8] hover:bg-[#F1E2EA]`}`}
             >
               <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
                 <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-2xl bg-white shadow-2xs flex items-center justify-center text-[#781539] shrink-0">
-                  <Icon name="weightlifter" className="w-4 h-4 sm:w-5 sm:h-5 text-[#EA3E8E]" />
+                  <Icon name="weightlifter" className="w-4 h-4 sm:w-5 sm:h-5 text-[#C2266F]" />
                 </div>
                 <div className="min-w-0">
-                  <span className="font-compact text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider text-[#EA3E8E] block truncate">
+                  <span className="font-compact text-[11px] sm:text-[11px] font-extrabold uppercase tracking-wider text-[#C2266F] block truncate">
                     Guide intégré · Bas du corps
                   </span>
                   <h2 className="font-display font-bold text-xs sm:text-sm text-[#1F0C17] leading-snug line-clamp-2">
@@ -198,14 +198,14 @@ export const ExercisesPage = ({ initialCategory = `lower-body`, onAddToActiveWor
             <button
               type="button"
               onClick={() => setOpenGuide((e) => (e === `legpress` ? null : `legpress`))}
-              className={`rounded-[26px] border p-3 sm:p-4 flex items-center justify-between gap-2 sm:gap-3 text-left transition-all cursor-pointer ${openGuide === `legpress` ? `bg-[#F1E2EA] border-[#EA3E8E]/50 shadow-2xs` : `bg-[#F4E9F0] border-[#FBCFE8] hover:bg-[#F1E2EA]`}`}
+              className={`rounded-[26px] border p-3 sm:p-4 flex items-center justify-between gap-2 sm:gap-3 text-left transition-all cursor-pointer ${openGuide === `legpress` ? `bg-[#F1E2EA] border-[#C2266F]/50 shadow-2xs` : `bg-[#F4E9F0] border-[#FBCFE8] hover:bg-[#F1E2EA]`}`}
             >
               <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
                 <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-2xl bg-white shadow-2xs flex items-center justify-center text-[#781539] shrink-0">
-                  <Icon name="kettlebell" className="w-4 h-4 sm:w-5 sm:h-5 text-[#EA3E8E]" />
+                  <Icon name="kettlebell" className="w-4 h-4 sm:w-5 sm:h-5 text-[#C2266F]" />
                 </div>
                 <div className="min-w-0">
-                  <span className="font-compact text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider text-[#EA3E8E] block truncate">
+                  <span className="font-compact text-[11px] sm:text-[11px] font-extrabold uppercase tracking-wider text-[#C2266F] block truncate">
                     Guide intégré · Bas du corps
                   </span>
                   <h2 className="font-display font-bold text-xs sm:text-sm text-[#1F0C17] leading-snug line-clamp-2">
@@ -239,14 +239,14 @@ export const ExercisesPage = ({ initialCategory = `lower-body`, onAddToActiveWor
           <button
             type="button"
             onClick={() => setBackGuideOpen((e) => !e)}
-            className={`w-full rounded-[26px] border p-3.5 sm:p-4 flex items-center justify-between gap-3 text-left transition-all cursor-pointer ${backGuideOpen ? `bg-[#F1E2EA] border-[#EA3E8E]/50 shadow-2xs` : `bg-[#F4E9F0] border-[#FBCFE8] hover:bg-[#F1E2EA]`}`}
+            className={`w-full rounded-[26px] border p-3.5 sm:p-4 flex items-center justify-between gap-3 text-left transition-all cursor-pointer ${backGuideOpen ? `bg-[#F1E2EA] border-[#C2266F]/50 shadow-2xs` : `bg-[#F4E9F0] border-[#FBCFE8] hover:bg-[#F1E2EA]`}`}
           >
             <div className="flex items-center gap-3 min-w-0">
               <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-white shadow-2xs flex items-center justify-center text-[#781539] shrink-0">
-                <Icon name="dumbbell" className="w-5 h-5 text-[#EA3E8E]" />
+                <Icon name="dumbbell" className="w-5 h-5 text-[#C2266F]" />
               </div>
               <div className="min-w-0">
-                <span className="font-compact text-[10px] font-extrabold uppercase tracking-wider text-[#EA3E8E] block">
+                <span className="font-compact text-[11px] font-extrabold uppercase tracking-wider text-[#C2266F] block">
                   Guide intégré · Dos (Ordre 1-2-3-4)
                 </span>
                 <h2 className="font-display font-bold text-sm sm:text-base text-[#1F0C17] leading-snug">
@@ -297,7 +297,7 @@ export const ExercisesPage = ({ initialCategory = `lower-body`, onAddToActiveWor
                     <h3 className="font-display font-semibold text-[15px] text-[#1F0C17] leading-snug line-clamp-2">{e.name}</h3>
                     <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[#7A616F]">
                       <span className="inline-flex items-center gap-1.5 font-medium text-[#781539]">
-                        <span className="w-2 h-2 rounded-full bg-[#EA3E8E]" />
+                        <span className="w-2 h-2 rounded-full bg-[#C2266F]" />
                         <span>{s?.label || e.primaryMuscle}</span>
                       </span>
                       <span>·</span>
@@ -327,7 +327,7 @@ export const ExercisesPage = ({ initialCategory = `lower-body`, onAddToActiveWor
                     className="w-8 h-8 rounded-full flex items-center justify-center text-[#781539]"
                     title="Favori"
                   >
-                    <Star className={`w-4 h-4 ${t ? `fill-[#EA3E8E] text-[#EA3E8E]` : `text-[#B89BAC]`}`} />
+                    <Star className={`w-4 h-4 ${t ? `fill-[#C2266F] text-[#C2266F]` : `text-[#B89BAC]`}`} />
                   </button>
                   <span className="w-8 h-8 rounded-full bg-white flex items-center justify-center text-[#781539] shadow-2xs">
                     <ChevronRight className="w-4 h-4" />

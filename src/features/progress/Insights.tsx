@@ -209,7 +209,7 @@ function slides(t: YearStats, hide: boolean) {
   const S: { bg: string; fg: string; ey: string; body: ReactNode }[] = [
     { bg: PLUM, fg: '#fff', ey: 'Ton année Glow Up', body: <><p className="text-7xl font-bold">{t.y}</p><p className="mt-3 text-lg">Prête à voir tout ce que tu as accompli ? ✨</p></> },
     { bg: ROSE, fg: '#781539', ey: 'Tu t’es choisie', body: <><p className="text-7xl font-bold">{t.n}</p><p className="text-2xl font-bold">séances</p><p className="mt-2 text-sm">sur {t.days} jours différents{t.min ? ` · ${Math.round(t.min / 60)} h d’entraînement` : ''}</p></> },
-    { bg: 'linear-gradient(160deg,#FFC9A8,#EA3E8E)', fg: '#fff', ey: 'Tu as soulevé', body: <><p className="text-5xl font-bold">{v}</p>{t.vol >= 1000 && !hide && <p className="mt-2 text-sm">soit l’équivalent de {Math.max(1, Math.round(t.vol / 1500))} voiture{t.vol >= 3000 ? 's' : ''} 🚗</p>}</> },
+    { bg: 'linear-gradient(160deg,#FFC9A8,#C2266F)', fg: '#fff', ey: 'Tu as soulevé', body: <><p className="text-5xl font-bold">{v}</p>{t.vol >= 1000 && !hide && <p className="mt-2 text-sm">soit l’équivalent de {Math.max(1, Math.round(t.vol / 1500))} voiture{t.vol >= 3000 ? 's' : ''} 🚗</p>}</> },
   ]
   if (t.top) S.push({ bg: 'linear-gradient(160deg,#F9C6DB,#C9A7F0)', fg: '#781539', ey: 'Ton exercice préféré', body: <><p className="text-3xl font-bold">{t.top[0]}</p><p className="mt-2 text-sm">{t.top[1]} séances avec lui</p></> })
   if (t.best) S.push({ bg: PLUM, fg: '#fff', ey: 'Ta plus grosse charge', body: <><p className="text-6xl font-bold">{hide ? '🏆' : `${kg(t.best.k)} kg`}</p><p className="mt-1 text-2xl font-bold">{t.best.name}</p><p className="mt-2 text-sm">{t.prs} record{t.prs > 1 ? 's' : ''} battu{t.prs > 1 ? 's' : ''} dans l’année</p></> })

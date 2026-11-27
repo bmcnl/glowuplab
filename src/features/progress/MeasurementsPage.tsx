@@ -65,12 +65,12 @@ export const MeasurementsPage = ({ onBackToProgress }) => {
               className="inline-flex items-center gap-1.5 text-xs font-bold text-[#781539] hover:text-[#3B0726] mb-1"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
-              <span>Retour au Suivi</span>
+              <span>Retour au suivi</span>
             </button>
           )}
           <h1 className="text-2xl sm:text-3xl font-semibold font-display text-[#3B0726] tracking-tight flex items-center gap-2.5">
-            <Icon name="body" className="w-6 h-6 text-[#EA3E8E] shrink-0" />
-            <span>Suivi des Mensurations</span>
+            <Icon name="body" className="w-6 h-6 text-[#C2266F] shrink-0" />
+            <span>Suivi des mensurations</span>
           </h1>
           <p className="text-xs text-[#7A5267] font-medium">
             Mesures physiques corporelles, évolution et comparaison ({o} & {s})
@@ -103,7 +103,7 @@ export const MeasurementsPage = ({ onBackToProgress }) => {
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
             <div>
-              <label className="block text-[10px] font-bold text-[#7A5267] uppercase mb-1">Poids ({o})</label>
+              <label className="block text-[11px] font-bold text-[#7A5267] uppercase mb-1">Poids ({o})</label>
               <input
                 type="number"
                 step="0.1"
@@ -114,7 +114,7 @@ export const MeasurementsPage = ({ onBackToProgress }) => {
               />
             </div>
             <div>
-              <label className="block text-[10px] font-bold text-[#7A5267] uppercase mb-1">Taille ({s})</label>
+              <label className="block text-[11px] font-bold text-[#7A5267] uppercase mb-1">Taille ({s})</label>
               <input
                 type="number"
                 step="0.5"
@@ -125,7 +125,7 @@ export const MeasurementsPage = ({ onBackToProgress }) => {
               />
             </div>
             <div>
-              <label className="block text-[10px] font-bold text-[#7A5267] uppercase mb-1">Hanches ({s})</label>
+              <label className="block text-[11px] font-bold text-[#7A5267] uppercase mb-1">Hanches ({s})</label>
               <input
                 type="number"
                 step="0.5"
@@ -136,7 +136,7 @@ export const MeasurementsPage = ({ onBackToProgress }) => {
               />
             </div>
             <div>
-              <label className="block text-[10px] font-bold text-[#7A5267] uppercase mb-1">Cuisses ({s})</label>
+              <label className="block text-[11px] font-bold text-[#7A5267] uppercase mb-1">Cuisses ({s})</label>
               <input
                 type="number"
                 step="0.5"
@@ -147,7 +147,7 @@ export const MeasurementsPage = ({ onBackToProgress }) => {
               />
             </div>
             <div>
-              <label className="block text-[10px] font-bold text-[#7A5267] uppercase mb-1">Bras ({s})</label>
+              <label className="block text-[11px] font-bold text-[#7A5267] uppercase mb-1">Bras ({s})</label>
               <input
                 type="number"
                 step="0.5"
@@ -158,7 +158,7 @@ export const MeasurementsPage = ({ onBackToProgress }) => {
               />
             </div>
             <div>
-              <label className="block text-[10px] font-bold text-[#7A5267] uppercase mb-1">Poitrine ({s})</label>
+              <label className="block text-[11px] font-bold text-[#7A5267] uppercase mb-1">Poitrine ({s})</label>
               <input
                 type="number"
                 step="0.5"
@@ -197,7 +197,7 @@ export const MeasurementsPage = ({ onBackToProgress }) => {
         <div className="p-6 rounded-[28px] bg-white border border-[#FBCFE8] space-y-4 shadow-2xs">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <span className="text-xs text-[#EA3E8E] font-bold block">Évolution corporelle</span>
+              <span className="text-xs text-[#C2266F] font-bold block">Évolution corporelle</span>
               <h3 className="font-bold text-[#3B0726] text-base font-display">Comparateur entre deux dates</h3>
             </div>
             <div className="w-40">
@@ -206,7 +206,7 @@ export const MeasurementsPage = ({ onBackToProgress }) => {
           </div>
           <div className="grid grid-cols-2 gap-3 text-xs">
             <div>
-              <label className="block text-[10px] font-bold text-[#7A5267] uppercase mb-1">Date initiale (A)</label>
+              <label className="block text-[11px] font-bold text-[#7A5267] uppercase mb-1">Date initiale (A)</label>
               <select
                 value={D}
                 onChange={(e) => ee(e.target.value)}
@@ -220,7 +220,7 @@ export const MeasurementsPage = ({ onBackToProgress }) => {
               </select>
             </div>
             <div>
-              <label className="block text-[10px] font-bold text-[#7A5267] uppercase mb-1">Date récente (B)</label>
+              <label className="block text-[11px] font-bold text-[#7A5267] uppercase mb-1">Date récente (B)</label>
               <select
                 value={O}
                 onChange={(e) => te(e.target.value)}
@@ -277,14 +277,14 @@ export const MeasurementsPage = ({ onBackToProgress }) => {
                 let t = ie(e.valA, e.valB)
                 return (
                   <div key={e.label} className="p-3 rounded-2xl bg-[#FFF0F5] border border-[#FBCFE8]/60 text-center">
-                    <span className="text-[10px] uppercase font-bold text-[#7A5267] block">{e.label}</span>
+                    <span className="text-[11px] uppercase font-bold text-[#7A5267] block">{e.label}</span>
                     <span className="font-display font-bold text-[#3B0726] text-lg tabular-nums block mt-0.5">
                       {e.valB === void 0 ? `-` : `${e.valB}`}
                     </span>
                     {t === null ? (
-                      <span className="text-[10px] text-[#7A5267]">-</span>
+                      <span className="text-[11px] text-[#7A5267]">-</span>
                     ) : (
-                      <span className="text-[10px] font-mono font-bold text-[#781539] tabular-nums">
+                      <span className="text-[11px] font-mono font-bold text-[#781539] tabular-nums">
                         {t > 0 ? `+${t}` : t} {e.u}
                       </span>
                     )}
@@ -299,7 +299,7 @@ export const MeasurementsPage = ({ onBackToProgress }) => {
         <h3 className="font-bold font-display text-[#3B0726] text-sm pl-1">Historique chronologique</h3>
         {measurements.length === 0 ? (
           <div className="p-8 rounded-[28px] bg-white border border-[#FBCFE8] text-center space-y-2">
-            <Scale className="w-8 h-8 text-[#EA3E8E] mx-auto" />
+            <Scale className="w-8 h-8 text-[#C2266F] mx-auto" />
             <h4 className="font-bold font-display text-[#3B0726] text-base">Aucune mesure pour l'instant</h4>
             <p className="text-xs text-[#7A5267] max-w-sm mx-auto">
               Prends tes mensurations de départ pour suivre l'évolution de ta silhouette dans le temps.
@@ -310,7 +310,7 @@ export const MeasurementsPage = ({ onBackToProgress }) => {
             <div key={e.id} className="p-5 rounded-[28px] bg-white border border-[#FBCFE8] space-y-3 shadow-2xs">
               <div className="flex items-center justify-between pb-2 border-b border-[#FBCFE8]/60">
                 <div className="flex items-center gap-2">
-                  <Calendar className="w-4 h-4 text-[#EA3E8E]" />
+                  <Calendar className="w-4 h-4 text-[#C2266F]" />
                   <span className="font-bold text-[#3B0726] text-xs font-mono tabular-nums">{e.date}</span>
                   {e.notes && <span className="text-xs text-[#7A5267]">· {e.notes}</span>}
                 </div>
@@ -325,49 +325,49 @@ export const MeasurementsPage = ({ onBackToProgress }) => {
               <div className="grid grid-cols-3 sm:grid-cols-6 gap-2.5 text-xs">
                 {e.weight !== void 0 && (
                   <div className="p-2.5 rounded-2xl bg-[#FFF0F5]">
-                    <span className="text-[10px] font-bold text-[#7A5267] block uppercase">Poids</span>
+                    <span className="text-[11px] font-bold text-[#7A5267] block uppercase">Poids</span>
                     <span className="font-display text-lg font-bold text-[#3B0726] tabular-nums">
-                      {e.weight} <span className="text-[10px] font-sans">{o}</span>
+                      {e.weight} <span className="text-[11px] font-sans">{o}</span>
                     </span>
                   </div>
                 )}
                 {e.waist !== void 0 && (
                   <div className="p-2.5 rounded-2xl bg-[#FFF0F5]">
-                    <span className="text-[10px] font-bold text-[#7A5267] block uppercase">Taille</span>
+                    <span className="text-[11px] font-bold text-[#7A5267] block uppercase">Taille</span>
                     <span className="font-display text-lg font-bold text-[#3B0726] tabular-nums">
-                      {e.waist} <span className="text-[10px] font-sans">{s}</span>
+                      {e.waist} <span className="text-[11px] font-sans">{s}</span>
                     </span>
                   </div>
                 )}
                 {e.hips !== void 0 && (
                   <div className="p-2.5 rounded-2xl bg-[#FFF0F5]">
-                    <span className="text-[10px] font-bold text-[#7A5267] block uppercase">Hanches</span>
+                    <span className="text-[11px] font-bold text-[#7A5267] block uppercase">Hanches</span>
                     <span className="font-display text-lg font-bold text-[#3B0726] tabular-nums">
-                      {e.hips} <span className="text-[10px] font-sans">{s}</span>
+                      {e.hips} <span className="text-[11px] font-sans">{s}</span>
                     </span>
                   </div>
                 )}
                 {e.thighs !== void 0 && (
                   <div className="p-2.5 rounded-2xl bg-[#FFF0F5]">
-                    <span className="text-[10px] font-bold text-[#7A5267] block uppercase">Cuisses</span>
+                    <span className="text-[11px] font-bold text-[#7A5267] block uppercase">Cuisses</span>
                     <span className="font-display text-lg font-bold text-[#3B0726] tabular-nums">
-                      {e.thighs} <span className="text-[10px] font-sans">{s}</span>
+                      {e.thighs} <span className="text-[11px] font-sans">{s}</span>
                     </span>
                   </div>
                 )}
                 {e.arms !== void 0 && (
                   <div className="p-2.5 rounded-2xl bg-[#FFF0F5]">
-                    <span className="text-[10px] font-bold text-[#7A5267] block uppercase">Bras</span>
+                    <span className="text-[11px] font-bold text-[#7A5267] block uppercase">Bras</span>
                     <span className="font-display text-lg font-bold text-[#3B0726] tabular-nums">
-                      {e.arms} <span className="text-[10px] font-sans">{s}</span>
+                      {e.arms} <span className="text-[11px] font-sans">{s}</span>
                     </span>
                   </div>
                 )}
                 {e.chest !== void 0 && (
                   <div className="p-2.5 rounded-2xl bg-[#FFF0F5]">
-                    <span className="text-[10px] font-bold text-[#7A5267] block uppercase">Poitrine</span>
+                    <span className="text-[11px] font-bold text-[#7A5267] block uppercase">Poitrine</span>
                     <span className="font-display text-lg font-bold text-[#3B0726] tabular-nums">
-                      {e.chest} <span className="text-[10px] font-sans">{s}</span>
+                      {e.chest} <span className="text-[11px] font-sans">{s}</span>
                     </span>
                   </div>
                 )}

@@ -104,7 +104,7 @@ export const CustomExerciseSheet = ({ isOpen, onClose, initialName = ``, onExerc
           className="mt-4 space-y-3.5 text-xs text-[#1F0C17] overflow-y-auto pr-1 flex-1"
         >
           <div>
-            <label className="block font-bold text-[#781539] uppercase text-[10px] mb-1">Nom de ton exercice *</label>
+            <label className="block font-bold text-[#781539] uppercase text-[11px] mb-1">Nom de ton exercice *</label>
             <input
               type="text"
               required
@@ -116,7 +116,7 @@ export const CustomExerciseSheet = ({ isOpen, onClose, initialName = ``, onExerc
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block font-bold text-[#781539] uppercase text-[10px] mb-1">Zone / Muscle ciblé *</label>
+              <label className="block font-bold text-[#781539] uppercase text-[11px] mb-1">Zone / Muscle ciblé *</label>
               <select
                 value={muscle}
                 onChange={(e) => setMuscle(e.target.value)}
@@ -136,7 +136,7 @@ export const CustomExerciseSheet = ({ isOpen, onClose, initialName = ``, onExerc
                 </optgroup>
                 <optgroup label="Pecs & Buste">
                   <option value="pecs-haut">Haut des Pecs & Galbe</option>
-                  <option value="pecs-global">Pectoraux Global</option>
+                  <option value="pecs-global">Pectoraux, vue d’ensemble</option>
                   <option value="pecs-isolation">Isolation Pecs (Fly / Pec-Deck)</option>
                 </optgroup>
                 <optgroup label="Épaules & Bras">
@@ -153,7 +153,7 @@ export const CustomExerciseSheet = ({ isOpen, onClose, initialName = ``, onExerc
               </select>
             </div>
             <div>
-              <label className="block font-bold text-[#781539] uppercase text-[10px] mb-1">Matériel utilisé *</label>
+              <label className="block font-bold text-[#781539] uppercase text-[11px] mb-1">Matériel utilisé *</label>
               <select
                 value={equipment}
                 onChange={(e) => setEquipment(e.target.value)}
@@ -170,7 +170,7 @@ export const CustomExerciseSheet = ({ isOpen, onClose, initialName = ``, onExerc
           </div>
           <div className="grid grid-cols-3 gap-2">
             <div>
-              <label className="block font-bold text-[#7A616F] uppercase text-[10px] mb-1">Séries</label>
+              <label className="block font-bold text-[#7A616F] uppercase text-[11px] mb-1">Séries</label>
               <input
                 type="number"
                 min="1"
@@ -181,7 +181,7 @@ export const CustomExerciseSheet = ({ isOpen, onClose, initialName = ``, onExerc
               />
             </div>
             <div>
-              <label className="block font-bold text-[#7A616F] uppercase text-[10px] mb-1">Répétitions</label>
+              <label className="block font-bold text-[#7A616F] uppercase text-[11px] mb-1">Répétitions</label>
               <input
                 type="text"
                 value={reps}
@@ -191,7 +191,7 @@ export const CustomExerciseSheet = ({ isOpen, onClose, initialName = ``, onExerc
               />
             </div>
             <div>
-              <label className="block font-bold text-[#7A616F] uppercase text-[10px] mb-1">Repos (sec)</label>
+              <label className="block font-bold text-[#7A616F] uppercase text-[11px] mb-1">Repos (sec)</label>
               <input
                 type="number"
                 step="15"
@@ -212,7 +212,7 @@ export const CustomExerciseSheet = ({ isOpen, onClose, initialName = ``, onExerc
                   <span className="font-display font-bold text-xs text-[#1F0C17] block">
                     Fiche Exercice Complète (Générée automatiquement)
                   </span>
-                  <span className="text-[10px] text-[#781539] font-medium block">
+                  <span className="text-[11px] text-[#781539] font-medium block">
                     Position, 4 étapes, respiration, réglages machine & erreurs à éviter
                   </span>
                 </div>
@@ -230,7 +230,7 @@ export const CustomExerciseSheet = ({ isOpen, onClose, initialName = ``, onExerc
                       description.trim() || setDescription(e.description),
                       tip.trim() || setTip(e.formTips[0]))
                   }}
-                  className="px-2.5 py-1 rounded-full bg-white text-[#781539] font-bold text-[10px] hover:bg-[#FCE7F3] border border-[#FBCFE8]"
+                  className="px-2.5 py-1 rounded-full bg-white text-[#781539] font-bold text-[11px] hover:bg-[#FCE7F3] border border-[#FBCFE8]"
                 >
                   Personnaliser
                 </button>
@@ -243,8 +243,8 @@ export const CustomExerciseSheet = ({ isOpen, onClose, initialName = ``, onExerc
               <div className="px-3.5 pb-3.5 space-y-2.5 text-[11px] border-t border-[#FBCFE8]/60 pt-2.5">
                 <div className="p-2.5 rounded-2xl bg-white/90 space-y-1.5">
                   <div className="flex items-center justify-between">
-                    <span className="font-bold text-[#781539] uppercase text-[10px]">Aperçu de ta fiche dans l’appli :</span>
-                    <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">
+                    <span className="font-bold text-[#781539] uppercase text-[11px]">Aperçu de ta fiche dans l’appli :</span>
+                    <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">
                       <Check className="w-3 h-3" /> Fiche 100% complète
                     </span>
                   </div>
@@ -275,7 +275,7 @@ export const CustomExerciseSheet = ({ isOpen, onClose, initialName = ``, onExerc
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   <div>
-                    <label className="block font-bold text-[#781539] text-[10px] mb-1">Précision / Description (optionnel)</label>
+                    <label className="block font-bold text-[#781539] text-[11px] mb-1">Précision / Description (optionnel)</label>
                     <input
                       type="text"
                       value={description}
@@ -285,7 +285,7 @@ export const CustomExerciseSheet = ({ isOpen, onClose, initialName = ``, onExerc
                     />
                   </div>
                   <div>
-                    <label className="block font-bold text-[#781539] text-[10px] mb-1">Ton astuce perso (optionnel)</label>
+                    <label className="block font-bold text-[#781539] text-[11px] mb-1">Ton astuce perso (optionnel)</label>
                     <input
                       type="text"
                       value={tip}

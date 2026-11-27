@@ -40,14 +40,14 @@ export const BackGuide = ({ onLaunchBackRoutine }) => (
                   <span className="text-[11px] font-extrabold text-[#781539]">{e.subtitle}</span>
                 </div>
               </div>
-              <span className="px-2.5 py-0.5 rounded-full bg-white text-[#781539] border border-[#F3E5ED] text-[10px] font-bold">
+              <span className="px-2.5 py-0.5 rounded-full bg-white text-[#781539] border border-[#F3E5ED] text-[11px] font-bold">
                 Étape {e.number}/4
               </span>
             </div>
             <p className="text-xs text-[#6E4F60] leading-relaxed">{e.rule}</p>
           </div>
           <div className="pt-2 border-t border-[#F0E0E9]">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-[#8C6D7E] block mb-1.5">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-[#8C6D7E] block mb-1.5">
               Exercices au choix dans l’ordre :
             </span>
             <ul className="space-y-1">
@@ -56,7 +56,7 @@ export const BackGuide = ({ onLaunchBackRoutine }) => (
                   key={e}
                   className="px-2.5 py-1.5 rounded-xl bg-white border border-[#F0E0E9] text-[11px] font-bold text-[#4A1D35] flex items-center gap-1.5"
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#EA3E8E] shrink-0" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#C2266F] shrink-0" />
                   <span>{e}</span>
                 </li>
               ))}

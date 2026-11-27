@@ -163,16 +163,14 @@ export const PlanningPage = ({ onStartActiveMode }) => {
       }
     },
     fe = (e) =>
-      e >= 5 ? `bg-[#781539] text-white font-bold` : e >= 4 ? `bg-[#EA3E8E] text-white font-bold` : `bg-[#FCE7F3] text-[#781539] font-bold`,
+      e >= 5 ? `bg-[#781539] text-white font-bold` : e >= 4 ? `bg-[#C2266F] text-white font-bold` : `bg-[#FCE7F3] text-[#781539] font-bold`,
     pe = o.filter((e) => (e.activity || `Repos`) !== `Repos`).length
   return (
     <div className="space-y-4 pb-12 animate-in fade-in duration-150">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pt-1">
         <div>
-          <span className="font-compact text-[11px] font-semibold uppercase tracking-wider text-[#781539] block">
-            À la carte ou structuré · 100 % modulable
-          </span>
-          <h1 className="text-3xl sm:text-4xl font-display font-bold tracking-tight text-[#1F0C17]">Planning & Rythme</h1>
+          <h1 className="text-3xl sm:text-4xl font-display font-bold tracking-tight text-[#1F0C17]">Planning</h1>
+          <p className="text-sm text-[#7A616F]">Ta semaine, jour par jour. Choisis un modèle ou règle chaque jour.</p>
         </div>
         {pe > 0 && (
           <button
@@ -234,11 +232,11 @@ export const PlanningPage = ({ onStartActiveMode }) => {
                   className="p-3 rounded-2xl bg-white/90 hover:bg-white border border-white text-left flex flex-col justify-between gap-2 transition-all active:scale-99 shadow-2xs"
                 >
                   <div className="space-y-1">
-                    <span className="inline-block px-2 py-0.5 rounded-full bg-[#FCE7F3] text-[#781539] text-[10px] font-bold">
+                    <span className="inline-block px-2 py-0.5 rounded-full bg-[#FCE7F3] text-[#781539] text-[11px] font-bold">
                       {e.badge}
                     </span>
                     <h3 className="font-display font-bold text-xs text-[#1F0C17] leading-snug">{e.title}</h3>
-                    <p className="text-[10px] text-[#7A616F] leading-relaxed">{e.subtitle}</p>
+                    <p className="text-[11px] text-[#7A616F] leading-relaxed">{e.subtitle}</p>
                   </div>
                   <span className="text-[11px] font-bold text-[#781539]">Appliquer →</span>
                 </button>
@@ -270,7 +268,7 @@ export const PlanningPage = ({ onStartActiveMode }) => {
                       </div>
                       <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[#7A616F]">
                         <span className="inline-flex items-center gap-1.5 font-medium text-[#781539]">
-                          <span className={`w-2 h-2 rounded-full ${i ? `bg-emerald-500` : r ? `bg-[#C8B2BF]` : `bg-[#EA3E8E]`}`} />
+                          <span className={`w-2 h-2 rounded-full ${i ? `bg-emerald-500` : r ? `bg-[#C8B2BF]` : `bg-[#C2266F]`}`} />
                           <span>{r ? `Jour libre / Repos` : t.join(` + `)}</span>
                         </span>
                         {e.finisherType && e.finisherType !== `none` && (
@@ -338,7 +336,7 @@ export const PlanningPage = ({ onStartActiveMode }) => {
               </button>
             </div>
           </div>
-          <div className="grid grid-cols-7 gap-1 text-center text-[10px] font-bold text-[#7A616F] uppercase">
+          <div className="grid grid-cols-7 gap-1 text-center text-[11px] font-bold text-[#7A616F] uppercase">
             <span>Lun</span>
             <span>Mar</span>
             <span>Mer</span>
@@ -363,7 +361,7 @@ export const PlanningPage = ({ onStartActiveMode }) => {
               return (
                 <div key={`cal-${n}`} className="flex items-center justify-center">
                   <div
-                    className={`w-10 h-10 rounded-full flex items-center justify-center text-xs tabular-nums ${i ? fe(i.maxRating) : a ? `bg-white text-[#781539] ring-2 ring-[#EA3E8E] font-bold` : `text-[#1F0C17] font-medium`}`}
+                    className={`w-10 h-10 rounded-full flex items-center justify-center text-xs tabular-nums ${i ? fe(i.maxRating) : a ? `bg-white text-[#781539] ring-2 ring-[#C2266F] font-bold` : `text-[#1F0C17] font-medium`}`}
                   >
                     {n}
                   </div>
@@ -424,7 +422,7 @@ export const PlanningPage = ({ onStartActiveMode }) => {
                 </div>
                 <div className="space-y-2">
                   <label className="block font-bold text-[#1F0C17] text-xs flex items-center gap-1.5">
-                    <Flame className="w-3.5 h-3.5 text-[#EA3E8E]" />
+                    <Flame className="w-3.5 h-3.5 text-[#C2266F]" />
                     <span>Circuit Finisher (Abdos ou Cardio)</span>
                   </label>
                   <div className="grid grid-cols-3 gap-2">

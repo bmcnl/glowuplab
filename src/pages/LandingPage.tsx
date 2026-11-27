@@ -58,7 +58,7 @@ export function LandingPage() {
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-bg/40 to-bg" />
         <header className="relative mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
           <Logo size={40} />
-          <button onClick={() => setMode('signin')} className="flex items-center gap-2 rounded-full bg-[#781539] px-4 py-2.5 text-sm font-semibold text-white shadow-md shadow-[#781539]/25">
+          <button onClick={() => setMode('signin')} className="flex items-center gap-2 rounded-full bg-[#781539] px-4 py-2.5 text-sm font-semibold text-white shadow-sm">
             Se connecter
           </button>
         </header>
@@ -68,7 +68,7 @@ export function LandingPage() {
           </h1>
           <p className="mx-auto mt-5 max-w-xl text-base text-muted sm:text-lg">Toute ta routine au même endroit : prépare ta semaine, valide tes séries en un geste et suis l’évolution de tes charges sans effort.</p>
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-            <button onClick={() => setMode('signup')} className="flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-pink to-[#781539] px-7 py-3.5 font-semibold text-white shadow-lg shadow-pink/30 transition hover:brightness-110">
+            <button onClick={() => setMode('signup')} className="flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-pink to-[#781539] px-7 py-3.5 font-semibold text-white shadow-sm transition hover:brightness-110">
               Créer un compte <ArrowRight size={18} />
             </button>
             <button onClick={() => setMode('signin')} className="rounded-full border border-blush-line bg-surface/80 px-7 py-3.5 font-semibold backdrop-blur hover:bg-surface">Se connecter</button>
@@ -87,7 +87,7 @@ export function LandingPage() {
           </div>
         </div>
 
-        <div className="rounded-[2rem] border border-line bg-surface p-4 shadow-xl shadow-[#781539]/5 sm:p-7">
+        <div className="rounded-[2rem] border border-line bg-surface p-4 shadow-sm sm:p-7">
           {tab === 'workout' && (
             <div className="animate-fade-up">
               <DemoHeader icon="weightlifter" eyebrow="Séance en direct" title="Focus Fessiers & Galbe"

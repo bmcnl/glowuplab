@@ -475,7 +475,7 @@ export const WorkoutBuilderSheet = ({ isOpen, onClose, onLaunchWorkout, onSaveAs
                     >
                       <div className="min-w-0">
                         <span className="text-xs block truncate">{e.name}</span>
-                        <span className={`text-[10px] block truncate ${n ? `text-[#FBCFE8]` : `text-[#7A616F]`}`}>
+                        <span className={`text-[11px] block truncate ${n ? `text-[#FBCFE8]` : `text-[#7A616F]`}`}>
                           {e.durationMinutes} min · {e.focus}
                         </span>
                       </div>
@@ -503,7 +503,7 @@ export const WorkoutBuilderSheet = ({ isOpen, onClose, onLaunchWorkout, onSaveAs
                     >
                       <div className="min-w-0">
                         <span className="text-xs block truncate">{e.name}</span>
-                        <span className={`text-[10px] block truncate ${n ? `text-[#FBCFE8]` : `text-[#7A616F]`}`}>
+                        <span className={`text-[11px] block truncate ${n ? `text-[#FBCFE8]` : `text-[#7A616F]`}`}>
                           {e.machine} · {e.durationMinutes} min · {e.intensity}
                         </span>
                       </div>
@@ -540,7 +540,7 @@ export const WorkoutBuilderSheet = ({ isOpen, onClose, onLaunchWorkout, onSaveAs
                 className="w-full p-3.5 flex items-center justify-between text-left font-bold text-xs text-[#1F0C17]"
               >
                 <span className="flex items-center gap-2">
-                  <Icon name="stretch" className="w-4 h-4 text-[#EA3E8E] shrink-0" />
+                  <Icon name="stretch" className="w-4 h-4 text-[#C2266F] shrink-0" />
                   <span>Échauffement & Étirements adaptés</span>
                 </span>
                 {b ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
@@ -580,7 +580,7 @@ export const WorkoutBuilderSheet = ({ isOpen, onClose, onLaunchWorkout, onSaveAs
                       {e.restSeconds > 0 ? ` · Repos ${e.restSeconds}s` : ``}
                     </span>
                     {e.notes && (
-                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#FCE7F3] text-[#781539]">{e.notes}</span>
+                      <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#FCE7F3] text-[#781539]">{e.notes}</span>
                     )}
                   </div>
                 </div>
@@ -592,7 +592,7 @@ export const WorkoutBuilderSheet = ({ isOpen, onClose, onLaunchWorkout, onSaveAs
           </div>
           {h && (
             <div className="p-3.5 rounded-2xl bg-[#FCE7F3]/70 text-xs text-[#781539] flex items-center gap-2">
-              <Flame className="w-4 h-4 text-[#EA3E8E] shrink-0" />
+              <Flame className="w-4 h-4 text-[#C2266F] shrink-0" />
               <span>
                 <strong>Finisher :</strong> {h}
               </span>

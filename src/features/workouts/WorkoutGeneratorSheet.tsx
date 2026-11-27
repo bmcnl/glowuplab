@@ -43,6 +43,7 @@ export const WorkoutGeneratorSheet = ({ isOpen, onClose, onLaunchWorkout, onSave
     [oe, se] = useState(``),
     [A, ce] = useState(false),
     [le, ue] = useState(false),
+    [emptyHint, setEmptyHint] = useState(false),
     de = useMemo(() => {
       let e = p.trim().toLowerCase()
       return [...allExercises]
@@ -302,9 +303,9 @@ export const WorkoutGeneratorSheet = ({ isOpen, onClose, onLaunchWorkout, onSave
       <div className="w-full max-w-xl rounded-[32px] bg-[#FCFBF9] p-5 sm:p-6 shadow-2xl border border-[#E6E2D8] my-4 max-h-[93vh] flex flex-col animate-in fade-in zoom-in-95 duration-150">
         <div className="flex items-center justify-between pb-3 border-b border-[#F5B8EE]">
           <div>
-            <h2 className="text-base sm:text-lg font-bold text-[#1F0C17] font-display">Saisir & Personnaliser ma Séance</h2>
+            <h2 className="text-base sm:text-lg font-bold text-[#1F0C17] font-display">Saisir ma séance</h2>
             <p className="text-xs text-[#7A616F] font-medium">
-              Tape quelques lettres pour ajouter tes exos et choisis ton circuit Finisher
+              Ajoute tes exercices, puis choisis un finisher si tu veux.
             </p>
           </div>
           <div className="flex items-center gap-1">
@@ -330,7 +331,7 @@ export const WorkoutGeneratorSheet = ({ isOpen, onClose, onLaunchWorkout, onSave
         )}
         {ne && (
           <div className="mt-2 p-2.5 rounded-xl bg-[#FCE7F3] border border-[#FBCFE8] text-[#781539] text-xs font-bold flex items-center gap-2 animate-in fade-in">
-            <Sparkles className="w-4 h-4 text-[#EA3E8E] shrink-0" />
+            <Sparkles className="w-4 h-4 text-[#C2266F] shrink-0" />
             <span>{ne}</span>
           </div>
         )}
@@ -363,9 +364,9 @@ export const WorkoutGeneratorSheet = ({ isOpen, onClose, onLaunchWorkout, onSave
                   <Search className="w-3.5 h-3.5" />
                 </span>
                 <div>
-                  <span className="font-display font-bold text-xs text-[#1F0C17] block">Ajouter un exercice (Saisie intelligente)</span>
-                  <span className="text-[10px] text-[#7A616F] block">
-                    Tape quelques lettres (ex: « hip », « tir », « pec », « fent ») et clique sur une proposition
+                  <span className="font-display font-bold text-xs text-[#1F0C17] block">Ajouter un exercice</span>
+                  <span className="text-[11px] text-[#7A616F] block">
+                    Tape quelques lettres (« hip », « pec », « fent ») puis touche une proposition.
                   </span>
                 </div>
               </div>
@@ -464,16 +465,16 @@ export const WorkoutGeneratorSheet = ({ isOpen, onClose, onLaunchWorkout, onSave
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center gap-1.5">
                             <span className="font-bold text-xs text-[#1F0C17] truncate">{e.name}</span>
-                            {t && <Star className="w-3 h-3 fill-[#EA3E8E] text-[#EA3E8E] shrink-0" />}
+                            {t && <Star className="w-3 h-3 fill-[#C2266F] text-[#C2266F] shrink-0" />}
                             {r && (
-                              <span className="px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[9px] font-bold">
+                              <span className="px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">
                                 Déjà ajouté
                               </span>
                             )}
                           </div>
                           <div className="flex items-center gap-1.5 mt-0.5 flex-wrap">
-                            <span className="text-[10px] font-semibold text-[#781539]">{e.primaryMuscle}</span>
-                            <span className={`text-[9px] px-1.5 py-0.2 rounded-full ${n.badgeClass}`}>{n.label}</span>
+                            <span className="text-[11px] font-semibold text-[#781539]">{e.primaryMuscle}</span>
+                            <span className={`text-[11px] px-1.5 py-0.2 rounded-full ${n.badgeClass}`}>{n.label}</span>
                           </div>
                         </div>
                         <span className="px-3 py-1.5 rounded-full bg-[#781539] text-white text-[11px] font-bold shrink-0">+ Ajouter</span>
@@ -487,10 +488,10 @@ export const WorkoutGeneratorSheet = ({ isOpen, onClose, onLaunchWorkout, onSave
                       className="w-full p-3 rounded-2xl bg-[#FCE7F3] hover:bg-[#FBCFE8] text-[#781539] text-left flex items-center justify-between gap-2 font-bold text-xs transition-all"
                     >
                       <span className="flex items-center gap-2">
-                        <Sparkles className="w-4 h-4 text-[#EA3E8E] shrink-0" />
+                        <Sparkles className="w-4 h-4 text-[#C2266F] shrink-0" />
                         <span>Créer l’exercice « {p.trim()} » (avec sa fiche complète)</span>
                       </span>
-                      <span className="px-2.5 py-1 rounded-full bg-[#781539] text-white text-[10px]">+ Créer</span>
+                      <span className="px-2.5 py-1 rounded-full bg-[#781539] text-white text-[11px]">+ Créer</span>
                     </button>
                   )}
                 </div>
@@ -504,7 +505,7 @@ export const WorkoutGeneratorSheet = ({ isOpen, onClose, onLaunchWorkout, onSave
               className="w-full p-3 bg-[#F2EFE9] text-left flex items-center justify-between font-semibold text-xs text-[#3B0726]"
             >
               <div className="flex items-center gap-2">
-                <Icon name="stretch" className="w-4 h-4 text-[#EA3E8E] shrink-0" />
+                <Icon name="stretch" className="w-4 h-4 text-[#C2266F] shrink-0" />
                 <span>Protocole conseillé : Échauffement dynamique & Étirements</span>
               </div>
               {A ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
@@ -517,7 +518,7 @@ export const WorkoutGeneratorSheet = ({ isOpen, onClose, onLaunchWorkout, onSave
           </div>
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <span className="font-bold text-xs text-[#1F0C17] uppercase tracking-wider">Exercices sélectionnés ({d.length})</span>
+              <span className="font-bold text-sm text-[#1F0C17]">Ta séance · {d.length} exercice{d.length > 1 ? `s` : ``}</span>
               <button
                 type="button"
                 onClick={() => x(``)}
@@ -547,10 +548,10 @@ export const WorkoutGeneratorSheet = ({ isOpen, onClose, onLaunchWorkout, onSave
                           <span className="font-bold font-display text-[#1F0C17] text-sm">
                             {t + 1}. {e.exerciseName}
                           </span>
-                          {favorites.includes(e.exerciseId) && <Star className="w-3.5 h-3.5 fill-[#EA3E8E] text-[#EA3E8E]" />}
+                          {favorites.includes(e.exerciseId) && <Star className="w-3.5 h-3.5 fill-[#C2266F] text-[#C2266F]" />}
                         </div>
                         <div className="flex items-center gap-2 mt-0.5">
-                          <span className={`text-[9px] px-2 py-0.5 rounded-full ${s.badgeClass}`}>{s.label}</span>
+                          <span className={`text-[11px] px-2 py-0.5 rounded-full ${s.badgeClass}`}>{s.label}</span>
                           <span className="text-[11px] text-[#7A616F]">Repos {e.restSeconds}s</span>
                         </div>
                       </div>
@@ -574,7 +575,7 @@ export const WorkoutGeneratorSheet = ({ isOpen, onClose, onLaunchWorkout, onSave
                         <button
                           type="button"
                           onClick={() => ve(t, n.weight, n.reps)}
-                          className="px-2 py-0.5 rounded-full bg-white font-bold text-[10px] text-[#781539] hover:bg-[#FCE7F3] flex items-center gap-1"
+                          className="px-2 py-0.5 rounded-full bg-white font-bold text-[11px] text-[#781539] hover:bg-[#FCE7F3] flex items-center gap-1"
                         >
                           <RotateCcw className="w-2.5 h-2.5" />
                           <span>Reprendre</span>
@@ -583,7 +584,7 @@ export const WorkoutGeneratorSheet = ({ isOpen, onClose, onLaunchWorkout, onSave
                           <button
                             type="button"
                             onClick={() => _e(t, i)}
-                            className="px-2 py-0.5 rounded-full bg-[#781539] font-bold text-[10px] text-white flex items-center gap-1"
+                            className="px-2 py-0.5 rounded-full bg-[#781539] font-bold text-[11px] text-white flex items-center gap-1"
                           >
                             <Lightbulb className="w-2.5 h-2.5 text-[#FBCFE8]" />
                             <span>Essayer {i} kg</span>
@@ -592,7 +593,7 @@ export const WorkoutGeneratorSheet = ({ isOpen, onClose, onLaunchWorkout, onSave
                       </div>
                     )}
                     <div className="space-y-1.5">
-                      <div className="grid grid-cols-12 gap-2 text-[10px] font-bold text-[#7A616F] uppercase px-1">
+                      <div className="grid grid-cols-12 gap-2 text-[11px] font-bold text-[#7A616F] uppercase px-1">
                         <span className="col-span-2">Série</span>
                         <span className="col-span-5">Reps</span>
                         <span className="col-span-4">Charge (kg)</span>
@@ -643,10 +644,10 @@ export const WorkoutGeneratorSheet = ({ isOpen, onClose, onLaunchWorkout, onSave
           <div className="space-y-3 p-4 rounded-[26px] bg-[#F4E9F0] border border-[#E5D4DF]">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-1.5 text-xs font-bold text-[#1F0C17]">
-                <Flame className="w-4 h-4 text-[#EA3E8E]" />
+                <Flame className="w-4 h-4 text-[#C2266F]" />
                 <span>Option Finisher : Circuits Abdos, Cardio ou Idées Rapides</span>
               </div>
-              <span className="text-[10px] font-semibold text-[#781539]">
+              <span className="text-[11px] font-semibold text-[#781539]">
                 {ABS_CIRCUITS.length} circuits Abdos · {CARDIO_SESSIONS.length} Cardio
               </span>
             </div>
@@ -669,7 +670,7 @@ export const WorkoutGeneratorSheet = ({ isOpen, onClose, onLaunchWorkout, onSave
               <button
                 type="button"
                 onClick={() => be(`cardio`)}
-                className={`py-2.5 px-3 rounded-2xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 ${S === `cardio` ? `bg-[#EA3E8E] text-white shadow-xs` : `bg-white text-[#7A616F] hover:bg-[#FCE7F3] border border-[#E5D4DF]`}`}
+                className={`py-2.5 px-3 rounded-2xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 ${S === `cardio` ? `bg-[#C2266F] text-white shadow-xs` : `bg-white text-[#7A616F] hover:bg-[#FCE7F3] border border-[#E5D4DF]`}`}
               >
                 <Icon name="runner" className="w-3.5 h-3.5 shrink-0" />
                 <span>Cardio & Circuits</span>
@@ -711,7 +712,7 @@ export const WorkoutGeneratorSheet = ({ isOpen, onClose, onLaunchWorkout, onSave
                           >
                             <div className="min-w-0">
                               <span className="font-bold text-xs block truncate">{e.name.replace(/^\d+\.\s*/, ``)}</span>
-                              <span className={`text-[10px] block truncate ${t ? `text-[#FBCFE8]` : `text-[#7A616F]`}`}>
+                              <span className={`text-[11px] block truncate ${t ? `text-[#FBCFE8]` : `text-[#7A616F]`}`}>
                                 {e.durationMinutes} min · {e.focus}
                               </span>
                             </div>
@@ -729,7 +730,7 @@ export const WorkoutGeneratorSheet = ({ isOpen, onClose, onLaunchWorkout, onSave
                           <button
                             type="button"
                             onClick={() => Ce(Ee)}
-                            className="px-2.5 py-1 rounded-full bg-[#FCE7F3] hover:bg-[#FBCFE8] text-[#781539] font-bold text-[10px] flex items-center gap-1 transition-colors"
+                            className="px-2.5 py-1 rounded-full bg-[#FCE7F3] hover:bg-[#FBCFE8] text-[#781539] font-bold text-[11px] flex items-center gap-1 transition-colors"
                           >
                             <Plus className="w-3 h-3" />
                             <span>Incorporer les exos dans la séance</span>
@@ -739,7 +740,7 @@ export const WorkoutGeneratorSheet = ({ isOpen, onClose, onLaunchWorkout, onSave
                           {Ee.exercises.map((e, t) => (
                             <div
                               key={t}
-                              className="px-2.5 py-1.5 rounded-xl bg-[#F4E9F0] text-[10px] flex items-center justify-between gap-1"
+                              className="px-2.5 py-1.5 rounded-xl bg-[#F4E9F0] text-[11px] flex items-center justify-between gap-1"
                             >
                               <span className="font-semibold text-[#1F0C17] truncate">
                                 {t + 1}. {e.name}
@@ -758,7 +759,7 @@ export const WorkoutGeneratorSheet = ({ isOpen, onClose, onLaunchWorkout, onSave
                         key={t}
                         type="button"
                         onClick={() => T(e)}
-                        className={`px-2.5 py-1.5 rounded-full text-[10px] font-semibold border transition-colors ${w === e ? `bg-[#781539] text-white border-[#781539]` : `bg-white text-[#1F0C17] border-[#E5D4DF] hover:bg-[#FCE7F3]`}`}
+                        className={`px-2.5 py-1.5 rounded-full text-[11px] font-semibold border transition-colors ${w === e ? `bg-[#781539] text-white border-[#781539]` : `bg-white text-[#1F0C17] border-[#E5D4DF] hover:bg-[#FCE7F3]`}`}
                       >
                         {e}
                       </button>
@@ -790,7 +791,7 @@ export const WorkoutGeneratorSheet = ({ isOpen, onClose, onLaunchWorkout, onSave
                           >
                             <div className="min-w-0">
                               <span className="font-bold text-xs block truncate">{e.name.replace(/^\d+\.\s*/, ``)}</span>
-                              <span className={`text-[10px] block truncate ${t ? `text-[#FBCFE8]` : `text-[#7A616F]`}`}>
+                              <span className={`text-[11px] block truncate ${t ? `text-[#FBCFE8]` : `text-[#7A616F]`}`}>
                                 {e.machine} · {e.durationMinutes} min · Intensité {e.intensity}
                               </span>
                             </div>
@@ -806,7 +807,7 @@ export const WorkoutGeneratorSheet = ({ isOpen, onClose, onLaunchWorkout, onSave
                           <button
                             type="button"
                             onClick={() => we(De)}
-                            className="px-2.5 py-1 rounded-full bg-[#FCE7F3] hover:bg-[#FBCFE8] text-[#781539] font-bold text-[10px] flex items-center gap-1 transition-colors"
+                            className="px-2.5 py-1 rounded-full bg-[#FCE7F3] hover:bg-[#FBCFE8] text-[#781539] font-bold text-[11px] flex items-center gap-1 transition-colors"
                           >
                             <Plus className="w-3 h-3" />
                             <span>Incorporer les paliers dans la séance</span>
@@ -816,7 +817,7 @@ export const WorkoutGeneratorSheet = ({ isOpen, onClose, onLaunchWorkout, onSave
                           {De.intervals.map((e, t) => (
                             <div
                               key={t}
-                              className="px-2.5 py-1 rounded-xl bg-[#F4E9F0] text-[10px] flex items-center justify-between gap-2"
+                              className="px-2.5 py-1 rounded-xl bg-[#F4E9F0] text-[11px] flex items-center justify-between gap-2"
                             >
                               <span className="font-mono font-bold text-[#781539] shrink-0">{e.time}</span>
                               <span className="text-[#1F0C17] truncate flex-1 text-right">{e.instruction}</span>
@@ -833,7 +834,7 @@ export const WorkoutGeneratorSheet = ({ isOpen, onClose, onLaunchWorkout, onSave
                         key={t}
                         type="button"
                         onClick={() => T(e)}
-                        className={`px-2.5 py-1.5 rounded-full text-[10px] font-semibold border transition-colors ${w === e ? `bg-[#781539] text-white border-[#781539]` : `bg-white text-[#1F0C17] border-[#E5D4DF] hover:bg-[#FCE7F3]`}`}
+                        className={`px-2.5 py-1.5 rounded-full text-[11px] font-semibold border transition-colors ${w === e ? `bg-[#781539] text-white border-[#781539]` : `bg-white text-[#1F0C17] border-[#E5D4DF] hover:bg-[#FCE7F3]`}`}
                       >
                         {e}
                       </button>
@@ -861,9 +862,9 @@ export const WorkoutGeneratorSheet = ({ isOpen, onClose, onLaunchWorkout, onSave
               <div>
                 <label className="text-xs font-semibold text-[#3B0726] flex items-center gap-1.5">
                   <span>Ressenti d'intensité : {ie}/5</span>
-                  <Icon name="heart-pulse" className="w-3.5 h-3.5 text-[#EA3E8E]" />
+                  <Icon name="heart-pulse" className="w-3.5 h-3.5 text-[#C2266F]" />
                 </label>
-                <span className="text-[10px] text-neutral-500">
+                <span className="text-[11px] text-neutral-500">
                   {ie === 1 && `Doux · Récupération active`}
                   {ie === 2 && `Modéré · Échauffement et mobilité`}
                   {ie === 3 && `Équilibré · Bon engagement musculaire`}
@@ -896,12 +897,17 @@ export const WorkoutGeneratorSheet = ({ isOpen, onClose, onLaunchWorkout, onSave
             </div>
           </div>
         </div>
+        {emptyHint && d.length === 0 && (
+          <p role="alert" className="mb-2 rounded-xl bg-[#FCE7F3] px-3 py-2 text-xs font-semibold text-[#781539]">
+            Ajoute au moins un exercice pour démarrer ou enregistrer ta séance.
+          </p>
+        )}
         <div className="pt-3 border-t border-[#F5B8EE] flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={() => {
               d.length === 0
-                ? y(true)
+                ? (y(true), setEmptyHint(true))
                 : (onSaveRoutine({
                     name: l,
                     targetZone: d[0]?.category || `lower-body`,
@@ -914,7 +920,7 @@ export const WorkoutGeneratorSheet = ({ isOpen, onClose, onLaunchWorkout, onSave
             className="py-3 px-4 rounded-full bg-[#FCE7F3] hover:bg-[#FBCFE8] text-[#781539] font-bold text-xs flex items-center gap-1.5 transition-colors"
           >
             <Save className="w-3.5 h-3.5" />
-            <span>Enregistrer routine</span>
+            <span>Enregistrer</span>
           </button>
           <button
             type="button"
@@ -928,7 +934,7 @@ export const WorkoutGeneratorSheet = ({ isOpen, onClose, onLaunchWorkout, onSave
             type="button"
             onClick={() => {
               d.length === 0
-                ? y(true)
+                ? (y(true), setEmptyHint(true))
                 : (onLaunchWorkout({
                     name: l,
                     exercises: d,
@@ -942,7 +948,7 @@ export const WorkoutGeneratorSheet = ({ isOpen, onClose, onLaunchWorkout, onSave
             className="flex-1 py-3 px-4 rounded-full bg-[#781539] hover:bg-[#5B0E2D] text-white font-bold text-xs flex items-center justify-center gap-1.5 active:scale-98 transition-all"
           >
             <Play className="w-4 h-4 fill-white" />
-            <span>Démarrer la séance active</span>
+            <span>Démarrer la séance</span>
           </button>
         </div>
       </div>
