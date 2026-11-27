@@ -414,20 +414,7 @@ export const ProgramsPage = ({ onStartWorkoutSession, onNavigateToPlanning, extr
               </div>
               <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
                 <div className="space-y-3.5">
-                  <div className="grid grid-cols-3 gap-2 text-center">
-                    <div className="p-2.5 rounded-2xl bg-[#FDF2F8] border border-[#FBCFE8]">
-                      <span className="text-[11px] font-bold text-[#7A616F] uppercase block">Durée</span>
-                      <span className="text-xs font-extrabold text-[#781539]">{e.durationWeeks} semaines</span>
-                    </div>
-                    <div className="p-2.5 rounded-2xl bg-[#FDF2F8] border border-[#FBCFE8]">
-                      <span className="text-[11px] font-bold text-[#7A616F] uppercase block">Fréquence</span>
-                      <span className="text-xs font-extrabold text-[#781539]">{e.sessionsPerWeek} séances/sem</span>
-                    </div>
-                    <div className="p-2.5 rounded-2xl bg-[#FDF2F8] border border-[#FBCFE8]">
-                      <span className="text-[11px] font-bold text-[#7A616F] uppercase block">Niveau</span>
-                      <span className="text-xs font-extrabold text-[#781539]">{levelLabel(e.level)}</span>
-                    </div>
-                  </div>
+                  <ProgramSpecs program={e} />
                   <p className="text-xs text-[#593E4C] leading-relaxed">{e.description}</p>
                   <div className="space-y-1.5">
                     <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#7A616F] block">Matériel requis :</span>
@@ -1152,4 +1139,62 @@ function programCover(p) {
   return {
     background: `radial-gradient(60% 70% at 82% 18%, rgba(255,255,255,0.35) 0%, rgba(255,255,255,0) 60%), radial-gradient(120% 120% at 85% 10%, ${a} 0%, ${b} 50%, ${d} 100%)`,
   }
+}
+
+/** Jours proposés par défaut selon la fréquence (même règle qu'à l'activation du programme). 1 = lundi … 7 = dimanche. */
+const defaultDays = (n: number) => (n >= 5 ? [1, 2, 3, 5, 6] : n === 4 ? [1, 2, 4, 5] : n === 2 ? [2, 5] : n === 1 ? [3] : [1, 3, 5])
+const LEVEL_STEP = { Débutante: 1, Intermédiaire: 2, Avancée: 3, 'Pour toutes': 0 }
+
+/** Durée, fréquence et niveau d'un programme, chacun avec un repère visuel qui porte l'information. */
+function ProgramSpecs({ program }: { program: { durationWeeks: number; sessionsPerWeek: number; level?: string } }) {
+  const weeks = Number(program.durationWeeks) || 0
+  const perWeek = Number(program.sessionsPerWeek) || 0
+  const level = levelLabel(program.level)
+  const step = LEVEL_STEP[level]
+  const days = defaultDays(perWeek)
+  return (
+    <div className="rounded-2xl border border-[#F3E5ED] bg-[#FCF9FC]">
+      <dl className="grid grid-cols-[1fr_1fr_1.3fr] divide-x divide-[#F3E5ED]">
+        <div className="px-2.5 py-3 sm:px-3">
+          <dt className="text-xs text-[#7A616F]">Durée</dt>
+          <dd className="mt-0.5">
+            <span className="font-display text-2xl font-bold text-[#1F0C17] tabular-nums">{weeks}</span>
+            <span className="ml-1 text-xs font-semibold text-[#7A616F]">sem.</span>
+            <span className="mt-2 flex gap-[3px]" aria-hidden="true">
+              {Array.from({ length: Math.min(weeks, 12) }, (_, i) => <span key={i} className="h-1.5 flex-1 rounded-full bg-[#781539]" style={{ opacity: 0.35 + (0.65 * (i + 1)) / Math.min(weeks, 12) }} />)}
+            </span>
+          </dd>
+        </div>
+        <div className="px-2.5 py-3 sm:px-3">
+          <dt className="text-xs text-[#7A616F]">Fréquence</dt>
+          <dd className="mt-0.5">
+            <span className="font-display text-2xl font-bold text-[#1F0C17] tabular-nums">{perWeek}</span>
+            <span className="ml-1 text-xs font-semibold text-[#7A616F]">/ sem.</span>
+            <span className="mt-2 flex justify-between" aria-hidden="true" title="Du lundi au dimanche">
+              {[1, 2, 3, 4, 5, 6, 7].map((d) => (
+                <span key={d} className={`size-2 rounded-full ${days.includes(d) ? 'bg-[#781539]' : 'bg-[#EADCE4]'}`} />
+              ))}
+            </span>
+            <span className="sr-only">Par exemple {days.map((d) => ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'][d - 1]).join(', ')}</span>
+          </dd>
+        </div>
+        <div className="px-2.5 py-3 sm:px-3">
+          <dt className="text-xs text-[#7A616F]">Niveau</dt>
+          <dd className="mt-0.5">
+            <span className="block text-[13px] font-bold leading-8 tracking-tight text-[#1F0C17] sm:text-sm">{level}</span>
+            <span className="mt-2 flex items-end gap-[3px]" aria-hidden="true">
+              {[1, 2, 3].map((n) => (
+                <span key={n} className={`w-1.5 rounded-[2px] ${step === 0 ? 'bg-[#781539]/40' : n <= step ? 'bg-[#781539]' : 'bg-[#EADCE4]'}`} style={{ height: 2 + n * 4 }} />
+              ))}
+            </span>
+          </dd>
+        </div>
+      </dl>
+      {weeks > 0 && perWeek > 0 && (
+        <p className="border-t border-[#F3E5ED] px-3 py-2 text-xs text-[#7A616F]">
+          <span className="font-semibold text-[#1F0C17] tabular-nums">{weeks * perWeek} séances</span> au total · jours au choix
+        </p>
+      )}
+    </div>
+  )
 }
