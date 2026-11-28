@@ -65,7 +65,7 @@ export function HomePage() {
       <header className="space-y-2">
         <p className="text-sm font-medium text-muted first-letter:uppercase">{new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date())}</p>
         <h1 className="font-display text-4xl font-bold sm:text-5xl">{name ? `Bonjour ${name}` : 'Bonjour'}</h1>
-        <p className="max-w-xl font-serif text-lg leading-snug text-plum italic">{dailyAffirmation()}</p>
+        <p lang="en" className="max-w-xl font-serif text-lg leading-snug text-plum italic">{dailyAffirmation()}</p>
       </header>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:items-start">

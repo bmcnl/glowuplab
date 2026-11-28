@@ -2,6 +2,7 @@
 import { useState } from 'react'
 import { ABS_CIRCUITS, CARDIO_SESSIONS } from '../../data/circuits'
 import { GearList } from '../exercises/GearList'
+import { MyCircuits } from '../cardio/MyCircuits'
 import { Icon } from '../../components/Icon'
 import { Sheet } from '../../components/Sheet'
 import { WarmupCooldownCard } from './WarmupCooldownCard'
@@ -526,8 +527,9 @@ export const WorkoutsPage = ({ onStartActiveMode, shortcuts = null as import('re
           </div>
           {b === `abs` && (
             <section className="space-y-2.5 pt-2">
+              <MyCircuits only="Abdos" />
               <div className="flex items-center justify-between px-1">
-                <h2 className="text-base font-display font-bold text-[#1F0C17]">Circuits Abdos & Gainage ({ABS_CIRCUITS.length})</h2>
+                <h2 className="text-base font-display font-bold text-[#1F0C17]">Circuits abdos et gainage ({ABS_CIRCUITS.length})</h2>
               </div>
               <div className="grid grid-cols-1 gap-2.5 lg:grid-cols-2">
                 {ABS_CIRCUITS.map((e) => (
@@ -569,8 +571,9 @@ export const WorkoutsPage = ({ onStartActiveMode, shortcuts = null as import('re
           )}
           {b === `cardio` && (
             <section className="space-y-2.5 pt-2">
+              <MyCircuits only="Cardio" />
               <div className="flex items-center justify-between px-1">
-                <h2 className="text-base font-display font-bold text-[#1F0C17]">Circuits Cardio Guidés ({CARDIO_SESSIONS.length})</h2>
+                <h2 className="text-base font-display font-bold text-[#1F0C17]">Circuits cardio guidés ({CARDIO_SESSIONS.length})</h2>
               </div>
               <div className="grid grid-cols-1 gap-2.5 lg:grid-cols-2">
                 {CARDIO_SESSIONS.map((e) => (

@@ -6,6 +6,8 @@ import { EXERCISE_FILTERS } from '../../data/misc'
 import { ExerciseIllustration } from '../exercises/ExerciseIllustration'
 import { FINISHERS } from '../../data/circuits'
 import { FinisherTimerSheet } from './FinisherTimerSheet'
+import { GuidedTimer } from '../cardio/GuidedTimer'
+import { circuitFinishers, finisherSteps, type CircuitFinisher } from './circuitFinishers'
 import { GearList } from '../exercises/GearList'
 import { Icon } from '../../components/Icon'
 import { Sheet } from '../../components/Sheet'
@@ -64,6 +66,7 @@ export const ActiveWorkoutPage = ({ onFinishWorkout, onExit }) => {
     [te, k] = useState(activeWorkout?.finisherPresetId),
     [ne, re] = useState(activeWorkout?.finisherLog),
     [ie, ae] = useState(false),
+    [guided, setGuided] = useState<CircuitFinisher | null>(null),
     [oe, se] = useState(false),
     A = useRef(false),
     [ce, le] = useState(activeWorkout?.notes || ``),
@@ -1062,9 +1065,29 @@ export const ActiveWorkoutPage = ({ onFinishWorkout, onExit }) => {
                   )
                 })}
               </div>
+              {(E === `abs` || E === `cardio`) && (
+                <div className="space-y-2 pt-2">
+                  <p className="text-xs font-semibold text-pink-200/80">Tous les circuits {E === `abs` ? `abdos` : `cardio`}</p>
+                  {circuitFinishers(E).map((f) => (
+                    <div key={f.id} className={`p-3 rounded-2xl border flex items-center justify-between gap-3 ${ee.startsWith(f.name) ? `bg-[#EA3E8E]/20 border-[#EA3E8E]` : `bg-white/5 border-white/10`}`}>
+                      <div className="min-w-0 flex-1">
+                        <span className="text-xs font-extrabold text-white">{f.name}</span>
+                        {f.mine && <span className="ml-2 px-2 py-0.5 rounded-full bg-white/10 text-[11px] font-bold text-pink-200">Mon circuit</span>}
+                        <p className="text-[11px] text-pink-200/75 mt-0.5 line-clamp-2">{f.summary}</p>
+                      </div>
+                      <button type="button" onClick={() => { k(undefined); O(`${f.name} — ${f.summary}`); setGuided(f) }}
+                        className="min-h-9 px-3 rounded-xl bg-[#EA3E8E] hover:bg-pink-500 text-white text-xs font-extrabold shrink-0 flex items-center gap-1">
+                        <Play className="w-3.5 h-3.5 fill-white" />
+                        <span>Lancer</span>
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           )}
         </div>
+        {guided && <GuidedTimer title={guided.name} steps={finisherSteps(guided)} onClose={() => setGuided(null)} onFinish={() => setGuided(null)} />}
         <div className="pt-2 border-t border-white/6 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
           <div>
             <span className="font-display font-bold text-xs text-white block">Ressenti : {ue}/5 {'🔥'.repeat(ue)}</span>

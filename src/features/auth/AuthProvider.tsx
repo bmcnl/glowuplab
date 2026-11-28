@@ -36,7 +36,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const loadProfile = useCallback(async (s: Session) => {
     const uid = s.user.id
-    await openCloud(uid)
+    try { await openCloud(uid) } catch (e) { console.warn('Données indisponibles', e) }
     const { data: row } = await supabase.from('profiles').select('pseudo, code').eq('id', uid).maybeSingle()
     const prefs = { ...DEFAULT_PREFS, ...((getState().prefs as Partial<UserPrefs>) ?? {}) }
     setProfile({
@@ -96,7 +96,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const { error } = await supabase.from('profiles').update({ pseudo: displayName.trim() }).eq('id', session.user.id)
       if (error) throw error
     }
-    setProfile((p) => (p ? { ...p, ...patch } : p))
+    setProfile((p) => ({ ...(p ?? { displayName: '', email: session.user.email ?? '', ...DEFAULT_PREFS }), ...patch }))
   }, [session])
 
   const refreshProfile = useCallback(async () => { if (session) await loadProfile(session) }, [session, loadProfile])

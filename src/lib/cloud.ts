@@ -34,6 +34,8 @@ function writeCache() {
 
 /** Ouvre la session de données : renvoie d'abord le cache, puis la version serveur. */
 export async function openCloud(userId: string): Promise<CloudData> {
+  // Déjà ouvert (profil puis WorkoutStore) : un 2e abonnement au même canal ferait échouer tout le chargement.
+  if (uid === userId && channel) return data
   if (uid !== userId) closeCloud()
   uid = userId
   try {
@@ -57,7 +59,7 @@ export async function openCloud(userId: string): Promise<CloudData> {
   }
 
   channel = supabase
-    .channel(`user_data:${userId}`)
+    .channel(`user_data:${userId}:${Date.now()}`) // nom unique : l'ancien canal peut encore être en cours de fermeture
     .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'user_data', filter: `user_id=eq.${userId}` }, (payload) => {
       const row = payload.new as { state: CloudState; journal: unknown[]; updated_at: string }
       // Ignore l'écho de nos propres écritures et ce qui serait écrasé par une écriture en attente.
