@@ -1,0 +1,169 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Courier+Prime:wght@400;700&family=Dancing+Script:wght@600;700&family=Lobster&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root{--red:#C41E3A;--deep:#9E1530;--pink:#EE7AA6;--lpink:#F7B3CB;--cream:#FBEBD6;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#333;display:flex;flex-direction:column;gap:40px;padding:40px;align-items:center}
+.post{width:1080px;height:1350px;background:var(--red);position:relative;overflow:hidden;font-family:'Courier Prime',monospace;color:var(--red)}
+.grain{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.35}
+.card{position:absolute;inset:60px;background:var(--cream);padding:26px}
+.card::before{content:"";position:absolute;inset:0;
+ background:repeating-linear-gradient(135deg,var(--red) 0 22px,var(--cream) 22px 40px,var(--pink) 40px 62px,var(--cream) 62px 80px);
+ -webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);padding:22px}
+.inner{position:relative;height:100%;padding:34px 46px}
+.top{display:flex;justify-content:space-between;align-items:flex-start}
+.kicker{font-family:'Special Elite';font-size:34px;letter-spacing:6px}
+h1{font-family:'Special Elite';font-size:78px;line-height:1;letter-spacing:4px;margin-top:6px}
+.script{font-family:'Dancing Script';font-weight:700}
+.stamp{background:var(--pink);padding:14px;position:relative;
+ -webkit-mask:radial-gradient(circle 9px at 50% 50%,#0000 98%,#000) -9px -9px/26px 26px, linear-gradient(#000 0 0) content-box;
+ mask:radial-gradient(circle 9px,#0000 98%,#000) -13px -13px/26px 26px round, linear-gradient(#000 0 0) 13px 13px/calc(100% - 26px) calc(100% - 26px) no-repeat}
+.stampin{border:3px solid var(--cream);height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--cream);text-align:center;padding:8px}
+.day{width:230px;height:270px;transform:rotate(4deg)}
+.day .lbl{font-family:'Special Elite';font-size:22px;letter-spacing:3px}
+.day .num{font-family:'Abril Fatface';font-size:120px;line-height:1;color:var(--deep)}
+.day .sub{font-family:'Dancing Script';font-size:34px;font-weight:700}
+.postmark{position:absolute;width:210px;height:210px;border:5px solid var(--red);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;opacity:.85}
+.postmark::before{content:"";position:absolute;inset:12px;border:2px solid var(--red);border-radius:50%}
+.waves{position:absolute;width:300px;height:80px}
+.scene{position:absolute;left:0;right:0;top:300px;height:640px}
+.bottom{position:absolute;left:46px;right:46px;bottom:34px}
+.prize{display:flex;align-items:center;gap:22px}
+.heart{color:var(--pink);font-size:60px}
+.date{font-family:'Special Elite';font-size:64px;letter-spacing:2px}
+.line{border-bottom:2px dotted var(--red);opacity:.6}
+</style></head><body>
+
+<svg width="0" height="0" style="position:absolute">
+ <defs>
+  <filter id="noise"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .2  0 0 0 0 .2  0 0 0 1.6 -.6"/></filter>
+  <pattern id="ging" width="44" height="44" patternUnits="userSpaceOnUse"><rect width="44" height="44" fill="#FBD3E0"/><rect width="22" height="44" fill="#EE7AA6" opacity=".55"/><rect width="44" height="22" fill="#EE7AA6" opacity=".55"/></pattern>
+  <pattern id="stripes" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#F7B3CB"/><rect width="18" height="40" fill="#C41E3A"/></pattern>
+  <pattern id="dots" width="46" height="46" patternUnits="userSpaceOnUse"><rect width="46" height="46" fill="#C41E3A"/><circle cx="12" cy="12" r="5" fill="#FBEBD6"/><circle cx="35" cy="35" r="5" fill="#FBEBD6"/></pattern>
+  <symbol id="bow" viewBox="-80 -50 160 120">
+   <path d="M0 0 C-30 -45 -78 -38 -72 -8 C-68 14 -30 12 0 0Z" fill="#C41E3A"/><path d="M0 0 C30 -45 78 -38 72 -8 C68 14 30 12 0 0Z" fill="#C41E3A"/>
+   <path d="M-5 0 C-25 -30 -60 -28 -58 -10" stroke="#9E1530" stroke-width="5" fill="none"/><path d="M5 0 C25 -30 60 -28 58 -10" stroke="#9E1530" stroke-width="5" fill="none"/>
+   <path d="M-4 4 C-20 30 -34 50 -44 68 L-30 62 L-24 74 C-14 50 -6 26 0 6Z" fill="#B01A33"/><path d="M4 4 C18 30 28 52 34 70 L22 64 L14 74 C8 50 4 26 0 6Z" fill="#C41E3A"/>
+   <ellipse cx="0" cy="0" rx="12" ry="11" fill="#9E1530"/>
+  </symbol>
+  <symbol id="cherry" viewBox="0 0 100 100"><path d="M48 12 C40 30 30 45 28 62 M50 12 C58 32 66 46 70 62" stroke="#FBEBD6" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M48 12 C40 30 30 45 28 62 M50 12 C58 32 66 46 70 62" stroke="#3C6B3A" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="28" cy="72" r="16" fill="#C41E3A" stroke="#FBEBD6" stroke-width="4"/><circle cx="70" cy="72" r="16" fill="#C41E3A" stroke="#FBEBD6" stroke-width="4"/><circle cx="22" cy="67" r="4" fill="#FBEBD6"/><circle cx="64" cy="67" r="4" fill="#FBEBD6"/><path d="M50 12 c-14 -10 -6 -16 0 -4 c6 -12 14 -6 0 4" fill="#EE7AA6"/></symbol>
+ </defs>
+</svg>
+
+<!-- POST 1 -->
+<div class="post" id="p1">
+ <div class="card"><div class="inner">
+  <div class="top">
+   <div>
+    <div class="kicker">CALENDRIER DE L'AVENT</div>
+    <h1>CONCOURS</h1>
+    <div class="script" style="font-size:44px;margin-top:10px">une coque à gagner, chaque jour ♡</div>
+   </div>
+   <div class="stamp day"><div class="stampin"><div class="lbl">CASE N°</div><div class="num">01</div><div class="sub">à ouvrir !</div></div></div>
+  </div>
+
+  <svg class="scene" viewBox="0 0 988 640" style="left:-46px;width:988px">
+   <!-- ribbons -->
+   <g stroke="#C41E3A" stroke-width="12">
+    <line x1="230" y1="-400" x2="230" y2="150"/><line x1="494" y1="-400" x2="494" y2="70"/><line x1="758" y1="-400" x2="758" y2="170"/>
+   </g>
+   <!-- case left: gingham + wavy frame -->
+   <g transform="translate(230 150) rotate(-9)">
+    <rect x="-105" y="0" width="210" height="410" rx="38" fill="url(#stripes)" stroke="#9E1530" stroke-width="3"/>
+    <rect x="-80" y="22" width="96" height="100" rx="24" fill="#E8D9C7" stroke="#C9B8A6" stroke-width="3"/>
+    <circle cx="-54" cy="50" r="17" fill="#2b2b2b"/><circle cx="-10" cy="50" r="17" fill="#2b2b2b"/><circle cx="-54" cy="94" r="17" fill="#2b2b2b"/>
+    <path d="M-70 165 q15 -12 30 0 t30 0 t30 0 t30 0 l0 0 q12 15 0 30 t0 30 t0 30 t0 30 t0 30 t0 30 q-15 12 -30 0 t-30 0 t-30 0 t-30 0 q-12 -15 0 -30 t0 -30 t0 -30 t0 -30 t0 -30 t0 -30z" fill="url(#ging)" stroke="#FBEBD6" stroke-width="7" transform="translate(-10 0)"/>
+    <use href="#bow" x="-60" y="-55" width="120" height="90"/>
+   </g>
+   <!-- case middle: pink + cherry cameo -->
+   <g transform="translate(494 70) rotate(5)">
+    <rect x="-112" y="0" width="224" height="440" rx="40" fill="#EE7AA6" stroke="#C9547F" stroke-width="3"/>
+    <rect x="-86" y="24" width="100" height="104" rx="26" fill="#E8D9C7" stroke="#C9B8A6" stroke-width="3"/>
+    <circle cx="-58" cy="52" r="18" fill="#2b2b2b"/><circle cx="-12" cy="52" r="18" fill="#2b2b2b"/><circle cx="-58" cy="98" r="18" fill="#2b2b2b"/>
+    <ellipse cx="0" cy="268" rx="80" ry="102" fill="#FBEBD6"/><ellipse cx="0" cy="268" rx="70" ry="92" fill="url(#ging)"/>
+    <use href="#cherry" x="-55" y="210" width="110" height="110"/>
+    <use href="#bow" x="-64" y="-58" width="128" height="96"/>
+   </g>
+   <!-- case right: red polka -->
+   <g transform="translate(758 170) rotate(10)">
+    <rect x="-105" y="0" width="210" height="410" rx="38" fill="url(#dots)" stroke="#9E1530" stroke-width="3"/>
+    <rect x="-80" y="22" width="96" height="100" rx="24" fill="#E8D9C7" stroke="#C9B8A6" stroke-width="3"/>
+    <circle cx="-54" cy="50" r="17" fill="#2b2b2b"/><circle cx="-10" cy="50" r="17" fill="#2b2b2b"/><circle cx="-54" cy="94" r="17" fill="#2b2b2b"/>
+    <path d="M0 300 c-50 -40 -55 -90 -20 -95 c15 -2 20 10 20 18 c0 -8 5 -20 20 -18 c35 5 30 55 -20 95z" fill="#FBEBD6"/>
+    <use href="#bow" x="-60" y="-55" width="120" height="90"/>
+   </g>
+   <!-- sparkles -->
+   <g fill="#EE7AA6"><path d="M90 360 l6 18 18 6 -18 6 -6 18 -6 -18 -18 -6 18 -6z"/><path d="M900 470 l5 14 14 5 -14 5 -5 14 -5 -14 -14 -5 14 -5z"/><path d="M620 560 l4 12 12 4 -12 4 -4 12 -4 -12 -12 -4 12 -4z"/><path d="M360 600 l4 12 12 4 -12 4 -4 12 -4 -12 -12 -4 12 -4z"/></g>
+  </svg>
+
+  <div class="bottom">
+   <div class="line" style="margin-bottom:20px"></div>
+   <div style="display:flex;justify-content:space-between;align-items:flex-end">
+    <div>
+     <div style="font-family:'Special Elite';font-size:30px;letter-spacing:3px">À GAGNER :</div>
+     <div class="script" style="font-size:62px;line-height:1.05">la coque de ton choix</div>
+     <div style="font-size:24px;margin-top:8px;font-weight:700">Règles du jeu → swipe ⟶</div>
+    </div>
+    <div class="prize"><span class="heart">♥</span><span class="date">01\12</span></div>
+   </div>
+  </div>
+
+  <div class="postmark" style="left:525px;top:185px;width:180px;height:180px;transform:rotate(-14deg)">
+   <div style="font-family:'Special Elite';font-size:17px;letter-spacing:2px">♡ OUVRE ♡</div>
+   <div style="font-family:'Lobster';font-size:48px;line-height:1">Noël</div>
+   <div style="font-family:'Special Elite';font-size:17px;letter-spacing:2px">LA CASE DU JOUR</div>
+  </div>
+ </div></div>
+ <svg class="grain" width="1080" height="1350"><rect width="100%" height="100%" filter="url(#noise)"/></svg>
+</div>
+
+<!-- POST 2 -->
+<div class="post" id="p2" style="background:var(--deep)">
+ <div class="card" style="background:var(--red);color:var(--cream)"><div class="inner" style="color:var(--cream)">
+  <div class="top">
+   <div>
+    <div class="kicker">CASE N°01 · DÉCEMBRE</div>
+    <h1 style="font-size:92px">RÈGLES</h1>
+    <div class="script" style="font-size:56px;margin-top:-4px">du jeu ♡</div>
+   </div>
+   <div class="stamp" style="width:200px;height:240px;transform:rotate(-5deg);background:var(--lpink)"><div class="stampin" style="border-color:var(--red)">
+    <div style="font-family:'Special Elite';font-size:18px;letter-spacing:2px;color:var(--red)">LIVRAISON SPÉCIALE</div>
+    <svg viewBox="0 0 100 100" width="110"><path d="M50 85 C10 55 5 25 28 18 C40 15 48 24 50 32 C52 24 60 15 72 18 C95 25 90 55 50 85Z" fill="#C41E3A"/></svg>
+    <div style="font-family:'Lobster';font-size:34px;color:var(--red)">xoxo</div>
+   </div></div>
+  </div>
+
+  <div style="margin-top:34px;display:flex;flex-direction:column;gap:22px">
+   <div class="rule"><span class="n">1</span><div><b>Abonne-toi</b> à notre compte</div></div>
+   <div class="rule"><span class="n">2</span><div><b>Like</b> ce post</div></div>
+   <div class="rule"><span class="n">3</span><div><b>Identifie 2 ami·e·s</b> en commentaire<br><small>1 commentaire = 1 chance en plus (sans limite)</small></div></div>
+   <div class="rule bonus"><span class="n">★</span><div><b>Bonus :</b> partage ce post en story et identifie-nous<br><small>= +1 participation</small></div></div>
+  </div>
+
+  <div class="ticket">
+   <div><div class="tl">TIRAGE AU SORT</div><div class="tv">demain · 12h</div></div>
+   <div class="sep"></div>
+   <div><div class="tl">RÉSULTAT</div><div class="tv">en story</div></div>
+   <div class="sep"></div>
+   <div><div class="tl">À GAGNER</div><div class="tv">ta coque</div></div>
+  </div>
+
+  <div class="bottom" style="font-size:17px;line-height:1.45;opacity:.9">
+   Concours gratuit, sans obligation d'achat, ouvert aux résident·e·s de France métropolitaine. Moins de 18 ans : accord parental requis. Fin des participations le jour même à 23h59. Le/la gagnant·e est contacté·e uniquement depuis notre compte officiel — jamais de lien ni de frais demandés. Instagram n'est ni organisateur ni partenaire de ce jeu.
+  </div>
+ </div></div>
+ <svg class="grain" width="1080" height="1350"><rect width="100%" height="100%" filter="url(#noise)"/></svg>
+</div>
+<style>
+#p2 .card::before{background:repeating-linear-gradient(135deg,var(--cream) 0 22px,var(--red) 22px 40px,var(--lpink) 40px 62px,var(--red) 62px 80px)}
+.rule{display:flex;gap:28px;align-items:center;font-size:37px;line-height:1.2}
+.rule b{font-family:'Special Elite';font-weight:400;letter-spacing:1px}
+.rule small{font-size:25px;opacity:.85}
+.n{flex:none;width:84px;height:84px;border-radius:50%;background:var(--cream);color:var(--red);font-family:'Abril Fatface';font-size:48px;display:flex;align-items:center;justify-content:center}
+.bonus .n{background:var(--lpink)}
+.ticket{margin-top:34px;border:3px dashed var(--cream);border-radius:18px;display:flex;justify-content:space-around;align-items:center;padding:24px 10px;text-align:center}
+.tl{font-family:'Special Elite';font-size:22px;letter-spacing:3px;opacity:.85}
+.tv{font-family:'Dancing Script';font-weight:700;font-size:46px}
+.sep{width:2px;height:70px;background:var(--cream);opacity:.5}
+</style>
+</body></html>
