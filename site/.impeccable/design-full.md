@@ -1,5 +1,5 @@
 ---
-name: Le Studio
+name: Horama Studio
 description: One-page site of a Paris web studio; a fixed sidebar beside large rounded grey and white panels, a tight grotesk headline over two pill buttons and three ticked promises, and the studio's crafts as tilted word-pills dropped onto a line.
 colors:
   ground: "#ffffff"
@@ -179,7 +179,7 @@ components:
     textColor: "{colors.ink}"
 ---
 
-# Design System: Le Studio
+# Design System: Horama Studio
 
 ## Overview
 
@@ -250,7 +250,7 @@ The `night` set (night-ground, night-panel, night-edge, night-ink, night-soft, n
 - **Summary** (500, clamp 22-28px, 1.3, -0.02em): The one-sentence summary in the inclusions panel, max 22ch.
 - **Title** (600, 21px, 1.2, -0.02em): Method step headings, the form's done heading (30px).
 - **Title small** (600, 18px, 1.25, -0.01em): Inclusions list headings; FAQ questions use 500 at 18px.
-- **Wordmark** (600, 22px, -0.04em): "le studio" with a small superscript ©.
+- **Wordmark** (600, 22px, -0.04em): "horama studio" with a small superscript ©.
 - **Body** (400, 17px, 1.55): Reading text; ledes at 18px in the hero, max 42-46ch; FAQ answers max 62ch.
 - **Label** (500, 15px): Form labels, picks, legends, inclusions copy (400).
 - **Small** (400, 13-14px): Notes, privacy line, sidebar foot, tags on imagery (500, 13px).

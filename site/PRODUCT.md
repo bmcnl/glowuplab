@@ -30,7 +30,7 @@ Visitors compare several studios and freelancers, often on a phone. They judge t
 
 - Offers: site vitrine, boutique Shopify (creation and migration from WooCommerce, PrestaShop, Wix), landing page, refonte, maintenance mensuelle.
 - Process: discovery call, mock-ups, development, launch with training and 30 days of follow-up; quote within 48 h.
-- Pricing is discreet (owner's request): no prices in the hero, offers or footer; one indicative answer in the FAQ only, excluding VAT (HT). Amounts are unconfirmed (proposed by Claude).
+- Pricing is discreet (owner's request): no prices in the hero, offers or footer; one indicative answer in the FAQ only, excluding VAT (HT). The owner validated the offers and the FAQ answers, indicative amounts included.
 - French only at launch; English may be added later.
 - Light theme by default, with a dark-mode switch in the footer (owner's request).
 - The contact form does not send anywhere yet.
@@ -38,7 +38,7 @@ Visitors compare several studios and freelancers, often on a phone. They judge t
 
 ## Brand Commitments
 
-- Studio name: undecided. "Le Studio" and bonjour@lestudio.fr are placeholders the owner will replace.
+- Studio name: Horama Studio (wordmark set lowercase, "horama studio©"). The email bonjour@lestudio.fr is still a placeholder until the owner gives the real address.
 - Visual direction pinned by the owner: inspired by the "one of us" reference page (fixed left sidebar, large rounded panels, tight heavy grotesk headline, email pill with a black button, tilted phone on stone, colourful word-pills tumbled onto a line, one near-black panel). It replaces the earlier Maeve direction.
 
 ## Evidence on Hand

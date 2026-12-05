@@ -1,5 +1,5 @@
 ---
-name: Le Studio
+name: Horama Studio
 description: One-page site of a Paris web studio; a fixed sidebar beside large rounded grey and white panels, a tight grotesk headline over two pill buttons and three ticked promises, and the studio's crafts as tilted word-pills dropped onto a line.
 colors:
   ground: "#ffffff"
@@ -179,10 +179,10 @@ components:
     textColor: "{colors.ink}"
 ---
 
-# Design System: Le Studio
+# Design System: Horama Studio
 
 <!-- impeccable:design-map -->
-Name: Le Studio
+Name: Horama Studio
 Colors: primary: ink #111111; secondary: sun #ffd23f; tertiary: magenta #f25cf0; neutral: ground #ffffff; error: err #b3261e; primary: night-ink #f2f2f0; secondary: lilac #b48cf2 (+13 more in the sidecar)
 Fonts: Schibsted Grotesk (display, headline, word-pill, offer-pill, summary, title, title-sm, wordmark, body, label, small)
 Spacing: gutter 16px, gutter-mobile 10px, panel-pad clamp(28px, 4.2vw, 60px), sidebar 260px

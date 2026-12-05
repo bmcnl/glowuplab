@@ -1,7 +1,7 @@
 # Graph Report - glowuplab  (2026-12-05)
 
 ## Corpus Check
-- 150 files · ~278,125 words
+- 150 files · ~277,048 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 7 file(s) not represented in the graph (top: (none) 3, .cmd 1, .example 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `72a0ba9b`
+- Built from commit: `ad799f9d`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -115,25 +115,25 @@
 1. `connectSSE()` - 38 edges
 2. `Icon()` - 36 edges
 3. `setLiveState()` - 34 edges
-4. `showToast()` - 33 edges
-5. `resumeSession()` - 33 edges
-6. `useWorkout()` - 33 edges
+4. `resumeSession()` - 33 edges
+5. `useWorkout()` - 33 edges
+6. `showToast()` - 33 edges
 7. `react` - 32 edges
 8. `initGlobalBar()` - 30 edges
 9. `el()` - 29 edges
 10. `buildInsertConfigureRow()` - 28 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `_t()` --indirect_call--> `ke()`  [INFERRED]
-  .claude/skills/impeccable/scripts/modern-screenshot.umd.js → src/features/programs/ProgramsPage.tsx
 - `qt()` --indirect_call--> `ke()`  [INFERRED]
+  .claude/skills/impeccable/scripts/modern-screenshot.umd.js → src/features/programs/ProgramsPage.tsx
+- `_t()` --indirect_call--> `ke()`  [INFERRED]
   .claude/skills/impeccable/scripts/modern-screenshot.umd.js → src/features/programs/ProgramsPage.tsx
 - `enableInlineEdit()` --indirect_call--> `own()`  [INFERRED]
   .claude/skills/impeccable/scripts/live-browser.js → .claude/skills/impeccable/scripts/live-browser-dom.js
-- `removalOriginalText()` --indirect_call--> `own()`  [INFERRED]
-  .claude/skills/impeccable/scripts/live-browser.js → .claude/skills/impeccable/scripts/live-browser-dom.js
-- `init()` --indirect_call--> `stopFocusOutIntoChrome()`  [INFERRED]
-  .claude/skills/impeccable/scripts/live-browser.js → .claude/skills/impeccable/scripts/live-browser-dom.js
+- `ActiveWorkoutRoute()` --calls--> `ActiveWorkoutPage()`  [EXTRACTED]
+  src/pages/WorkoutRoutes.tsx → src/features/workouts/ActiveWorkoutPage.tsx
+- `WorkoutsRoute()` --calls--> `WorkoutsPage()`  [EXTRACTED]
+  src/pages/WorkoutRoutes.tsx → src/features/workouts/WorkoutsPage.tsx
 
 ## Import Cycles
 - None detected.
@@ -198,7 +198,7 @@ Nodes (37): addManualContextText(), applyEditing(), buildLocatorForLeaf(), canRe
 
 ### Community 14 - "Components"
 Cohesion: 0.06
-Nodes (31): Buttons, Cards / Containers, Chips / Picks, Colors, Components, Dark switch, Design System: Le Studio, Do: (+23 more)
+Nodes (31): Buttons, Cards / Containers, Chips / Picks, Colors, Components, Dark switch, Design System: Horama Studio, Do: (+23 more)
 
 ### Community 15 - "App.tsx"
 Cohesion: 0.12
@@ -494,16 +494,16 @@ Nodes (4): Issue Severity (P0–P3), Reference Material, Score Summary, Scoring 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Critique rubric` connect `Cognitive Load Assessment` to `Persona-Based Design Testing`?**
-  _High betweenness centrality (0.015) - this node is a cross-community bridge._
+- **Why does `ProgramsPage()` connect `App.tsx` to `Icon`, `modern-screenshot.umd.js`, `PlanningPage.tsx`?**
+  _High betweenness centrality (0.014) - this node is a cross-community bridge._
 - **Should `live-browser.js` be split into smaller, more focused modules?**
   _Cohesion score 0.037800687285223365 - nodes in this community are weakly interconnected._
-- **Why does `ProgramsPage()` connect `App.tsx` to `Icon`, `modern-screenshot.umd.js`, `PlanningPage.tsx`?**
-  _High betweenness centrality (0.012) - this node is a cross-community bridge._
+- **Why does `Critique rubric` connect `Cognitive Load Assessment` to `Persona-Based Design Testing`?**
+  _High betweenness centrality (0.014) - this node is a cross-community bridge._
 - **Should `resumeSession` be split into smaller, more focused modules?**
   _Cohesion score 0.06812291743798593 - nodes in this community are weakly interconnected._
 - **Why does `ke()` connect `modern-screenshot.umd.js` to `App.tsx`?**
-  _High betweenness centrality (0.012) - this node is a cross-community bridge._
+  _High betweenness centrality (0.014) - this node is a cross-community bridge._
 - **Should `ProfileModal.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.07978142076502732 - nodes in this community are weakly interconnected._
 - **Should `modern-screenshot.umd.js` be split into smaller, more focused modules?**

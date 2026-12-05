@@ -15,7 +15,7 @@ OWN-WORLD: White ground and sidebar, panels in #f4f4f2 with a 1px #ebebea border
 
 STORY: The visitor reads one plain promise (turn visitors into clients), starts a quote with their email, sees what the studio builds as pills, what every project includes, the four offers, example work, the method, answers, then finishes the request in the contact panel.
 
-FIRST VIEWPORT: Sidebar 260px left: mark + "le studio" wordmark top, six nav links, small blurb, legal links and dark switch at the bottom. Main: grey hero panel (~60%) with a 64px tight headline over three lines, a grey sub, an email pill with a black "Demander un devis" button and a note; beside it a full-height image panel: a tilted phone showing an example shop on drawn stone. The pills panel starts below the fold edge.
+FIRST VIEWPORT: Sidebar 260px left: mark + "horama studio" wordmark top, six nav links, small blurb, legal links and dark switch at the bottom. Main: grey hero panel (~60%) with a 64px tight headline over three lines, a grey sub, a black "Demander un devis gratuit" button beside a line "Voir les réalisations" button, and three ticked promises; beside it a full-height image panel: a tilted phone showing an example shop on drawn stone. The pills panel starts below the fold edge.
 
 FORM: Owner-pinned reference "one of us" community-platform page. seed: none (pinned) "change everything on the design. Create a design inspired by this page"
 

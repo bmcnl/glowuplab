@@ -71,7 +71,7 @@ rep={
 '{{PHONE}}':PHONE,
 }
 for k,v in rep.items():
-    if (k.startswith('{{I_') or k=='{{PHONE}}') and k not in t: continue
+    if (k.startswith('{{I_') or k in ('{{PHONE}}','{{X}}')) and k not in t: continue
     assert k in t,k; t=t.replace(k,v)
 assert '{{' not in t
 open(os.path.join(HERE,'..','index.html'),'w',encoding='utf-8').write(t); print(len(t))

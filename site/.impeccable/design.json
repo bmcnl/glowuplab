@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "generatedAt": "2026-12-05T22:03:43Z",
-  "title": "Design System: Le Studio",
+  "title": "Design System: Horama Studio",
   "extensions": {
     "colorMeta": {
       "ground": {
@@ -336,7 +336,7 @@
       },
       "wordmark": {
         "displayName": "Wordmark",
-        "purpose": "\"le studio\" in the sidebar and mobile bar."
+        "purpose": "\"horama studio\" in the sidebar and mobile bar."
       },
       "body": {
         "displayName": "Body",
