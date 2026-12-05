@@ -912,27 +912,27 @@
     "semantic_hash": ""
   },
   "site/PRODUCT.md": {
-    "mtime": 1796506662.0,
-    "seen": 1796508248.7347777,
-    "ast_hash": "90a98e696a8c2c238542bd841e3e8bbf",
+    "mtime": 1796509622.160839,
+    "seen": 1796509642.0146446,
+    "ast_hash": "601d1ff683513a6be9a5253a0e27babf",
     "semantic_hash": ""
   },
   "site/index.html": {
-    "mtime": 1796508165.2211971,
-    "seen": 1796508248.734779,
-    "ast_hash": "b5e335c6c1d366e4f03002753f80d577",
+    "mtime": 1796509627.3011315,
+    "seen": 1796509642.014646,
+    "ast_hash": "f057b7b3771e1b04f8499ed762c21d71",
     "semantic_hash": ""
   },
   "site/src/figs.html": {
-    "mtime": 1796508061.2812006,
-    "seen": 1796508248.7347798,
-    "ast_hash": "1db7379713c9d7e6e51693572b28cb72",
+    "mtime": 1796509607.1423552,
+    "seen": 1796509642.0146468,
+    "ast_hash": "b5187bb2aaba241491237621b3df273a",
     "semantic_hash": ""
   },
   "site/src/template.html": {
-    "mtime": 1796508165.197648,
-    "seen": 1796508248.7347808,
-    "ast_hash": "f2b1e38f61a15402407471e9198c6a9f",
+    "mtime": 1796509627.2871325,
+    "seen": 1796509642.0146475,
+    "ast_hash": "282b55e0b7bb1b3330619ed610db6a7e",
     "semantic_hash": ""
   },
   "public/apple-touch-icon.png": {
@@ -981,6 +981,24 @@
     "mtime": 1796507192.0,
     "seen": 1796508248.734789,
     "ast_hash": "ae040aa1e1f6f9aa63e7099239dc5112",
+    "semantic_hash": ""
+  },
+  "site/assets/projets/bramble-root.webp": {
+    "mtime": 1796509606.9948637,
+    "seen": 1796509642.0146558,
+    "ast_hash": "e0fefee26ff080b9037115c7fcad8606",
+    "semantic_hash": ""
+  },
+  "site/assets/projets/mon-petit-placement.webp": {
+    "mtime": 1796509607.0908637,
+    "seen": 1796509642.0146568,
+    "ast_hash": "e7d8eaa6a858323a10ed62d7e61feef8",
+    "semantic_hash": ""
+  },
+  "site/assets/projets/yoursite.webp": {
+    "mtime": 1796509607.1268637,
+    "seen": 1796509642.0146577,
+    "ast_hash": "966cbf6b0586aa663b71602691e9b650",
     "semantic_hash": ""
   },
   "package-lock.json": {

@@ -43,8 +43,8 @@ Visitors compare several studios and freelancers, often on a phone. They judge t
 
 ## Evidence on Hand
 
-- No real client projects, testimonials, client logos, team photos or results yet. Do not fabricate any of these.
-- Project examples on the site are fictional and must stay labelled as examples until the owner supplies real work.
+- Three real projects supplied by the owner, who confirmed the studio made them: Bramble Root Kitchen (online jam shop), Mon Petit Placement (savings and investment site), YourSite (link-page landing page). Screenshots in assets/projets/. Project types and one-line categories were written by Claude and await the owner's check.
+- No testimonials, client logos, team photos or results yet. Do not fabricate any of these.
 
 ## Product Principles
 
