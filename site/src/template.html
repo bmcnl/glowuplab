@@ -207,13 +207,6 @@ details[open]::details-content{block-size:auto}
 /* footer */
 footer{margin-left:var(--side);padding:20px 16px 32px;display:flex;justify-content:space-between;align-items:start;gap:12px 24px;flex-wrap:wrap;font-size:14px;color:var(--soft)}
 footer .mode{display:none}
-#legal{flex-basis:100%;order:3}
-#legal summary{cursor:pointer;color:var(--ink);font-weight:500;list-style:none;display:inline-flex;align-items:center;gap:10px;min-height:44px}
-#legal summary::-webkit-details-marker{display:none}
-#legal summary svg{transition:rotate 200ms var(--ease)}
-#legal[open] summary svg{rotate:45deg}
-#legal div{display:grid;gap:8px;max-width:72ch;padding-top:4px}
-#legal .todo{background:var(--sun);color:#111;border-radius:6px;padding:0 4px}
 @media(max-width:1180px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:1000px){
   .incl{grid-template-columns:minmax(0,1fr)}
@@ -283,7 +276,7 @@ footer .mode{display:none}
   </nav>
   <div class="sidefoot">
     <p>Studio web à Paris. Sites vitrines, boutiques Shopify, landing pages et refontes.</p>
-    <div class="small"><a href="mailto:bonjour@lestudio.fr">bonjour@lestudio.fr</a><a href="#legal" data-open-legal>Mentions légales</a><a href="#legal" data-open-legal>Confidentialité</a></div>
+    <div class="small"><a href="mailto:bonjour@lestudio.fr">bonjour@lestudio.fr</a></div>
     <button class="mode" type="button" aria-pressed="false">Mode sombre<i></i></button>
   </div>
 </aside>
@@ -417,7 +410,7 @@ footer .mode{display:none}
             <label class="f">Mise en ligne souhaitée<select id="date" name="date"><option value="" selected>Pas de date précise</option></select></label>
           </div>
         </details>
-        <div class="send full"><button class="btn" type="submit">Recevoir mon devis sous 48&nbsp;h{{NEXT}}</button><p class="privacy">Gratuit et sans engagement. Vos informations servent uniquement à répondre à votre demande. <a href="#legal" data-open-legal>Confidentialité</a></p></div>
+        <div class="send full"><button class="btn" type="submit">Recevoir mon devis sous 48&nbsp;h{{NEXT}}</button><p class="privacy">Gratuit et sans engagement. Vos informations servent uniquement à répondre à votre demande.</p></div>
       </form>
       <div class="done" id="done" hidden><h3 id="done-title" tabindex="-1">Demande prête</h3><p>Dans la version en ligne, votre demande nous parviendrait ici et vous recevriez sous 48&nbsp;h un devis et un lien pour réserver un appel de 30&nbsp;minutes. Cet aperçu n'envoie rien.</p><button class="btn line" type="button" id="again">Modifier ma demande</button></div>
     </div>
@@ -428,12 +421,6 @@ footer .mode{display:none}
 <footer>
   <span>© 2026 Horama Studio, Paris</span>
   <button class="mode" type="button" aria-pressed="false">Mode sombre<i></i></button>
-  <details id="legal"><summary>Mentions légales et confidentialité{{PLUS14}}</summary><div>
-    <p>Éditeur du site&#8239;: <span class="todo">[raison sociale à compléter]</span>, <span class="todo">[adresse à compléter]</span>, SIRET <span class="todo">[à compléter]</span>. Directeur de la publication&#8239;: <span class="todo">[nom à compléter]</span>. Contact&#8239;: bonjour@lestudio.fr.</p>
-    <p>Hébergeur&#8239;: <span class="todo">[nom, adresse et téléphone de l'hébergeur à compléter]</span>.</p>
-    <p>Les informations envoyées par le formulaire servent uniquement à répondre à votre demande de devis. Elles ne sont ni revendues ni utilisées pour de la publicité. Vous pouvez demander leur suppression à tout moment par email.</p>
-    <p>Ce site n'utilise pas de cookies publicitaires ni de mesure d'audience avec cookies.</p>
-  </div></details>
 </footer>
 
 <script>
@@ -483,7 +470,6 @@ footer .mode{display:none}
   reel.addEventListener('scroll', sync, { passive: true });
   new ResizeObserver(sync).observe(reel);
 
-  for (const a of document.querySelectorAll('[data-open-legal]')) a.addEventListener('click', () => { $('legal').open = true; });
 
   const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
   const form = $('quote'), done = $('done');

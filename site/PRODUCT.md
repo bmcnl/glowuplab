@@ -35,6 +35,7 @@ Visitors compare several studios and freelancers, often on a phone. They judge t
 - Light theme by default, with a dark-mode switch in the footer (owner's request).
 - The contact form does not send anywhere yet.
 - Analytics must be cookie-free (no consent banner).
+- Legal mentions (mentions légales, LCEN) are removed for now at the owner's request; they must be restored before the site goes live.
 
 ## Brand Commitments
 

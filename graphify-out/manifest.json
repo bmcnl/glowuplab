@@ -894,33 +894,33 @@
     "semantic_hash": ""
   },
   "site/.impeccable/design-full.md": {
-    "mtime": 1796586876.0765362,
-    "seen": 1796586877.0478187,
-    "ast_hash": "1687c9255bee8f60c82a63ff24a16a3e",
+    "mtime": 1796587143.8383193,
+    "seen": 1796587145.2841303,
+    "ast_hash": "fe7e5bd256a8d78947eedeae7c34c5a8",
     "semantic_hash": ""
   },
   "site/.impeccable/surfaces/index-html.md": {
-    "mtime": 1796586539.9689329,
-    "seen": 1796586550.9280853,
-    "ast_hash": "406655edc3a778eacc36155344be2caa",
+    "mtime": 1796587143.8406055,
+    "seen": 1796587145.2841318,
+    "ast_hash": "323c42500b225d71709f715502a3caa0",
     "semantic_hash": ""
   },
   "site/DESIGN.md": {
-    "mtime": 1796586876.074794,
-    "seen": 1796586877.047821,
+    "mtime": 1796587143.8359187,
+    "seen": 1796587145.2841332,
     "ast_hash": "f69e18ad0ab1b58d5a1aad9299381a9e",
     "semantic_hash": ""
   },
   "site/PRODUCT.md": {
-    "mtime": 1796586539.9789908,
-    "seen": 1796586550.928087,
-    "ast_hash": "ad6ff51c6ed361b867cd4c2218044df9",
+    "mtime": 1796587143.8334708,
+    "seen": 1796587145.2841341,
+    "ast_hash": "e76ad83595ac2d2b26632334aded5fd8",
     "semantic_hash": ""
   },
   "site/index.html": {
-    "mtime": 1796586876.0709195,
-    "seen": 1796586877.0478232,
-    "ast_hash": "1173ebc719e641eedaf171fe83914da1",
+    "mtime": 1796587143.8285062,
+    "seen": 1796587145.284135,
+    "ast_hash": "44d0692837dace13cbb9bbddbbe2a98d",
     "semantic_hash": ""
   },
   "site/src/figs.html": {
@@ -930,9 +930,9 @@
     "semantic_hash": ""
   },
   "site/src/template.html": {
-    "mtime": 1796586876.072936,
-    "seen": 1796586877.047825,
-    "ast_hash": "b4bbc0030977fcadde724bf63d216ad8",
+    "mtime": 1796587143.8310478,
+    "seen": 1796587145.2841375,
+    "ast_hash": "b596c8b2e72f653fa8d06cb522784f0c",
     "semantic_hash": ""
   },
   "public/apple-touch-icon.png": {

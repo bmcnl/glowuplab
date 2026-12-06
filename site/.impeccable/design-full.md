@@ -192,7 +192,7 @@ Density is generous but not airy; panels carry 28-60px of padding and every list
 Light is the default; a `night` class swaps the neutral tokens for a dark set while the pill colours stay the same.
 
 **Key Characteristics:**
-- Fixed 260px sidebar (wordmark, six nav links with a dot marker, a black pill CTA, blurb, legal links, dark switch) beside a 16px-gutter panel column.
+- Fixed 260px sidebar (wordmark, six nav links with a dot marker, a black pill CTA, blurb, email, dark switch) beside a 16px-gutter panel column.
 - Rounded panels in two fills that alternate down the page: pale grey and white, both with a hairline border.
 - One family, Schibsted Grotesk 400-900 variable; display at weight 600 and -0.045em.
 - Full-round pills for every action and label: buttons, word-pills, offer headings, form picks, tags.
@@ -270,7 +270,7 @@ Responsive behaviour:
 - **700px:** panels round to 22px; all two-up grids go single column; the reel shows 80vw cards; the hero buttons go full width and stack; the hero photo crops to a square; the wordmark gets a 44px tap height; the quote dock appears.
 - **600px:** the cluster recomposes onto two baselines (two pills above a hairline, the rest on the bottom line) at a fixed 16px base.
 
-The footer sits beside the sidebar offset: copyright, then an expandable legal block taking the full width.
+The footer sits beside the sidebar offset: copyright and the dark switch on mobile. Legal mentions are removed for now and must return before launch.
 
 ## Elevation & Depth
 
