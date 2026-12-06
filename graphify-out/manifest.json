@@ -918,9 +918,9 @@
     "semantic_hash": ""
   },
   "site/index.html": {
-    "mtime": 1796586540.025013,
-    "seen": 1796586550.928088,
-    "ast_hash": "ea6b720b9862f46b444d3fd1609af147",
+    "mtime": 1796586707.600403,
+    "seen": 1796586709.4879482,
+    "ast_hash": "b889855775685372d5de74c218a136ab",
     "semantic_hash": ""
   },
   "site/src/figs.html": {
@@ -930,9 +930,9 @@
     "semantic_hash": ""
   },
   "site/src/template.html": {
-    "mtime": 1796586540.039113,
-    "seen": 1796586550.92809,
-    "ast_hash": "ebf7da125e2808244c02d6bc8c1edb53",
+    "mtime": 1796586707.6032164,
+    "seen": 1796586709.487951,
+    "ast_hash": "e9a266c432919b92f64f65d2665d935e",
     "semantic_hash": ""
   },
   "public/apple-touch-icon.png": {
@@ -1017,6 +1017,198 @@
     "mtime": 1796586540.0058513,
     "seen": 1796586550.9281008,
     "ast_hash": "33d991b043e2fe850f3bfd427c01f93d",
+    "semantic_hash": ""
+  },
+  ".claude/skills/fix-layout-shift/scripts/shifts.cjs": {
+    "mtime": 1796586599.5458188,
+    "seen": 1796586709.487712,
+    "ast_hash": "42910f5e041ee80f2ff47356d12d54b1",
+    "semantic_hash": ""
+  },
+  ".claude/skills/animate-expo/RECIPES.md": {
+    "mtime": 1796586599.5074615,
+    "seen": 1796586709.487818,
+    "ast_hash": "3e0bc3a29f522d47e5107c92319e0fb1",
+    "semantic_hash": ""
+  },
+  ".claude/skills/animate-expo/SKILL.md": {
+    "mtime": 1796586599.5075033,
+    "seen": 1796586709.4878192,
+    "ast_hash": "142b97177a28d2707731dd578b1b5924",
+    "semantic_hash": ""
+  },
+  ".claude/skills/animate/RECIPES.md": {
+    "mtime": 1796586599.5107515,
+    "seen": 1796586709.4878204,
+    "ast_hash": "e52b1e7842550968219c9c51c047493e",
+    "semantic_hash": ""
+  },
+  ".claude/skills/animate/SKILL.md": {
+    "mtime": 1796586599.5107827,
+    "seen": 1796586709.4878213,
+    "ast_hash": "2491f5e71966f023dbbdbead1d16b3ce",
+    "semantic_hash": ""
+  },
+  ".claude/skills/animation-performance/SKILL.md": {
+    "mtime": 1796586599.5137122,
+    "seen": 1796586709.487822,
+    "ast_hash": "80ec3138e68c44b0e93b5e3a98df2d84",
+    "semantic_hash": ""
+  },
+  ".claude/skills/animation-vocabulary/SKILL.md": {
+    "mtime": 1796586599.5170941,
+    "seen": 1796586709.487823,
+    "ast_hash": "a9db78261290ce8dad4c1abad1573c3d",
+    "semantic_hash": ""
+  },
+  ".claude/skills/apple-design/SKILL.md": {
+    "mtime": 1796586599.519868,
+    "seen": 1796586709.487824,
+    "ast_hash": "9a31946be60bdff659c77ca44000fcbf",
+    "semantic_hash": ""
+  },
+  ".claude/skills/ask-emil/SKILL.md": {
+    "mtime": 1796586599.5229661,
+    "seen": 1796586709.4878252,
+    "ast_hash": "455fd872e4b835e7dff413508a261377",
+    "semantic_hash": ""
+  },
+  ".claude/skills/ask-sonner/API.md": {
+    "mtime": 1796586599.5290613,
+    "seen": 1796586709.4878259,
+    "ast_hash": "a1c4885705f600bc2f92a511ba43b7d9",
+    "semantic_hash": ""
+  },
+  ".claude/skills/ask-sonner/SKILL.md": {
+    "mtime": 1796586599.5290902,
+    "seen": 1796586709.487827,
+    "ast_hash": "65b3bf5e3dd938f7e394c4fa5b60c778",
+    "semantic_hash": ""
+  },
+  ".claude/skills/break-ui/CATALOG.md": {
+    "mtime": 1796586599.5329244,
+    "seen": 1796586709.4878278,
+    "ast_hash": "c561b67a784c6f0694c1415860b11cfe",
+    "semantic_hash": ""
+  },
+  ".claude/skills/break-ui/SKILL.md": {
+    "mtime": 1796586599.5329595,
+    "seen": 1796586709.4878287,
+    "ast_hash": "32898cf0efc12a60d82ec5f57b3fa553",
+    "semantic_hash": ""
+  },
+  ".claude/skills/choreograph/RECIPES.md": {
+    "mtime": 1796586599.5369449,
+    "seen": 1796586709.4878294,
+    "ast_hash": "3678cc45c573b94cc9a225b4dde00b96",
+    "semantic_hash": ""
+  },
+  ".claude/skills/choreograph/SKILL.md": {
+    "mtime": 1796586599.5369756,
+    "seen": 1796586709.4878306,
+    "ast_hash": "fd671b089c4122715e577b02bfa315e5",
+    "semantic_hash": ""
+  },
+  ".claude/skills/emil-design-eng/SKILL.md": {
+    "mtime": 1796586599.539851,
+    "seen": 1796586709.4878314,
+    "ast_hash": "00c02378693c9725bfeba5ee73017953",
+    "semantic_hash": ""
+  },
+  ".claude/skills/find-animation-opportunities/SKILL.md": {
+    "mtime": 1796586599.5427458,
+    "seen": 1796586709.487832,
+    "ast_hash": "fdab994a34c12ed0e47f70d9f69b30cd",
+    "semantic_hash": ""
+  },
+  ".claude/skills/fix-layout-shift/CATALOG.md": {
+    "mtime": 1796586599.5457416,
+    "seen": 1796586709.4878328,
+    "ast_hash": "12cef9bfbce319cdb1619d9e69bc99ec",
+    "semantic_hash": ""
+  },
+  ".claude/skills/fix-layout-shift/SKILL.md": {
+    "mtime": 1796586599.5457757,
+    "seen": 1796586709.4878337,
+    "ast_hash": "9ddf99efa15aa5fbb059c39d87ce87e5",
+    "semantic_hash": ""
+  },
+  ".claude/skills/gestures/SKILL.md": {
+    "mtime": 1796586599.5486927,
+    "seen": 1796586709.4878368,
+    "ast_hash": "81114cef723390a05601dcc4fcbb0431",
+    "semantic_hash": ""
+  },
+  ".claude/skills/improve-animations/AUDIT.md": {
+    "mtime": 1796586599.551346,
+    "seen": 1796586709.487925,
+    "ast_hash": "39182a40443d40a62fef77deba9427c0",
+    "semantic_hash": ""
+  },
+  ".claude/skills/improve-animations/PLAN-TEMPLATE.md": {
+    "mtime": 1796586599.5513794,
+    "seen": 1796586709.487926,
+    "ast_hash": "88812befb7e8353c35baac9ecc0f8ebc",
+    "semantic_hash": ""
+  },
+  ".claude/skills/improve-animations/SKILL.md": {
+    "mtime": 1796586599.5513911,
+    "seen": 1796586709.4879272,
+    "ast_hash": "cd39a8f1b5544a0ea83df844b0c089b2",
+    "semantic_hash": ""
+  },
+  ".claude/skills/learn-taste/SKILL.md": {
+    "mtime": 1796586599.5547655,
+    "seen": 1796586709.4879284,
+    "ast_hash": "836cdb7bc7314b10e774b4e529684985",
+    "semantic_hash": ""
+  },
+  ".claude/skills/mobile-native/SKILL.md": {
+    "mtime": 1796586599.5580268,
+    "seen": 1796586709.4879298,
+    "ast_hash": "ffcd495d697f0446e9692aafde4e2baa",
+    "semantic_hash": ""
+  },
+  ".claude/skills/pick-ui-library/SKILL.md": {
+    "mtime": 1796586599.5629795,
+    "seen": 1796586709.4879313,
+    "ast_hash": "1682e6c90c957c396f323c84591bf96e",
+    "semantic_hash": ""
+  },
+  ".claude/skills/prototype/PICKER.md": {
+    "mtime": 1796586599.565916,
+    "seen": 1796586709.4879324,
+    "ast_hash": "445d8415a7775663723e3d0d376dde56",
+    "semantic_hash": ""
+  },
+  ".claude/skills/prototype/SKILL.md": {
+    "mtime": 1796586599.5659416,
+    "seen": 1796586709.4879336,
+    "ast_hash": "3eaca18472968938c5e982187bf66d7d",
+    "semantic_hash": ""
+  },
+  ".claude/skills/remove-animations/SKILL.md": {
+    "mtime": 1796586599.5691342,
+    "seen": 1796586709.4879353,
+    "ast_hash": "7fad46eae5dc6c4ff0fdfa9da02b3a97",
+    "semantic_hash": ""
+  },
+  ".claude/skills/review-animations/SKILL.md": {
+    "mtime": 1796586599.572454,
+    "seen": 1796586709.4879363,
+    "ast_hash": "97e7517e5012843e6f68a3d4eba4c64b",
+    "semantic_hash": ""
+  },
+  ".claude/skills/review-animations/STANDARDS.md": {
+    "mtime": 1796586599.5724971,
+    "seen": 1796586709.4879372,
+    "ast_hash": "31e2f7c5dea470d97779bccf86c0364a",
+    "semantic_hash": ""
+  },
+  ".claude/skills/write-swift/SKILL.md": {
+    "mtime": 1796586599.5760632,
+    "seen": 1796586709.4879384,
+    "ast_hash": "5aad686d0e17adf555e33f16b7b57336",
     "semantic_hash": ""
   },
   "package-lock.json": {

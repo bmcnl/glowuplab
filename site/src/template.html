@@ -2,16 +2,29 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
 <title>Horama Studio</title>
 <meta name="description" content="Studio web à Paris : sites vitrines, boutiques Shopify, landing pages et refontes. Un seul interlocuteur, devis gratuit sous 48 h.">
 <link rel="preload" href="assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('night')}catch(e){}</script>
+<script>try{if(localStorage.getItem('theme')==='dark'){document.documentElement.classList.add('night');document.querySelector('meta[name=theme-color]').content='#0e0e0e'}}catch(e){}</script>
 <style>
 @font-face{font-family:"Schibsted Grotesk";font-style:normal;font-weight:400 900;font-display:swap;src:url("assets/fonts/schibsted-grotesk-latin.woff2") format("woff2")}
 :root{color-scheme:light;--ground:#fff;--panel:#f4f4f2;--edge:#e9e9e7;--ink:#111;--soft:#5c5c59;--line:#8d8d89;--grey-pill:#ececea;--sun:#ffd23f;--lilac:#b48cf2;--blue:#1f8bff;--magenta:#f25cf0;--err:#b3261e;--sans:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;--ease:cubic-bezier(.16,1,.3,1);--side:260px}
 :root.night{color-scheme:dark;--ground:#0e0e0e;--panel:#191918;--edge:#272726;--ink:#f2f2f0;--soft:#a9a9a5;--line:#6f6f6c;--grey-pill:#2c2c2a;--err:#ff8a80}
 *{box-sizing:border-box;min-width:0}
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+a,button,summary,label.pick{touch-action:manipulation}
+button,summary,.btn,.pill,.pick,.mode{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+@media(hover:hover) and (pointer:fine){
+  .btn:hover svg{transform:translateX(3px)}
+  .link:hover svg{transform:translateX(4px)}
+  .nav a:not(.btn):hover{color:var(--ink)}
+  .sidefoot .small a:hover{text-decoration:underline;color:var(--ink)}
+  a.pill:hover{translate:0 -.18em;rotate:calc(var(--r,0deg) - 3deg)}
+  .arrow:hover:not(:disabled){border-color:var(--ink)}
+  .f input:hover,.f select:hover,textarea:hover{border-color:var(--line)}
+}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 html{scroll-padding-top:16px}
 body{margin:0;background:var(--ground);color:var(--ink);font:17px/1.55 var(--sans);caret-color:var(--ink);overflow-x:clip}
@@ -23,11 +36,9 @@ a{color:inherit;text-underline-offset:3px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;border:0;background:var(--ink);color:var(--ground);font:500 16px var(--sans);text-decoration:none;cursor:pointer;white-space:nowrap;transition:scale .12s ease-out}
 .btn:active{scale:.97}
 .btn svg{transition:transform .3s var(--ease)}
-.btn:hover svg{transform:translateX(3px)}
 .btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
 .link{display:inline-flex;align-items:center;gap:8px;font-weight:500;text-decoration:none;min-height:44px}
 .link svg{transition:transform .3s var(--ease)}
-.link:hover svg{transform:translateX(4px)}
 /* sidebar */
 .side{position:fixed;left:0;top:0;bottom:0;width:var(--side);padding:40px 28px 28px 36px;display:flex;flex-direction:column;gap:48px;z-index:20;background:var(--ground)}
 .brand{display:grid;gap:10px;text-decoration:none;justify-items:start}
@@ -36,7 +47,7 @@ a{color:inherit;text-underline-offset:3px}
 .nav{display:grid;gap:2px}
 .nav a{font-size:17px;text-decoration:none;color:var(--soft);padding:6px 0;display:flex;align-items:center;gap:10px;transition:color .2s}
 .nav a::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ink);scale:0;transition:scale .3s var(--ease)}
-.nav a:not(.btn):hover,.nav a[aria-current=true]{color:var(--ink)}
+.nav a[aria-current=true]{color:var(--ink)}
 .nav a[aria-current=true]::before{scale:1}
 .nav .btn{margin-top:18px;justify-self:start;color:var(--ground);padding:0 20px}
 .nav .btn::before{display:none}
@@ -44,7 +55,6 @@ a{color:inherit;text-underline-offset:3px}
 .sidefoot p{max-width:26ch;line-height:1.45}
 .sidefoot .small{display:grid;gap:2px}
 .sidefoot .small a{text-decoration:none;padding:3px 0}
-.sidefoot .small a:hover{text-decoration:underline;color:var(--ink)}
 .mode{display:inline-flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:0 6px 0 14px;border-radius:999px;border:1px solid var(--edge);background:var(--panel);color:var(--ink);font:500 14px var(--sans);cursor:pointer;justify-self:start}
 .mode i{width:36px;height:22px;border-radius:999px;background:var(--edge);position:relative}
 .mode i::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--ink);transition:transform .25s var(--ease)}
@@ -76,7 +86,6 @@ main{margin-left:var(--side);padding:16px 16px 0;display:grid;gap:16px}
 .cluster{position:relative;font-size:clamp(16px,3.4cqw,44px);width:29em;height:7.2em}
 .pill{position:absolute;display:inline-block;padding:.32em .82em .36em;border-radius:999px;font-weight:500;line-height:1.1;letter-spacing:-.02em;text-decoration:none;white-space:nowrap;rotate:var(--r,0deg);transform-origin:center;transition:translate .4s var(--ease),rotate .4s var(--ease)}
 a.pill::after{content:"";position:absolute;inset:-9px -2px}
-a.pill:hover{translate:0 -.18em;rotate:calc(var(--r,0deg) - 3deg)}
 .p-grey{background:var(--grey-pill);color:var(--ink)}
 .p-sun{background:var(--sun);color:#111}
 .p-lilac{background:var(--lilac);color:#111}
@@ -113,9 +122,9 @@ a.pill:hover{translate:0 -.18em;rotate:calc(var(--r,0deg) - 3deg)}
 /* works */
 .arrows{display:flex;gap:8px}
 .arrow{width:48px;height:48px;border-radius:50%;border:1px solid var(--edge);background:var(--ground);color:var(--ink);display:grid;place-items:center;cursor:pointer}
-.arrow:hover:not(:disabled){border-color:var(--ink)}
+.arrow:active:not(:disabled){scale:.94}
 .arrow:disabled{opacity:.35;cursor:default}
-.reel{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(260px,34vw,460px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.reel{overscroll-behavior-x:contain;display:grid;grid-auto-flow:column;grid-auto-columns:clamp(260px,34vw,460px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 .work{scroll-snap-align:start;margin:0}
 .art{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:11/10;background:#ccc}
 .art img{z-index:0}.art::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px var(--edge);pointer-events:none}
@@ -165,7 +174,6 @@ legend{font-size:15px;font-weight:500;margin-bottom:10px;padding:0}
 .f select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23888' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
 textarea{min-height:110px;resize:vertical}
 ::placeholder{color:var(--soft);opacity:1}
-.f input:hover,.f select:hover,textarea:hover{border-color:var(--line)}
 [aria-invalid=true]{border-color:var(--err)!important}
 .extra summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:15px;font-weight:500}
 .extra summary::-webkit-details-marker{display:none}
@@ -191,7 +199,7 @@ details[open]::details-content{block-size:auto}
   .mode i::after{transition:none}
 }
 /* mobile quote dock */
-.dock{display:none;position:fixed;z-index:25;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));translate:0 calc(100% + 24px);transition:translate .45s var(--ease);pointer-events:none}
+.dock{display:none;position:fixed;z-index:25;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom));translate:0 calc(100% + 24px);transition:translate .45s var(--ease);pointer-events:none}
 .dock.on{translate:0 0;pointer-events:auto}
 .dock .btn{width:100%;min-height:54px;font-size:17px;box-shadow:0 14px 30px -12px rgba(0,0,0,.45)}
 :root.night .dock .btn{box-shadow:0 0 0 1px var(--edge),0 14px 30px -12px rgba(0,0,0,.6)}
@@ -210,7 +218,7 @@ footer .mode{display:none}
 @media(max-width:1000px){
   .incl{grid-template-columns:minmax(0,1fr)}
   :root{--side:0px}
-  .side{position:sticky;top:0;bottom:auto;width:auto;flex-direction:row;align-items:center;justify-content:space-between;padding:12px 16px;gap:12px;border-bottom:1px solid var(--edge)}
+  .side{position:sticky;top:0;bottom:auto;width:auto;flex-direction:row;align-items:center;justify-content:space-between;padding:calc(12px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px));gap:12px;border-bottom:1px solid var(--edge)}
   .brand{grid-auto-flow:column;align-items:center}
   .menu-btn{display:inline-flex;min-height:44px;padding:0 18px;min-width:6.4em}
   .nav,.sidefoot{display:none}
@@ -218,10 +226,10 @@ footer .mode{display:none}
   .side.open .nav a:not(.btn){font-size:20px;padding:9px 0}
   .side.open .nav{transform-origin:top right;transition:opacity .2s var(--ease),scale .2s var(--ease)}
   @starting-style{.side.open .nav{opacity:0;scale:.96}}
-  main{padding:10px 10px 0;gap:10px}
+  main{padding:10px max(10px,env(safe-area-inset-right,0px)) 0 max(10px,env(safe-area-inset-left,0px));gap:10px}
   .hero{grid-template-columns:minmax(0,1fr);min-height:0}
   .shot{min-height:0;aspect-ratio:4/5}
-  footer{padding:20px 14px 32px}
+  footer{padding:20px max(14px,env(safe-area-inset-right,0px)) calc(32px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px))}
   footer .mode{display:inline-flex;order:2}
   .contact,.faq{grid-template-columns:minmax(0,1fr)}
 }
@@ -397,8 +405,8 @@ footer .mode{display:none}
           <label class="pick p-grey"><input type="radio" name="projet" value="Autre"><span class="tick">{{TICK}}</span>Autre</label>
         </fieldset>
         <p class="err full" id="projet-err" style="margin-top:-8px"></p>
-        <label class="f">Nom<input id="nom" name="nom" autocomplete="name" required aria-describedby="nom-err"><span class="err" id="nom-err"></span></label>
-        <label class="f">Email<input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-err"><span class="err" id="email-err"></span></label>
+        <label class="f">Nom<input id="nom" name="nom" autocomplete="name" enterkeyhint="next" required aria-describedby="nom-err"><span class="err" id="nom-err"></span></label>
+        <label class="f">Email<input id="email" name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" enterkeyhint="next" required aria-describedby="email-err"><span class="err" id="email-err"></span></label>
         <label class="f"><span>Entreprise <small>(facultatif)</small></span><input id="entreprise" name="entreprise" autocomplete="organization"></label>
         <label class="f"><span>Téléphone <small>(facultatif)</small></span><input id="tel" name="tel" type="tel" autocomplete="tel"></label>
         <label class="f full"><span>Votre projet en quelques mots <small>(facultatif)</small></span><textarea id="message" name="message" placeholder="Votre activité, ce que le site doit faire, ce qui vous freine aujourd'hui"></textarea></label>
@@ -433,7 +441,8 @@ footer .mode{display:none}
   const $ = id => document.getElementById(id);
   const root = document.documentElement;
   const modes = [...document.querySelectorAll('.mode')];
-  const setDark = on => { root.classList.toggle('night', on); modes.forEach(m => m.setAttribute('aria-pressed', on)); };
+  const tint = document.querySelector('meta[name=theme-color]');
+  const setDark = on => { root.classList.toggle('night', on); tint.content = on ? '#0e0e0e' : '#ffffff'; modes.forEach(m => m.setAttribute('aria-pressed', on)); };
   setDark(root.classList.contains('night'));
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   modes.forEach(m => m.addEventListener('click', () => { const on = !root.classList.contains('night'); if (document.startViewTransition && !still.matches) document.startViewTransition(() => setDark(on)); else setDark(on); try { localStorage.setItem('theme', on ? 'dark' : 'light'); } catch (e) {} }));
