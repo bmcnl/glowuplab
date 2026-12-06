@@ -49,7 +49,7 @@ PHONE='''<svg viewBox="0 0 600 720" preserveAspectRatio="xMidYMid slice" role="i
 rep={
 '{{X}}':'<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
 '{{MARK}}':MARK,
-'{{MARKBIG}}':MARK.replace('width="44" height="26"','class="mark-big" width="72" height="43"'),
+
 '{{ARROWUP}}':'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 13L3 3M3 10V3h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
 '{{STAR}}':'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v13M2.4 4.75l11.2 6.5M2.4 11.25l11.2-6.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
 '{{PLUSDOT}}':'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',

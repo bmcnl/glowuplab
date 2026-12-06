@@ -90,21 +90,21 @@
     "semantic_hash": ""
   },
   "site/.impeccable/design.json": {
-    "mtime": 1796510083.5452504,
-    "seen": 1796510084.9491944,
-    "ast_hash": "af342750c384565a0324424d1afedc2c",
+    "mtime": 1796586539.9629588,
+    "seen": 1796586550.9279335,
+    "ast_hash": "2684b3378e683d16afabeaab4d7f8c39",
     "semantic_hash": ""
   },
   "site/assets/hero-humbleteam.webp.json": {
-    "mtime": 1796507192.0,
-    "seen": 1796508248.734615,
+    "mtime": 1796586540.0015786,
+    "seen": 1796586550.927938,
     "ast_hash": "7ca8204204328f5d11a3adcb0865763b",
     "semantic_hash": ""
   },
   "site/src/build.py": {
-    "mtime": 1796510083.5511432,
-    "seen": 1796510084.9491975,
-    "ast_hash": "c1eb69f671ed72855d043f9a24c5fe6d",
+    "mtime": 1796586540.0295863,
+    "seen": 1796586550.9279397,
+    "ast_hash": "76d19b67e5f4e15792ca7b871bd280b5",
     "semantic_hash": ""
   },
   "src/App.tsx": {
@@ -894,45 +894,45 @@
     "semantic_hash": ""
   },
   "site/.impeccable/design-full.md": {
-    "mtime": 1796510083.5433156,
-    "seen": 1796510084.9493372,
-    "ast_hash": "0b593c1674a70a8fcd43caec3ce66cd7",
+    "mtime": 1796586539.9574547,
+    "seen": 1796586550.928084,
+    "ast_hash": "56c404fa487768f54729a3a79cda121a",
     "semantic_hash": ""
   },
   "site/.impeccable/surfaces/index-html.md": {
-    "mtime": 1796510083.5473335,
-    "seen": 1796510084.9493384,
-    "ast_hash": "e4e204d6b4321a6daa4726cbfc5d66a4",
+    "mtime": 1796586539.9689329,
+    "seen": 1796586550.9280853,
+    "ast_hash": "406655edc3a778eacc36155344be2caa",
     "semantic_hash": ""
   },
   "site/DESIGN.md": {
-    "mtime": 1796510083.5413628,
-    "seen": 1796510084.9493394,
+    "mtime": 1796586539.9742186,
+    "seen": 1796586550.928086,
     "ast_hash": "f69e18ad0ab1b58d5a1aad9299381a9e",
     "semantic_hash": ""
   },
   "site/PRODUCT.md": {
-    "mtime": 1796510083.5393333,
-    "seen": 1796510084.94934,
+    "mtime": 1796586539.9789908,
+    "seen": 1796586550.928087,
     "ast_hash": "ad6ff51c6ed361b867cd4c2218044df9",
     "semantic_hash": ""
   },
   "site/index.html": {
-    "mtime": 1796510083.5369837,
-    "seen": 1796510084.9493413,
-    "ast_hash": "9d4ab17f279eeed3393bb9471ddda8db",
+    "mtime": 1796586540.025013,
+    "seen": 1796586550.928088,
+    "ast_hash": "ea6b720b9862f46b444d3fd1609af147",
     "semantic_hash": ""
   },
   "site/src/figs.html": {
-    "mtime": 1796509607.1423552,
-    "seen": 1796509642.0146468,
-    "ast_hash": "b5187bb2aaba241491237621b3df273a",
+    "mtime": 1796586540.034317,
+    "seen": 1796586550.9280891,
+    "ast_hash": "7f77e35ce615ac8a0c79fcf6141ee6a7",
     "semantic_hash": ""
   },
   "site/src/template.html": {
-    "mtime": 1796510083.5490682,
-    "seen": 1796510084.9493434,
-    "ast_hash": "612f1a7b50cca99f9c387bf53bd59070",
+    "mtime": 1796586540.039113,
+    "seen": 1796586550.92809,
+    "ast_hash": "ebf7da125e2808244c02d6bc8c1edb53",
     "semantic_hash": ""
   },
   "public/apple-touch-icon.png": {
@@ -978,27 +978,45 @@
     "semantic_hash": ""
   },
   "site/assets/hero-humbleteam.webp": {
-    "mtime": 1796507192.0,
-    "seen": 1796508248.734789,
+    "mtime": 1796586539.9969277,
+    "seen": 1796586550.9280999,
     "ast_hash": "ae040aa1e1f6f9aa63e7099239dc5112",
     "semantic_hash": ""
   },
   "site/assets/projets/bramble-root.webp": {
-    "mtime": 1796509606.9948637,
-    "seen": 1796509642.0146558,
+    "mtime": 1796586540.0103683,
+    "seen": 1796586550.9281025,
     "ast_hash": "e0fefee26ff080b9037115c7fcad8606",
     "semantic_hash": ""
   },
   "site/assets/projets/mon-petit-placement.webp": {
-    "mtime": 1796509607.0908637,
-    "seen": 1796509642.0146568,
+    "mtime": 1796586540.0152771,
+    "seen": 1796586550.9281034,
     "ast_hash": "e7d8eaa6a858323a10ed62d7e61feef8",
     "semantic_hash": ""
   },
   "site/assets/projets/yoursite.webp": {
-    "mtime": 1796509607.1268637,
-    "seen": 1796509642.0146577,
+    "mtime": 1796586540.0204735,
+    "seen": 1796586550.9281044,
     "ast_hash": "966cbf6b0586aa663b71602691e9b650",
+    "semantic_hash": ""
+  },
+  "site/assets/hero-humbleteam-800.webp.json": {
+    "mtime": 1796586539.9924004,
+    "seen": 1796586550.9279363,
+    "ast_hash": "9bc512e77489e581daa60ff4852f7b16",
+    "semantic_hash": ""
+  },
+  "site/assets/hero-humbleteam-800.webp": {
+    "mtime": 1796586539.9881878,
+    "seen": 1796586550.9280987,
+    "ast_hash": "61f5a87ff60aa8522b2af37f1eeb49f2",
+    "semantic_hash": ""
+  },
+  "site/assets/projets/bramble-root-640.webp": {
+    "mtime": 1796586540.0058513,
+    "seen": 1796586550.9281008,
+    "ast_hash": "33d991b043e2fe850f3bfd427c01f93d",
     "semantic_hash": ""
   },
   "package-lock.json": {

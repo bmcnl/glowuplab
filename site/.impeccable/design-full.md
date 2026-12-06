@@ -247,7 +247,7 @@ The `night` set (night-ground, night-panel, night-edge, night-ink, night-soft, n
 - **Headline** (600, clamp 34-48px, 1.02, -0.04em): Every panel heading.
 - **Word-pill** (500, clamp 16-44px by container width, 1.1, -0.02em): The crafts cluster; scales with the stage so the composition holds.
 - **Offer pill** (600, clamp 24-32px, -0.035em): Offer headings set inside a tilted pill.
-- **Summary** (500, clamp 22-28px, 1.3, -0.02em): The one-sentence summary in the inclusions panel, max 22ch.
+- **Summary** (500, clamp 22-28px, 1.3, -0.02em): The one-sentence statement in the inclusions panel ("Le même socle pour chaque projet, quelle que soit l'offre."), max 18ch. It never repeats the hero promises.
 - **Title** (600, 21px, 1.2, -0.02em): Method step headings, the form's done heading (30px).
 - **Title small** (600, 18px, 1.25, -0.01em): Inclusions list headings; FAQ questions use 500 at 18px.
 - **Wordmark** (600, 22px, -0.04em): "horama studio" with a small superscript ©.
@@ -294,7 +294,7 @@ Two shape families only. Containers are large soft rectangles: panels 28px (22px
 ### Buttons
 - **Shape:** Full pill (999px), min-height 48px.
 - **Primary:** Ink fill, white text, 500 at 16px, 0 24px padding. The CTA is always "Demander un devis" or a direct variant of it.
-- **Hover / Focus:** Lifts 1px; a trailing arrow icon slides 3px right; 0.3s on the house ease. Focus is a 2px ink outline at 3px offset.
+- **Hover / Press / Focus:** The button itself never moves on hover; only a trailing arrow icon slides 3px right (0.3s, house ease). On press it scales to 0.97 (0.12s ease-out; none with reduced motion). Focus is a 2px ink outline at 3px offset.
 - **Line:** Transparent with a 1.5px inset ink outline; used for the secondary "modify" action after the form.
 - **Text link:** 500 weight with a trailing arrow that slides 4px on hover; min-height 44px.
 
@@ -318,7 +318,7 @@ Five craft pills (grey, sun, lilac, blue, black) and three 1.5em icon dots (two 
 - **Reel cards:** 11:10 art at 20px radius, caption below (600 name left, muted category right), in a horizontal snap-scrolling reel with round prev/next arrows (48px, white fill, hairline; hover border ink; disabled 35% opacity).
 
 ### Ruled lists
-Items separated by a hairline above, not boxed: the eight inclusions (line, 2-up, muted copy, beside the summary and an ink brand mark), the four offers (line, 2-up), the four method steps (line, 4-up). Offers lead with a tilted pill heading, a 19px 500 promise, a list with 7px round ink bullets and an arrow link. The maintenance row closes the offers on its own rule.
+Items separated by a hairline above, not boxed: the eight inclusions (line, 2-up, muted copy, beside the one-sentence statement; no decorative mark), the four offers (line, 2-up), the four method steps (line, 4-up). Offers lead with a tilted pill heading, a 19px 500 promise, a list with 7px round ink bullets and an arrow link. The maintenance row closes the offers on its own rule.
 
 ### Inputs / Fields
 - **Style:** White fill on the grey form card, hairline border, 14px radius, 12px 14px padding, min-height 48px, 16px text. Selects use a drawn chevron.
@@ -343,7 +343,9 @@ A grey pill labelled "Mode sombre" with a 36x22 track whose ink knob slides 14px
 - **Do** set colour pills with #111 text; only the black pill takes white.
 - **Do** separate list items with a hairline above (edge or line) instead of boxing them as cards.
 - **Do** use drawn line icons (1.8-2.2px strokes, round caps) and drawn imagery; label every fictional project with a black "Exemple" pill.
-- **Do** honour reduced motion: the cluster is placed without the drop, smooth scrolling is off.
+- **Do** honour reduced motion: the cluster is placed without the drop, smooth scrolling is off, details open instantly, the theme swaps without a crossfade, the menu fades without scaling, the dark-switch knob jumps.
+- **Do** keep motion to state changes plus the one pill drop: details expand (::details-content block-size, .32s house ease), theme crossfade (view transition, .28s), menu card entrance (opacity + scale .96 from top right, .2s), success panel arrival (.4s from 10px below), button press (.97). No scroll reveals, no hover lifts, no entrance choreography.
+- **Don't** repeat the hero promises (48 h, 3-8 weeks, one contact) as a summary elsewhere; say each fact once where it is decided.
 - **Do** alternate grey and white panels down the page; never add a dark panel.
 
 ### Don't:

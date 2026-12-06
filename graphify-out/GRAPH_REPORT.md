@@ -1,7 +1,7 @@
-# Graph Report - glowuplab  (2026-12-05)
+# Graph Report - glowuplab  (2026-12-06)
 
 ## Corpus Check
-- 150 files · ~277,048 words
+- 151 files · ~277,260 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 7 file(s) not represented in the graph (top: (none) 3, .cmd 1, .example 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `ad799f9d`
+- Built from commit: `025c7809`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -495,14 +495,14 @@ Nodes (4): Issue Severity (P0–P3), Reference Material, Score Summary, Scoring 
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `ProgramsPage()` connect `App.tsx` to `Icon`, `modern-screenshot.umd.js`, `PlanningPage.tsx`?**
-  _High betweenness centrality (0.014) - this node is a cross-community bridge._
+  _High betweenness centrality (0.015) - this node is a cross-community bridge._
 - **Should `live-browser.js` be split into smaller, more focused modules?**
   _Cohesion score 0.037800687285223365 - nodes in this community are weakly interconnected._
-- **Why does `Critique rubric` connect `Cognitive Load Assessment` to `Persona-Based Design Testing`?**
-  _High betweenness centrality (0.014) - this node is a cross-community bridge._
+- **Why does `ke()` connect `modern-screenshot.umd.js` to `App.tsx`?**
+  _High betweenness centrality (0.015) - this node is a cross-community bridge._
 - **Should `resumeSession` be split into smaller, more focused modules?**
   _Cohesion score 0.06812291743798593 - nodes in this community are weakly interconnected._
-- **Why does `ke()` connect `modern-screenshot.umd.js` to `App.tsx`?**
+- **Why does `Critique rubric` connect `Cognitive Load Assessment` to `Persona-Based Design Testing`?**
   _High betweenness centrality (0.014) - this node is a cross-community bridge._
 - **Should `ProfileModal.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.07978142076502732 - nodes in this community are weakly interconnected._
