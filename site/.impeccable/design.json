@@ -386,7 +386,7 @@
       },
       {
         "name": "press",
-        "value": "scale(.97) .12s on :active",
+        "value": "scale(.97) 160ms cubic-bezier(.23,1,.32,1) on :active",
         "purpose": "Button press feedback; none with reduced motion."
       },
       {

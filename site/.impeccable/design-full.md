@@ -303,10 +303,10 @@ Two shape families only. Containers are large soft rectangles: panels 28px (22px
 - **Promises:** a wrapping row of three short facts (quote in 48 h, live in 3-8 weeks, one contact), 15px 500, each led by a 22px sun circle holding a #111 tick. Never a price.
 
 ### Quote dock (mobile only)
-Under 700px a full-width black pill "Demander un devis gratuit" (54px, 17px) floats 12px above the bottom edge (plus the safe-area inset) with a soft drop shadow. It slides up once the hero has left the viewport and slides away while the contact panel or footer is in view; when hidden it is inert. No transition with reduced motion.
+Under 700px a full-width black pill "Demander un devis gratuit" (54px, 17px) floats 12px above the bottom edge (plus the safe-area inset) with a soft drop shadow. It slides up (400ms, cubic-bezier(.32,.72,0,1)) once the hero has left the viewport and slides away while the contact panel or footer is in view; when hidden it is inert. No transition with reduced motion.
 
 ### Word-pill cluster (signature)
-Five craft pills (grey, sun, lilac, blue, black) and three 1.5em icon dots (two white with hairline, one magenta) absolutely placed on a hairline baseline, each with its own rotation. Desktop sits on one baseline. Under 600px the absolute layout is dropped: pills and dots flow as a wrapping row on a shelf of hairlines every 3.1em (pills at clamp(15px, 4.3vw, 17px), tilts reduced to -8deg to 5deg, dots interleaved), so nothing overlaps and every pill keeps its own tap area. On first scroll into view the pieces drop in from 7em above with a springy overshoot (0.9s, cubic-bezier(.3,1.35,.5,1)), staggered 0-0.42s; with reduced motion they are simply placed. Pills are links to their offer; hover lifts them 0.18em and turns them 3deg further.
+Five craft pills (grey, sun, lilac, blue, black) and three 1.5em icon dots (two white with hairline, one magenta) absolutely placed on a hairline baseline, each with its own rotation. Desktop sits on one baseline. Under 600px the absolute layout is dropped: pills and dots flow as a wrapping row on a shelf of hairlines every 3.1em (pills at clamp(15px, 4.3vw, 17px), tilts reduced to -8deg to 5deg, dots interleaved), so nothing overlaps and every pill keeps its own tap area. On first scroll into view the pieces drop in from 7em above with a springy overshoot (0.9s, cubic-bezier(.3,1.35,.5,1)), staggered 0-0.42s; with reduced motion they are simply placed. Pills are links to their offer; hover lifts them 0.18em and turns them 3deg further (200ms, precise pointers only).
 
 ### Chips / Picks
 - **Form picks:** 44px pills in the matched craft colours, 15px 500. Checked adds a gapped ink ring and an animated tick that grows in from zero width.
@@ -329,7 +329,7 @@ Items separated by a hairline above, not boxed: the eight inclusions (line, 2-up
 Rows separated by hairlines; 18px 500 question with a 32px round white toggle holding a drawn "+". Open rotates it 45deg and fills it sun yellow.
 
 ### Navigation
-- **Desktop:** Sidebar links at 17px in muted ink; hover and current turn ink, and the current link shows a 6px ink dot that scales in. A black pill CTA closes the list. Scroll position drives the current state.
+- **Desktop:** Sidebar links at 17px in muted ink; hover and current turn ink, and the current link shows a 6px ink dot that fades and grows in from half size (200ms). A black pill CTA closes the list. Scroll position drives the current state.
 - **Mobile:** Sticky top bar with a black "Menu" / "Fermer" pill; the nav opens as a floating rounded card with 20px links; Escape and outside click close it.
 
 ### Dark switch
@@ -344,7 +344,7 @@ A grey pill labelled "Mode sombre" with a 36x22 track whose ink knob slides 14px
 - **Do** separate list items with a hairline above (edge or line) instead of boxing them as cards.
 - **Do** use drawn line icons (1.8-2.2px strokes, round caps) and drawn imagery; label every fictional project with a black "Exemple" pill.
 - **Do** honour reduced motion: the cluster is placed without the drop, smooth scrolling is off, details open instantly, the theme swaps without a crossfade, the menu fades without scaling, the dark-switch knob jumps.
-- **Do** keep motion to state changes plus the one pill drop: details expand (::details-content block-size, .32s house ease), theme crossfade (view transition, .28s), menu card entrance (opacity + scale .96 from top right, .2s), success panel arrival (.4s from 10px below), button press (.97). No scroll reveals, no hover lifts, no entrance choreography.
+- **Do** keep motion to state changes plus the one pill drop: details expand (::details-content block-size, .26s house ease), theme crossfade (view transition, .28s), menu card entrance (opacity + scale .96 from top right, .2s), success panel arrival (.28s from 10px below), button and arrow press (.97, 160ms cubic-bezier(.23,1,.32,1)), hovers 200ms; the pill-drop transition is removed after the drop so hovers stay quick. No scroll reveals, no hover lifts, no entrance choreography.
 - **Don't** repeat the hero promises (48 h, 3-8 weeks, one contact) as a summary elsewhere; say each fact once where it is decided.
 - **Do** alternate grey and white panels down the page; never add a dark panel.
 
